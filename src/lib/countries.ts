@@ -29,10 +29,7 @@ export type RegionId =
   | 'europe'
   | 'afrique'
   | 'moyen-orient'
-  | 'asie-centrale'
-  | 'asie-du-sud'
-  | 'asie-de-l-est'
-  | 'asie-du-sud-est'
+  | 'asie'
   | 'oceanie';
 
 export const REGIONS: { id: RegionId; name: Text }[] = [
@@ -43,10 +40,8 @@ export const REGIONS: { id: RegionId; name: Text }[] = [
   { id: 'europe', name: { fr: 'Europe', en: 'Europe' } },
   { id: 'afrique', name: { fr: 'Afrique', en: 'Africa' } },
   { id: 'moyen-orient', name: { fr: 'Moyen-Orient', en: 'Middle East' } },
-  { id: 'asie-centrale', name: { fr: 'Asie centrale et Caucase', en: 'Central Asia and the Caucasus' } },
-  { id: 'asie-du-sud', name: { fr: 'Asie du Sud', en: 'South Asia' } },
-  { id: 'asie-de-l-est', name: { fr: 'Asie de l’Est', en: 'East Asia' } },
-  { id: 'asie-du-sud-est', name: { fr: 'Asie du Sud-Est', en: 'South-East Asia' } },
+  // All of Asia except the Middle East, in one group (client's request, 2026-11-29), Caucasus included.
+  { id: 'asie', name: { fr: 'Asie', en: 'Asia' } },
   { id: 'oceanie', name: { fr: 'Océanie', en: 'Oceania' } },
 ];
 
