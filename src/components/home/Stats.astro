@@ -1,8 +1,7 @@
 ---
-// Key numbers under the homepage hero, on a deep blue band: an icon, the number, then what it counts.
+// Key numbers under the homepage hero, on a deep blue band: the number, then what it counts.
 // Counted up when they come into view; the page holds the final numbers, so they read right without
 // the animation (no script, or reduced motion).
-import Icon from '../Icon.astro';
 import type { Lang } from '../../data/site';
 import { FOUNDED, TRAVELLERS, googleReviews, stats } from '../../data/home-tools';
 import { clinicPages } from '../../data/clinics';
@@ -19,9 +18,9 @@ const format = (n: number, grouping: boolean) => new Intl.NumberFormat(locale, {
 const rating = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(googleReviews.rating);
 // The year counts up from 1950, the others from 0; the year is written without a thousands separator.
 const items = [
-  { icon: 'calendar', before: t.since, value: FOUNDED, from: 1950, grouping: false, label: t.founded },
-  { icon: 'map-pin', value: clinicPages.length, from: 0, grouping: true, label: t.clinics },
-  { icon: 'users', value: TRAVELLERS, from: 0, grouping: true, after: '+', label: t.travellers },
+  { before: t.since, value: FOUNDED, from: 1950, grouping: false, label: t.founded },
+  { value: clinicPages.length, from: 0, grouping: true, label: t.clinics },
+  { value: TRAVELLERS, from: 0, grouping: true, after: '+', label: t.travellers },
 ];
 ---
 
@@ -31,7 +30,6 @@ const items = [
       {
         items.map((item) => (
           <li class="stats__item">
-            <span class="stats__icon"><Icon name={item.icon} /></span>
             <span class="stats__value">
               {item.before && <span class="stats__small">{item.before} </span>}
               <span data-value={item.value} data-from={item.from} data-grouping={String(item.grouping)}>
@@ -44,7 +42,6 @@ const items = [
         ))
       }
       <li class="stats__item">
-        <span class="stats__icon"><Icon name="star" /></span>
         <span class="stats__value">{rating}<span class="stats__small">/5</span></span>
         <span class="stats__label">{t.reviews}</span>
       </li>
@@ -88,7 +85,7 @@ const items = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0;
-    padding: 32px 16px;
+    padding: 44px 16px;
     border-radius: 28px;
     background:
       radial-gradient(120% 140% at 100% 0%, rgba(111, 177, 255, 0.22), transparent 55%),
@@ -98,37 +95,16 @@ const items = [
     list-style: none;
   }
   .stats__item {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 150px;
     padding: 4px 20px;
     text-align: center;
   }
-  .stats__item > :not(.stats__icon) {
-    position: relative;
-  }
   .stats__item + .stats__item {
     border-left: 1px solid rgba(255, 255, 255, 0.18);
-  }
-  /* A large, faint icon behind each number. */
-  .stats__icon {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    color: var(--gsv-white);
-    opacity: 0.1;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-  .stats__icon :global(svg) {
-    display: block;
-    width: 140px;
-    height: 140px;
-    stroke-width: 1;
   }
   .stats__value {
     font: 500 clamp(38px, 3.6vw, 52px) / 1 var(--gsv-font-serif);
@@ -166,7 +142,6 @@ const items = [
       row-gap: 12px;
     }
     .stats__item {
-      min-height: 120px;
       padding-inline: 8px;
     }
     .stats__value {
@@ -174,10 +149,6 @@ const items = [
     }
     .stats__label {
       font-size: 14px;
-    }
-    .stats__icon :global(svg) {
-      width: 88px;
-      height: 88px;
     }
   }
 </style>
