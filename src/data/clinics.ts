@@ -142,8 +142,8 @@ export const clinicCopy: Record<Lang, {
     email: string;
     directions: string;
     hours: string;
-    weekdays: string;
-    weekend: string;
+    /** Monday to Sunday. */
+    days: string[];
     closed: string;
     onSite: string;
     servicesEyebrow: string;
@@ -194,8 +194,7 @@ export const clinicCopy: Record<Lang, {
       email: 'Courriel',
       directions: 'Itinéraire',
       hours: 'Heures d’ouverture',
-      weekdays: 'Lundi au vendredi',
-      weekend: 'Samedi et dimanche',
+      days: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
       closed: 'Fermé',
       onSite: 'Sur place',
       servicesEyebrow: 'Services',
@@ -265,8 +264,7 @@ export const clinicCopy: Record<Lang, {
       email: 'Email',
       directions: 'Directions',
       hours: 'Opening hours',
-      weekdays: 'Monday to Friday',
-      weekend: 'Saturday and Sunday',
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       closed: 'Closed',
       onSite: 'On site',
       servicesEyebrow: 'Services',
