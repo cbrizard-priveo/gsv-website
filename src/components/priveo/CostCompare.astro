@@ -1,0 +1,50 @@
+---
+// Two options side by side, each summed up by one big figure (e.g. the injection fee for a free vaccine
+// and for a paid one), then a single call to action.
+import Icon from '../Icon.astro';
+import '../../styles/priveo/sections.css';
+import '../../styles/sections.css';
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title: string;
+  lede?: string;
+  options: { label: string; figure: string; unit: string; text: string }[];
+  cta: { label: string; href: string };
+}
+
+const { id, tagline, title, lede, options, cta } = Astro.props;
+---
+
+<div class="pv">
+  <section class="layout-element layout-section section card-section" id={id}>
+    <div class="layout-element layout-container container">
+      <div class="layout-element layout-stack section-header section-header--center">
+        {tagline && <p class="layout-element text-inline section-header__tagline">{tagline}</p>}
+        <h2 class="layout-element typography-heading section-header__title font-secondary">{title}</h2>
+        {lede && <p class="layout-element text-inline section-header__description">{lede}</p>}
+      </div>
+      <ul class="cost-compare">
+        {
+          options.map((o) => (
+            <li class="cost-compare__option">
+              <span class="cost-compare__label">{o.label}</span>
+              <p class="cost-compare__figure">
+                {o.figure}
+                <span class="cost-compare__unit">{o.unit}</span>
+              </p>
+              <p class="cost-compare__text">{o.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="service-cta">
+        <a class="action-button btn btn--primary button-base" href={cta.href}>
+          {cta.label}
+          <Icon name="arrow-right" />
+        </a>
+      </p>
+    </div>
+  </section>
+</div>

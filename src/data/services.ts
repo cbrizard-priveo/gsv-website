@@ -11,7 +11,9 @@ type Text = Record<Lang, string>;
 export type Block =
   | { type: 'steps'; tagline: Text; title: Text; steps: { title: Text; text: Text }[] }
   | { type: 'callout'; image?: string; tight?: true; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
-  | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; cta?: { label: Text; href: Text }; source?: { label: Text; href: Text } }
+  | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; source?: { label: Text; href: Text } }
+  /** Two options side by side, each summed up by one figure, and one call to action. */
+  | { type: 'costs'; id?: string; tagline?: Text; title: Text; lede?: Text; options: { label: Text; figure: Text; unit: Text; text: Text }[]; cta: { label: Text; href: Text } }
   /** A clickable tile per vaccine page, name only (no price); `topics` limits them to those pages
    *  (src/data/vaccines keys, or « rage »); `note` is added after the lede. */
   | { type: 'vaccines'; id?: string; tagline: Text; title: Text; lede: Text; note?: Text; topics?: string[] }
@@ -561,33 +563,32 @@ export const servicePages: ServicePage[] = [
         topics: ['chikungunya', 'coqueluche', 'grippe', 'twinrix', 'meningocoque', 'pneumocoque', 'hib', 'vph', 'poliomyelite', 'oreillons', 'rougeole', 'rage', 'rubeole', 'tetanos', 'varicelle', 'zona'],
       },
       {
-        type: 'cards',
+        // Injection fee for a free vaccine (PQI) and for a paid one: src/data/tarifs.ts (injectionFees).
+        type: 'costs',
         id: 'cout-des-vaccins',
         tagline: { fr: 'Coût des vaccins', en: 'Cost of vaccines' },
         title: { fr: 'Vaccins gratuits ou payants ?', en: 'Free or paid vaccines?' },
-        lede: { fr: 'Selon le vaccin et votre situation, la vaccination peut être gratuite ou non.', en: 'Depending on the vaccine and your situation, vaccination may or may not be free.' },
-        columns: 2,
-        cards: [
+        options: [
           {
-            title: { fr: 'Vaccins gratuits', en: 'Free vaccines' },
+            label: { fr: 'Vaccin gratuit', en: 'Free vaccine' },
+            figure: { fr: '20 $', en: '$20' },
+            unit: { fr: 'de frais d’injection', en: 'injection fee' },
             text: {
-              fr: '<p>Le Programme québécois d’immunisation offre gratuitement certains vaccins du calendrier à toute personne vivant au Québec, et d’autres selon votre santé, votre âge, vos habitudes de vie ou votre travail. Vous y êtes admissible ? Recevez-le dans nos cliniques, avec des frais d’injection de 20 $.</p>',
-              en: '<p>The Québec Immunization Program offers some schedule vaccines free to anyone living in Québec, and others depending on your health, age, lifestyle or work. Eligible? Get it at our clinics, with a $20 injection fee.</p>',
+              fr: 'Le vaccin est offert par le Programme québécois d’immunisation, si vous y êtes admissible.',
+              en: 'The vaccine is provided by the Québec Immunization Program, if you are eligible.',
             },
           },
           {
-            title: { fr: 'Vaccins non couverts', en: 'Vaccines not covered' },
+            label: { fr: 'Vaccin payant', en: 'Paid vaccine' },
+            figure: { fr: '0 $', en: '$0' },
+            unit: { fr: 'de frais d’injection', en: 'injection fee' },
             text: {
-              fr: '<p>D’autres vaccins peuvent être recommandés sans être gratuits. Dans nos cliniques, vous payez alors seulement le prix du vaccin : aucuns frais d’injection ne s’ajoutent. Plusieurs assureurs privés en remboursent une partie ou la totalité.</p>',
-              en: '<p>Other vaccines may be recommended without being free. At our clinics, you then pay only the price of the vaccine: no injection fee is added. Many private insurers reimburse part or all of it.</p>',
+              fr: 'Vous payez seulement le prix du vaccin. Plusieurs assureurs privés le remboursent.',
+              en: 'You pay only the price of the vaccine. Many private insurers reimburse it.',
             },
           },
         ],
         cta: { label: { fr: 'Contactez-nous pour en savoir plus', en: 'Contact us to learn more' }, href: contact },
-        source: {
-          label: { fr: 'Québec.ca, « Programme québécois d’immunisation » (mis à jour le 12 novembre 2026)', en: 'Québec.ca, “Québec Immunization Program” (French page updated November 12, 2026)' },
-          href: { fr: 'https://www.quebec.ca/sante/conseils-et-prevention/vaccination/programme-quebecois-d-immunisation', en: 'https://www.quebec.ca/en/health/advice-and-prevention/vaccination/quebec-immunisation-program' },
-        },
       },
       {
         type: 'callout',

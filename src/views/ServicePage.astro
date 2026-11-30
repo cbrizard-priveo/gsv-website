@@ -7,6 +7,7 @@ import HeroSub from '../components/priveo/HeroSub.astro';
 import BookingSteps from '../components/priveo/BookingSteps.astro';
 import CalloutBand from '../components/priveo/CalloutBand.astro';
 import CardGrid from '../components/priveo/CardGrid.astro';
+import CostCompare from '../components/priveo/CostCompare.astro';
 import ClinicMap from '../components/priveo/ClinicMap.astro';
 import Faq from '../components/priveo/Faq.astro';
 import PromoBanner from '../components/priveo/PromoBanner.astro';
@@ -101,6 +102,17 @@ const head = seoHead({
             source={block.source && { prefix: lang === 'fr' ? 'Source :' : 'Source:', label: block.source.label[lang], href: block.source.href[lang] }}
           />
         );
+      if (block.type === 'costs')
+        return (
+          <CostCompare
+            id={block.id}
+            tagline={block.tagline?.[lang]}
+            title={block.title[lang]}
+            lede={block.lede?.[lang]}
+            options={block.options.map((o) => ({ label: o.label[lang], figure: o.figure[lang], unit: o.unit[lang], text: o.text[lang] }))}
+            cta={{ label: block.cta.label[lang], href: block.cta.href[lang] }}
+          />
+        );
       if (block.type === 'cards')
         return (
           <CardGrid
@@ -112,11 +124,6 @@ const head = seoHead({
             tone={block.tone}
             cards={block.cards.map((c) => ({ title: c.title[lang], text: c.text[lang], href: c.href?.[lang], linkLabel: c.linkLabel?.[lang], image: c.image }))}
           >
-            {block.cta && (
-              <p class="service-cta">
-                <a class="action-button btn btn--primary button-base" href={block.cta.href[lang]}>{block.cta.label[lang]}</a>
-              </p>
-            )}
             {block.source && (
               <div class="service-source">
                 <p>
