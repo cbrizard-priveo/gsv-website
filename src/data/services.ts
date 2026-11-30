@@ -103,6 +103,7 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Dans l’une de nos quatre cliniques, à Montréal, Laval, Longueuil et Blainville, sur rendez-vous. Les vaccins recommandés vous sont donnés pendant la même visite.</p>',
               en: '<p>At one of our four clinics, in Montreal, Laval, Longueuil and Blainville, by appointment. The recommended vaccines are given during the same visit.</p>',
             },
+            image: '/wp-content/uploads/2024/11/medical-staff-vaccinates-a-patient-in-order-to-pre-2024-10-14-08-23-31-utc-1536x1024.jpg',
             href: { fr: '/cliniques/', en: '/en/clinics/' },
             linkLabel: { fr: 'Nos cliniques', en: 'Our clinics' },
           },
@@ -112,6 +113,7 @@ export const servicePages: ServicePage[] = [
               fr: '<p>De chez vous : évaluation de votre itinéraire, conseils, recommandations de vaccins et, au besoin, une prescription envoyée à votre pharmacie. Les vaccins sont ensuite donnés dans l’une de nos cliniques.</p>',
               en: '<p>From home: an assessment of your itinerary, advice, vaccine recommendations and, if needed, a prescription sent to your pharmacy. Vaccines are then given at one of our clinics.</p>',
             },
+            image: '/wp-content/uploads/2025/04/medical-teleconsultation-1.png',
             href: tele,
             linkLabel: { fr: 'La télémédecine', en: 'Telemedicine' },
           },
@@ -136,7 +138,7 @@ export const servicePages: ServicePage[] = [
       {
         type: 'cards',
         tagline: { fr: 'Pour tous les voyageurs', en: 'For every traveller' },
-        title: { fr: 'Situations particulières', en: 'Special situations' },
+        title: { fr: 'Chaque voyage a ses particularités', en: 'Every trip is different' },
         tone: 'soft',
         columns: 3,
         cards: [

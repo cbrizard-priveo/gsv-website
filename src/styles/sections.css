@@ -19,6 +19,12 @@
 }
 
 @layer gsv {
+  /* Same space between tagline and title in every section header (the tagline is a <p>, which otherwise
+     pushes the title down with Priveo's « p + h2 » margin). */
+  .pv .section-header__tagline + .section-header__title {
+    margin-block: 0;
+  }
+
   /* Priveo's icons are an icon font sized by font-size; ours are SVGs, sized the same way. */
   .pv :is(.contact-coords__icon, .amenities-tile__icon, .callout-band__check, .btn) svg {
     width: 1.15em;
