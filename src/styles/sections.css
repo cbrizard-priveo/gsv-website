@@ -460,6 +460,60 @@
     }
   }
   /* Source and link under a country block on a service page (e.g. Hajj and Umrah). */
+  /* Selling points in a row (src/components/priveo/Highlights.astro). */
+  .pv .highlights {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pv .highlights__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 18px;
+    border-radius: 20px;
+    background: var(--primary-l-6, #f4f8ff);
+    text-align: center;
+  }
+  .pv .highlights__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--white, #fff);
+    color: var(--primary);
+  }
+  .pv .highlights__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .pv .highlights__label {
+    color: var(--primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  @media (max-width: 1023px) {
+    .pv .highlights {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .pv .highlights {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pv .highlights__item {
+      padding: 20px 12px;
+    }
+  }
   /* Free or paid vaccine (src/components/priveo/CostCompare.astro). */
   .pv .cost-compare {
     display: grid;

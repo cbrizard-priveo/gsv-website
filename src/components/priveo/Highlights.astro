@@ -1,0 +1,36 @@
+---
+// A row of short selling points, each an icon and a few words (e.g. the group offer on the
+// Companies and groups page).
+import Icon from '../Icon.astro';
+import '../../styles/priveo/sections.css';
+import '../../styles/sections.css';
+
+interface Props {
+  tagline?: string;
+  title: string;
+  items: { icon: string; label: string }[];
+}
+
+const { tagline, title, items } = Astro.props;
+---
+
+<div class="pv">
+  <section class="layout-element layout-section section card-section highlights-section">
+    <div class="layout-element layout-container container">
+      <div class="layout-element layout-stack section-header section-header--center">
+        {tagline && <p class="layout-element text-inline section-header__tagline">{tagline}</p>}
+        <h2 class="layout-element typography-heading section-header__title font-secondary">{title}</h2>
+      </div>
+      <ul class="highlights">
+        {
+          items.map((item) => (
+            <li class="highlights__item">
+              <span class="highlights__icon"><Icon name={item.icon} /></span>
+              <span class="highlights__label">{item.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</div>

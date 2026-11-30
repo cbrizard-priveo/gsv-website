@@ -12,6 +12,8 @@ export type Block =
   | { type: 'steps'; tagline: Text; title: Text; steps: { title: Text; text: Text }[] }
   | { type: 'callout'; image?: string; tight?: true; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
   | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; source?: { label: Text; href: Text } }
+  /** Short selling points in a row: an icon and a few words each. */
+  | { type: 'highlights'; tagline?: Text; title: Text; items: { icon: string; label: Text }[] }
   /** Two options side by side (a title and one sentence each, or a big figure), and one call to action. */
   | { type: 'costs'; id?: string; tagline?: Text; title: Text; lede?: Text; options: { label: Text; figure?: Text; unit?: Text; text: Text }[]; cta: { label: Text; href: Text } }
   /** A clickable tile per vaccine page, name only (no price); `topics` limits them to those pages
@@ -367,11 +369,26 @@ export const servicePages: ServicePage[] = [
         fr: 'Offrir la santé à vos employés, c’est possible, et nous nous déplaçons. Nous accompagnons aussi les écoles et les groupes de voyageurs.',
         en: 'Offering health to your employees is possible, and we come to you. We also serve schools and groups of travellers.',
       },
-      image: { src: '/wp-content/uploads/2024/11/medical-staff-vaccinates-a-patient-in-order-to-pre-2024-10-14-08-23-31-utc-1536x1024.jpg', width: 1536, height: 1024, alt: { fr: 'Une infirmière vaccine une patiente', en: 'A nurse vaccinating a patient' } },
+      // Unsplash faEfWCdOKIg (Unsplash licence), downloaded 2026-11-30.
+      image: { src: '/images/photos/entreprise.jpg', width: 1600, height: 1068, alt: { fr: 'Une équipe réunie autour d’une table de conférence', en: 'A team around a conference table' } },
     },
     blocks: [
       {
+        // The group offer as the client described it (2026-11-30).
+        type: 'highlights',
+        tagline: { fr: 'Notre offre de groupe', en: 'Our group offer' },
+        title: { fr: 'Simple pour vous, de 5 à 200 personnes', en: 'Simple for you, from 5 to 200 people' },
+        items: [
+          { icon: 'users', label: { fr: 'Groupes de 5 à 200 personnes', en: 'Groups of 5 to 200 people' } },
+          { icon: 'tag', label: { fr: 'Tarif fixe', en: 'Fixed rate' } },
+          { icon: 'map-pin', label: { fr: 'Partout dans le Grand Montréal', en: 'Anywhere in Greater Montreal' } },
+          { icon: 'info', label: { fr: 'Séance d’information gratuite', en: 'Free information session' } },
+          { icon: 'calendar', label: { fr: 'Plateforme de prise de rendez-vous personnalisée', en: 'Custom booking platform' } },
+        ],
+      },
+      {
         type: 'cards',
+        tone: 'soft',
         tagline: { fr: 'Nos services', en: 'Our services' },
         title: { fr: 'Pour les entreprises, les écoles et les groupes', en: 'For companies, schools and groups' },
         columns: 3,
@@ -383,6 +400,8 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Toute la gamme de vaccins peut être donnée en entreprise. Nos professionnels de la santé se déplacent aux lieux et aux heures qui vous conviennent.</p>',
               en: '<p>The full range of vaccines can be given at your workplace. Our health professionals come to the place and at the time that suit you.</p>',
             },
+            href: contact,
+            linkLabel: { fr: 'Demander une offre', en: 'Ask for an offer' },
           },
           {
             title: { fr: 'Vaccination contre la grippe', en: 'Flu vaccination' },
@@ -411,6 +430,8 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Une conférence santé-voyage pour les groupes de voyageurs (voyage étudiant, groupe organisé par une agence, gens d’affaires, etc.), à partir de 10 participants.</p>',
               en: '<p>A travel health talk for groups of travellers (student trips, groups organized by an agency, business travellers, etc.), from 10 participants.</p>',
             },
+            href: contact,
+            linkLabel: { fr: 'Organiser une conférence', en: 'Book a talk' },
           },
           {
             title: { fr: 'Vaccination de groupe contre la rage', en: 'Group rabies vaccination' },
