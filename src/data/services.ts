@@ -917,6 +917,97 @@ export const servicePages: ServicePage[] = [
     ],
   },
 
+  // ---- À propos (replaces the imported page) -----------------------------------------------------------------
+  // Facts from the old « À propos » page and the homepage (founders, Colloque Bleu, 1997, roles), without its
+  // outdated parts: five points of service (now four) and home vaccination (not offered). No numbers (client).
+  {
+    route: { fr: '/a-propos/', en: '/en/about-us/' },
+    hero: {
+      tagline: { fr: 'À propos', en: 'About us' },
+      title: { fr: 'À propos du Groupe Santé Voyage', en: 'About Groupe Santé Voyage' },
+      description: {
+        fr: 'Depuis 1997, nos médecins et infirmières spécialisées en santé-voyage et en vaccination vous accompagnent dans nos quatre cliniques de Montréal, Laval, Longueuil et Blainville.',
+        en: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics in Montreal, Laval, Longueuil and Blainville.',
+      },
+      image: { src: '/images/photos/consultation.jpg', width: 1600, height: 1043, alt: { fr: 'Une médecin parle avec une patiente', en: 'A doctor talking with a patient' } },
+    },
+    blocks: [
+      {
+        type: 'callout',
+        image: '/images/clinics/reception.jpg',
+        badge: { fr: 'Depuis 1997', en: 'Since 1997' },
+        title: { fr: 'Un point de contact unique pour les voyageurs', en: 'A single point of contact for travellers' },
+        text: {
+          fr: 'L’une des premières institutions à s’être intéressée à la santé des globe-trotteurs, le Groupe Santé Voyage a été fondé en 1997 pour offrir un point de contact unique aux voyageurs internationaux soucieux de leur santé. Nous prenons en charge la planification médicale de votre périple.',
+          en: 'One of the first institutions to focus on the health of globetrotters, Groupe Santé Voyage was founded in 1997 to offer a single point of contact for health-conscious international travellers. We take care of the medical planning of your trip.',
+        },
+        cta: { label: { fr: 'Prendre rendez-vous', en: 'Book an appointment' }, href: booking },
+        asideTitle: { fr: 'Nos services :', en: 'Our services:' },
+        items: [
+          { fr: 'Santé-voyage', en: 'Travel health' },
+          { fr: 'Vaccination générale', en: 'General vaccination' },
+          { fr: 'Télémédecine', en: 'Telemedicine' },
+        ],
+      },
+      {
+        type: 'cards',
+        tagline: { fr: 'Nos fondateurs', en: 'Our founders' },
+        title: { fr: 'Des médecins engagés en santé des voyageurs', en: 'Doctors committed to travellers’ health' },
+        columns: 2,
+        cards: [
+          {
+            title: { fr: 'Dr Martin Brizard', en: 'Dr. Martin Brizard' },
+            image: '/wp-content/uploads/2023/12/martin-brizard-img.jpg',
+            text: {
+              fr: '<p>Fondateur du Groupe Santé Voyage en 1997. Médecin de famille depuis 1987, il est aussi codirecteur scientifique du Colloque Bleu.</p>',
+              en: '<p>Founded Groupe Santé Voyage in 1997. A family doctor since 1987, he is also scientific co-director of the Colloque Bleu.</p>',
+            },
+          },
+          {
+            title: { fr: 'Dre Dominique Tessier', en: 'Dr. Dominique Tessier' },
+            image: '/wp-content/uploads/2023/12/dominique-tessier-img.jpg',
+            text: {
+              fr: '<p>Directrice médicale. Médecin de famille, elle a mis sur pied le Colloque Bleu, un congrès annuel sur la santé des voyageurs et les immunisations pour les médecins, infirmières et pharmaciens.</p>',
+              en: '<p>Medical director. A family doctor, she set up the Colloque Bleu, an annual conference on travellers’ health and immunization for doctors, nurses and pharmacists.</p>',
+            },
+          },
+        ],
+      },
+      {
+        type: 'cards',
+        tagline: { fr: 'Notre expertise', en: 'Our expertise' },
+        title: { fr: 'Voyager l’esprit en paix', en: 'Travel with peace of mind' },
+        columns: 3,
+        tone: 'soft',
+        cards: [
+          {
+            title: { fr: 'L’expérience', en: 'Experience' },
+            text: {
+              fr: '<p>La combinaison de notre expérience et de l’expertise de nos professionnels de la santé vous aide à voyager sans tracas.</p>',
+              en: '<p>The combination of our experience and the expertise of our health professionals helps you travel worry-free.</p>',
+            },
+          },
+          {
+            title: { fr: 'Un plan sur mesure', en: 'A tailored plan' },
+            text: {
+              fr: '<p>Nos infirmières analysent les modalités de votre voyage pour élaborer un plan d’action efficace et détaillé.</p>',
+              en: '<p>Our nurses analyze the details of your trip to draw up an effective, detailed action plan.</p>',
+            },
+          },
+          {
+            title: { fr: 'Un savoir à jour', en: 'Up-to-date knowledge' },
+            text: {
+              fr: '<p>Notre équipe actualise souvent ses connaissances sur les risques sanitaires internationaux et les contextes géopolitiques.</p>',
+              en: '<p>Our team frequently updates its knowledge of international health risks and geopolitical contexts.</p>',
+            },
+          },
+        ],
+      },
+      { type: 'clinics' },
+      { type: 'booking' },
+    ],
+  },
+
 ];
 
 export const serviceCopy: Record<Lang, { more: string; price: (p: string) => string; book: string }> = {
