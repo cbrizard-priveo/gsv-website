@@ -12,8 +12,8 @@ export type Block =
   | { type: 'steps'; tagline: Text; title: Text; steps: { title: Text; text: Text }[] }
   | { type: 'callout'; image?: string; tight?: true; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
   | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; source?: { label: Text; href: Text } }
-  /** Two options side by side, each summed up by one figure, and one call to action. */
-  | { type: 'costs'; id?: string; tagline?: Text; title: Text; lede?: Text; options: { label: Text; figure: Text; unit: Text; text: Text }[]; cta: { label: Text; href: Text } }
+  /** Two options side by side (a title and one sentence each, or a big figure), and one call to action. */
+  | { type: 'costs'; id?: string; tagline?: Text; title: Text; lede?: Text; options: { label: Text; figure?: Text; unit?: Text; text: Text }[]; cta: { label: Text; href: Text } }
   /** A clickable tile per vaccine page, name only (no price); `topics` limits them to those pages
    *  (src/data/vaccines keys, or « rage »); `note` is added after the lede. */
   | { type: 'vaccines'; id?: string; tagline: Text; title: Text; lede: Text; note?: Text; topics?: string[] }
@@ -546,11 +546,11 @@ export const servicePages: ServicePage[] = [
             title: { fr: 'Zona, VPH et autres vaccins', en: 'Shingles, HPV and other vaccines' },
             image: '/images/clinics/reception.jpg',
             text: {
-              fr: '<p>Profitez de la protection d’autres vaccins, comme ceux contre le zona ou les VPH. Certains peuvent être gratuits selon votre situation.</p>',
-              en: '<p>Benefit from the protection of other vaccines, such as those against shingles or HPV. Some may be free depending on your situation.</p>',
+              fr: '<p>Profitez de la protection d’autres vaccins, comme ceux contre le zona ou les VPH, qu’ils soient couverts ou non par la RAMQ.</p>',
+              en: '<p>Benefit from the protection of other vaccines, such as those against shingles or HPV, whether covered by the RAMQ or not.</p>',
             },
             href: { fr: '#cout-des-vaccins', en: '#cout-des-vaccins' },
-            linkLabel: { fr: 'Gratuit ou payant ?', en: 'Free or paid?' },
+            linkLabel: { fr: 'Couverts ou non', en: 'Covered or not' },
           },
         ],
       },
@@ -563,28 +563,25 @@ export const servicePages: ServicePage[] = [
         topics: ['chikungunya', 'coqueluche', 'grippe', 'twinrix', 'meningocoque', 'pneumocoque', 'hib', 'vph', 'poliomyelite', 'oreillons', 'rougeole', 'rage', 'rubeole', 'tetanos', 'varicelle', 'zona'],
       },
       {
-        // Injection fee for a free vaccine (PQI) and for a paid one: src/data/tarifs.ts (injectionFees).
+        // The client's message (2026-11-30): every vaccine is offered, covered by the RAMQ or not. Wording of
+        // « couverts par la santé publique (RAMQ) » as on the price list (src/data/tarifs.ts).
         type: 'costs',
         id: 'cout-des-vaccins',
-        tagline: { fr: 'Coût des vaccins', en: 'Cost of vaccines' },
-        title: { fr: 'Vaccins gratuits ou payants ?', en: 'Free or paid vaccines?' },
+        tagline: { fr: 'Tous les vaccins', en: 'Every vaccine' },
+        title: { fr: 'Couverts ou non par la RAMQ, nous les offrons tous', en: 'Covered by the RAMQ or not, we offer them all' },
         options: [
           {
-            label: { fr: 'Vaccin gratuit', en: 'Free vaccine' },
-            figure: { fr: '20 $', en: '$20' },
-            unit: { fr: 'de frais d’injection', en: 'injection fee' },
+            label: { fr: 'Couverts par la RAMQ', en: 'Covered by the RAMQ' },
             text: {
-              fr: 'Le vaccin est offert par le Programme québécois d’immunisation, si vous y êtes admissible.',
-              en: 'The vaccine is provided by the Québec Immunization Program, if you are eligible.',
+              fr: 'Les vaccins du Programme québécois d’immunisation auxquels vous êtes admissible.',
+              en: 'The Québec Immunization Program vaccines you are eligible for.',
             },
           },
           {
-            label: { fr: 'Vaccin payant', en: 'Paid vaccine' },
-            figure: { fr: '0 $', en: '$0' },
-            unit: { fr: 'de frais d’injection', en: 'injection fee' },
+            label: { fr: 'Non couverts', en: 'Not covered' },
             text: {
-              fr: 'Vous payez seulement le prix du vaccin. Plusieurs assureurs privés le remboursent.',
-              en: 'You pay only the price of the vaccine. Many private insurers reimburse it.',
+              fr: 'Tous les autres vaccins recommandés pour vous. Plusieurs assureurs privés les remboursent.',
+              en: 'All the other vaccines recommended for you. Many private insurers reimburse them.',
             },
           },
         ],

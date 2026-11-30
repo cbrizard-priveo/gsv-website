@@ -1,6 +1,6 @@
 ---
-// Two options side by side, each summed up by one big figure (e.g. the injection fee for a free vaccine
-// and for a paid one), then a single call to action.
+// Two options side by side, each with a check mark, a title and one sentence (or a big figure), then a
+// single call to action, e.g. vaccines covered by the RAMQ or not.
 import Icon from '../Icon.astro';
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
@@ -10,7 +10,7 @@ interface Props {
   tagline?: string;
   title: string;
   lede?: string;
-  options: { label: string; figure: string; unit: string; text: string }[];
+  options: { label: string; figure?: string; unit?: string; text: string }[];
   cta: { label: string; href: string };
 }
 
@@ -29,11 +29,20 @@ const { id, tagline, title, lede, options, cta } = Astro.props;
         {
           options.map((o) => (
             <li class="cost-compare__option">
-              <span class="cost-compare__label">{o.label}</span>
-              <p class="cost-compare__figure">
-                {o.figure}
-                <span class="cost-compare__unit">{o.unit}</span>
-              </p>
+              {o.figure ? (
+                <>
+                  <span class="cost-compare__label">{o.label}</span>
+                  <p class="cost-compare__figure">
+                    {o.figure}
+                    <span class="cost-compare__unit">{o.unit}</span>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <span class="cost-compare__check"><Icon name="check-circle" /></span>
+                  <h3 class="cost-compare__title">{o.label}</h3>
+                </>
+              )}
               <p class="cost-compare__text">{o.text}</p>
             </li>
           ))

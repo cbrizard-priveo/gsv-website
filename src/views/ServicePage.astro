@@ -109,7 +109,7 @@ const head = seoHead({
             tagline={block.tagline?.[lang]}
             title={block.title[lang]}
             lede={block.lede?.[lang]}
-            options={block.options.map((o) => ({ label: o.label[lang], figure: o.figure[lang], unit: o.unit[lang], text: o.text[lang] }))}
+            options={block.options.map((o) => ({ label: o.label[lang], figure: o.figure?.[lang], unit: o.unit?.[lang], text: o.text[lang] }))}
             cta={{ label: block.cta.label[lang], href: block.cta.href[lang] }}
           />
         );
