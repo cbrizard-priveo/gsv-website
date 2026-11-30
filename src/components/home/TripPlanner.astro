@@ -84,6 +84,15 @@ const messages = {
     region: string;
     updated: string;
     topics: [string, string][];
+    /** Cities and regions the page covers: [name, other spellings...]. */
+    places: string[][];
+  }
+  /** One line of the suggestion list: a country, or a city or region that leads to its country. */
+  interface Option {
+    label: string;
+    sub: string;
+    terms: string[];
+    dest: Destination;
   }
 
   // Accents, case and punctuation don't matter: « cote d ivoire » finds Côte d’Ivoire.
@@ -116,14 +125,23 @@ const messages = {
     };
     when.min = new Date(today()).toISOString().slice(0, 10);
 
-    let data: Destination[] | null = null;
-    let loading: Promise<Destination[]> | null = null;
-    const load = () => (loading ??= fetch(`/api/destinations-${lang}.json`).then((r) => r.json()).then((d) => (data = d)));
+    // Countries first, then cities and regions (shown with their country).
+    const toOptions = (all: Destination[]): Option[] => [
+      ...all.map((d) => ({ label: d.name, sub: d.region, terms: [d.name, d.alt], dest: d })),
+      ...all.flatMap((d) => d.places.map((p) => ({ label: p[0], sub: d.name, terms: p, dest: d }))),
+    ];
+    let data: Option[] | null = null;
+    let loading: Promise<Option[]> | null = null;
+    const load = () =>
+      (loading ??= fetch(`/api/destinations-${lang}.json`)
+        .then((r) => r.json())
+        .then((d: Destination[]) => (data = toOptions(d))));
     input.addEventListener('focus', load, { once: true });
 
-    let matches: Destination[] = [];
+    let matches: Option[] = [];
     let active = -1;
     let chosen: Destination | null = null;
+    let chosenLabel = '';
 
     const close = () => {
       list.hidden = true;
@@ -148,8 +166,8 @@ const messages = {
       }
       const all = data ?? (await load());
       // Names that start with the query first, then names with a word starting with it.
-      const starts = all.filter((d) => fold(d.name).startsWith(q) || fold(d.alt).startsWith(q));
-      const words = all.filter((d) => !starts.includes(d) && [d.name, d.alt].some((n) => fold(n).split(' ').some((w) => w.startsWith(q))));
+      const starts = all.filter((o) => o.terms.some((n) => fold(n).startsWith(q)));
+      const words = all.filter((o) => !starts.includes(o) && o.terms.some((n) => fold(n).split(' ').some((w) => w.startsWith(q))));
       matches = [...starts, ...words].slice(0, 8);
       list.replaceChildren(
         ...(matches.length
@@ -159,8 +177,8 @@ const messages = {
               li.setAttribute('role', 'option');
               li.setAttribute('aria-selected', 'false');
               li.innerHTML = `<span></span><small></small>`;
-              li.firstElementChild!.textContent = d.name;
-              li.lastElementChild!.textContent = d.region;
+              li.firstElementChild!.textContent = d.label;
+              li.lastElementChild!.textContent = d.sub;
               li.addEventListener('mousedown', (e) => e.preventDefault());
               li.addEventListener('click', () => choose(d));
               return li;
@@ -201,16 +219,17 @@ const messages = {
       (timing.querySelector('[data-never]') as HTMLElement).hidden = !Number.isFinite(date) || date < today();
       result.hidden = country.hidden && timing.hidden;
     };
-    const choose = (d: Destination) => {
-      chosen = d;
-      input.value = d.name;
+    const choose = (o: Option) => {
+      chosen = o.dest;
+      // « Medellín, Colombie » for a city, the country's name for a country.
+      chosenLabel = input.value = o.label === o.dest.name ? o.label : `${o.label}, ${o.dest.name}`;
       close();
       status.textContent = '';
       render();
     };
 
     input.addEventListener('input', () => {
-      if (chosen && input.value !== chosen.name) {
+      if (chosen && input.value !== chosenLabel) {
         chosen = null;
         render();
       }

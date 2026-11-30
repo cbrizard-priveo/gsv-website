@@ -338,8 +338,9 @@ export const pageSeo: Record<string, SeoOverride> = {
   },
   // Descriptions below restate each page's own opening text.
   '/clinique-du-voyageur/': {
-    title: 'Clinique du Voyageur et Vaccination Voyage | Santé Voyage',
-    description: 'Clinique du voyageur : consultation pré-voyage et vaccination avec notre équipe d’infirmières et de médecins à Montréal, Laval, Longueuil et Blainville.',
+    title: 'Clinique santé-voyage et vaccination voyage | Groupe Santé Voyage',
+    h1: 'Clinique santé-voyage',
+    description: 'Clinique santé-voyage : consultation pré-voyage et vaccination avec notre équipe d’infirmières et de médecins à Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/travellers-clinic/': {
     title: 'Travel Clinic, Vaccines & Prescriptions | Travel Health',

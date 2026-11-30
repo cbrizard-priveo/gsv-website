@@ -40,7 +40,7 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         ],
         intro: {
           title: 'Santé-voyage',
-          cta: { label: 'Clinique du voyageur', href: '/clinique-du-voyageur/' },
+          cta: { label: 'Clinique santé-voyage', href: '/clinique-du-voyageur/' },
         },
       },
       {

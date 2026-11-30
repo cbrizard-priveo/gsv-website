@@ -31,7 +31,7 @@ export const planner: Record<
 > = {
   fr: {
     title: 'Préparez votre voyage',
-    where: { label: 'Où partez-vous ?', placeholder: 'Pays ou territoire', noResult: 'Aucun pays ne correspond.', clear: 'Effacer' },
+    where: { label: 'Où partez-vous ?', placeholder: 'Pays, ville ou région', noResult: 'Aucune destination ne correspond.', clear: 'Effacer' },
     when: { label: 'Quand partez-vous ?' },
     preview: {
       topics: 'Vaccins et risques présentés par l’INSPQ',
@@ -53,7 +53,7 @@ export const planner: Record<
   },
   en: {
     title: 'Plan your trip',
-    where: { label: 'Where are you going?', placeholder: 'Country or territory', noResult: 'No country matches.', clear: 'Clear' },
+    where: { label: 'Where are you going?', placeholder: 'Country, city or region', noResult: 'No destination matches.', clear: 'Clear' },
     when: { label: 'When are you leaving?' },
     preview: {
       topics: 'Vaccines and risks covered by the INSPQ',
@@ -99,20 +99,22 @@ export const googleReviews = {
   rating: Math.round((GOOGLE_REVIEWS.reduce((n, l) => n + l.rating * l.count, 0) / GOOGLE_REVIEWS.reduce((n, l) => n + l.count, 0)) * 10) / 10,
 };
 
-export const stats: Record<Lang, { label: string; founded: string; clinics: string; travellers: string; reviews: (count: string) => string }> = {
+export const stats: Record<Lang, { label: string; since: string; founded: string; clinics: string; travellers: string; reviews: string }> = {
   fr: {
     label: 'Groupe Santé Voyage en chiffres',
-    founded: 'Au service des voyageurs depuis',
+    since: 'depuis',
+    founded: 'au service des voyageurs',
     clinics: 'cliniques dans le Grand Montréal',
     travellers: 'voyageurs',
-    reviews: (count) => `sur Google (${count} avis, Groupe Santé Voyage et Priveo Santé)`,
+    reviews: 'sur Google',
   },
   en: {
     label: 'Groupe Santé Voyage in numbers',
-    founded: 'Serving travellers since',
+    since: 'since',
+    founded: 'serving travellers',
     clinics: 'clinics across Greater Montreal',
     travellers: 'travellers',
-    reviews: (count) => `on Google (${count} reviews, Groupe Santé Voyage and Priveo Santé)`,
+    reviews: 'on Google',
   },
 };
 

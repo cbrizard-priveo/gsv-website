@@ -18,8 +18,14 @@ const redirectUrls = (tag: string) =>
     return t.split(`${host}${from}"`).join(`${host}${to}"`).split(`${host}${esc(from)}"`).join(`${host}${esc(to)}"`);
   }, tag);
 
+// « Clinique du voyageur » is a competitor's name: imported page titles, headings, breadcrumbs and menu
+// labels say « Clinique santé-voyage » instead (client's request, 2026-11-29). URLs are left unchanged.
+const BRAND = /Clinique du [Vv]oyageur/g;
+const OUR_NAME = 'Clinique santé-voyage';
+
 export function withSeo(route: string, title: string, imported: string[]): { title: string; head: string[] } {
-  const head = imported.map(redirectUrls);
+  title = title.replace(BRAND, OUR_NAME);
+  const head = imported.map(redirectUrls).map((tag) => tag.replace(BRAND, OUR_NAME));
   const seo = seoFor(route);
   if (!seo) return { title, head };
   const description = seo.description;
@@ -60,7 +66,7 @@ export function withSeo(route: string, title: string, imported: string[]): { tit
  */
 export function withSeoBody(html: string, route: string, redirects: Record<string, string>): string {
   // Internal links need a trailing slash (trailingSlash: 'always'); files (with a dot) are left alone.
-  let out = html.replace(/href="(\/[^"?#.]*[^"?#./])([?#][^"]*)?"/g, (_, path, rest = '') => `href="${path}/${rest}"`);
+  let out = html.replace(BRAND, OUR_NAME).replace(/href="(\/[^"?#.]*[^"?#./])([?#][^"]*)?"/g, (_, path, rest = '') => `href="${path}/${rest}"`);
   for (const [from, to] of Object.entries(redirects)) out = out.split(`href="${from}"`).join(`href="${to}"`);
 
   // There are four clinics; the client confirmed there is no Pointe-Claire (West Island) clinic any more.

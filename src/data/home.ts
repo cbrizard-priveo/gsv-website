@@ -28,38 +28,38 @@ export const home: Record<Lang, HomeContent> = {
       // The homepage's meta description.
       text: 'Médecins et infirmières spécialisées en santé-voyage et en vaccination depuis 1997 à Montréal, Laval, Longueuil et Blainville',
       primary: { label: 'Prendre rendez-vous', href: BOOKING },
-      secondary: { label: 'Découvrir la clinique du voyageur', href: '/clinique-du-voyageur/' },
+      secondary: { label: 'Découvrir notre clinique santé-voyage', href: '/clinique-du-voyageur/' },
     },
     audience: {
       title: 'Nos services',
       // Card titles are the page titles.
       cards: [
-        { title: 'Clinique du voyageur', href: '/clinique-du-voyageur/', image: '/images/home/travel-main.jpg', alt: 'Voyageur qui consulte une carte avant une randonnée' },
+        { title: 'Clinique santé-voyage', href: '/clinique-du-voyageur/', image: '/images/home/travel-main.jpg', alt: 'Voyageur qui consulte une carte avant une randonnée' },
         { title: 'Vaccination générale', href: '/vaccination-generale/', image: '/images/home/vaccination.jpg', alt: 'Professionnel de la santé qui administre un vaccin dans le bras d’une patiente' },
         { title: 'Vaccination en entreprise', href: '/vaccination-en-entreprise/', image: '/wp-content/uploads/2021/12/groupe-sante-voyage-page-header-vaccination-pre-voyage-768x462.jpg', alt: 'Une femme reçoit un vaccin' },
       ],
     },
     about: {
       eyebrow: 'À propos du Groupe Santé Voyage',
-      title: 'Clinique du voyageur',
+      title: 'Clinique santé-voyage',
       titleEm: 'tout-en-un',
       paragraphs: [
-        'L’une des premières institutions à s’être intéressée à la santé des globe-trotteurs, le Groupe Santé Voyage est une clinique du voyageur qui prend en charge la planification médicale de votre périple.',
+        'L’une des premières institutions à s’être intéressée à la santé des globe-trotteurs, le Groupe Santé Voyage est une clinique santé-voyage qui prend en charge la planification médicale de votre périple.',
         'En mettant à votre disposition une gamme de services tels que la <a href="/vaccination/">vaccination voyage</a>, la <a href="/consultation/">consultation médicale pré-voyage</a> et la <a href="/prescription/">prescription de médicaments</a>, nous contribuons à votre tranquillité d’esprit à l’étranger.',
       ],
       cta: { label: 'Découvrir le groupe', href: '/a-propos/' },
       image: `${IMG}/2021/11/groupe-sante-voyage-tout-en-un.jpg`,
-      imageAlt: 'Rencontre en clinique du voyageur avec une spécialiste en santé-voyage',
+      imageAlt: 'Rencontre au Groupe Santé Voyage avec une spécialiste en santé-voyage',
     },
     points: {
       eyebrow: 'Notre expertise',
-      title: 'Les avantages de faire appel à notre clinique du voyageur',
+      title: 'Les avantages de faire appel au Groupe Santé Voyage',
       items: [
         { icon: 'compass', text: 'La combinaison de notre expérience et de l’expertise de nos experts de la santé promet de vous aider à voyager sans tracas.' },
         { icon: 'clipboard', text: 'Nos infirmières détiennent des compétences qui vont bien au-delà de l’administration d’un vaccin. En analysant les modalités de votre voyage, celles-ci sont en effet capables d’élaborer un plan d’action efficace et détaillé.' },
         { icon: 'globe', text: 'Puisqu’il s’agit d’un monde en constante évolution, notre équipe actualise fréquemment son savoir en risques sanitaires internationaux et contextes géopolitiques. Nous disposons de connaissances continuellement renouvelées quant aux restrictions et risques sanitaires internationaux.' },
       ],
-      cta: { label: 'Découvrir la clinique du voyageur', href: '/clinique-du-voyageur/' },
+      cta: { label: 'Découvrir notre clinique santé-voyage', href: '/clinique-du-voyageur/' },
     },
     team: {
       eyebrow: 'Notre équipe',
