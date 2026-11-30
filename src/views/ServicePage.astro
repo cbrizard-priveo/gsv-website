@@ -15,7 +15,6 @@ import VaccinationCalendar from '../components/priveo/VaccinationCalendar.astro'
 import { BOOKING, type Lang } from '../data/site';
 import { clinicCopy } from '../data/clinics';
 import { serviceCopy, type ServicePage } from '../data/services';
-import { tarifsCopy, vaccinePrices } from '../data/tarifs';
 import { vaccineSeo } from '../data/seo';
 import { vaccineList } from '../lib/vaccines';
 import { answerHtml, faqCopy, faqJsonLd, type FaqItem } from '../lib/faq';
@@ -36,7 +35,6 @@ const seo = seoFor(route);
 const t = serviceCopy[lang];
 const book = { label: t.book, href: BOOKING };
 const steps = clinicCopy[lang].steps;
-const money = new Intl.NumberFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', { style: 'currency', currency: 'CAD', minimumFractionDigits: 0 });
 
 // FAQ items by id, from every FAQ file.
 const faqFiles = import.meta.glob<{ items: FaqItem[] }>('../data/faq/*.json', { eager: true, import: 'default' });
@@ -49,25 +47,16 @@ const faqItems = (ids: string[]) =>
   });
 const allFaq = page.blocks.flatMap((b) => (b.type === 'faq' ? faqItems(b.ids) : []));
 
-// Vaccines block: every vaccine page (diseases without a vaccine left out), with its price when listed.
+// Vaccines block: a clickable tile per vaccine page (diseases without a vaccine left out), no prices.
 const topics = import.meta.glob<{ routes: Record<Lang, string> }>('../data/vaccines/*.json', { eager: true, import: 'default' });
 const topicByRoute = new Map<string, string>([
   ...Object.entries(topics).map(([f, j]) => [j.routes[lang], f.replace(/^.*\/|\.json$/g, '')] as [string, string]),
   [lang === 'fr' ? '/vaccination/rage/' : '/en/vaccination/rabies-vaccination/', 'rage'],
 ]);
-// The cheapest product for a page, and whether Priveo's list adds the visit fee to it (« + prix visite »).
-const lowest = (topic?: string) => {
-  const rows = vaccinePrices.filter((v) => v.topic === topic || (topic && v.also?.includes(topic))).sort((a, b) => a.price - b.price);
-  return rows[0];
-};
 const vaccineCards = (topics?: string[]) => vaccineList(lang)
   .filter((v) => !vaccineSeo[v.route]?.noVaccine)
   .filter((v) => !topics || topics.includes(topicByRoute.get(v.route) ?? ''))
-  .map((v) => {
-    const row = lowest(topicByRoute.get(v.route));
-    const meta = row ? `${t.price(money.format(row.price))}${row.plusVisit ? ` ${tarifsCopy[lang].vaccines.plusVisit}` : ''}` : undefined;
-    return { title: v.name, meta, href: v.route, linkLabel: t.more };
-  });
+  .map((v) => ({ label: v.name, href: v.route }));
 
 const head = seoHead({
   title: seo?.title ?? page.hero.title[lang],
@@ -125,9 +114,7 @@ const head = seoHead({
           </CardGrid>
         );
       if (block.type === 'vaccines') {
-        if (block.compact)
-          return <LinkTiles id={block.id} tagline={block.tagline[lang]} title={block.title[lang]} lede={block.lede[lang]} links={vaccineCards(block.topics).map((c) => ({ label: c.title, href: c.href }))} />;
-        return <CardGrid tagline={block.tagline[lang]} title={block.title[lang]} lede={[block.lede[lang], block.note?.[lang]].filter(Boolean).join(' ')} columns={4} tone="soft" cards={vaccineCards(block.topics)} />;
+        return <LinkTiles id={block.id} tagline={block.tagline[lang]} title={block.title[lang]} lede={[block.lede[lang], block.note?.[lang]].filter(Boolean).join(' ')} links={vaccineCards(block.topics)} />;
       }
       if (block.type === 'country') {
         const c = countries.find((x) => x.slug === block.slug);
