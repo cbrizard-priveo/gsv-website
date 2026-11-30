@@ -19,6 +19,11 @@
 }
 
 @layer gsv {
+  /* A callout that follows the section above it closely (e.g. « Vos médicaments habituels »). */
+  .pv .callout-band--tight {
+    padding-top: 0;
+  }
+
   /* Same space between tagline and title in every section header (the tagline is a <p>, which otherwise
      pushes the title down with Priveo's « p + h2 » margin). */
   .pv .section-header__tagline + .section-header__title {

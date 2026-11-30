@@ -15,9 +15,11 @@ interface Props {
   source?: { prefix: string; label: string; href: string };
   /** A photo: switches to the split layout (photo on one half, text on a deep blue panel). */
   image?: string;
+  /** Sits right under the section above it (no top padding), as its follow-up. */
+  tight?: boolean;
 }
 
-const { badge, title, text, cta, asideTitle, items, source, image } = Astro.props;
+const { badge, title, text, cta, asideTitle, items, source, image, tight } = Astro.props;
 ---
 
 <div class="pv">
@@ -43,7 +45,7 @@ const { badge, title, text, cta, asideTitle, items, source, image } = Astro.prop
   </div>
 </section>
 ) : (
-<section class="layout-section section callout-band callout-band--cool">
+<section class:list={['layout-section section callout-band callout-band--cool', { 'callout-band--tight': tight }]}>
   <div class="layout-element layout-container container">
     <div class="callout-band__card">
       <div class="callout-band__main">

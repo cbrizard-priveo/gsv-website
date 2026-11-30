@@ -97,6 +97,7 @@ const head = seoHead({
             asideTitle={block.asideTitle[lang]}
             items={block.items.map((i) => i[lang])}
             image={block.image}
+            tight={block.tight}
             source={block.source && { prefix: lang === 'fr' ? 'Source :' : 'Source:', label: block.source.label[lang], href: block.source.href[lang] }}
           />
         );

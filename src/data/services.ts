@@ -10,7 +10,7 @@ type Text = Record<Lang, string>;
 
 export type Block =
   | { type: 'steps'; tagline: Text; title: Text; steps: { title: Text; text: Text }[] }
-  | { type: 'callout'; image?: string; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
+  | { type: 'callout'; image?: string; tight?: true; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
   | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; source?: { label: Text; href: Text } }
   /** A clickable tile per vaccine page, name only (no price); `topics` limits them to those pages
    *  (src/data/vaccines keys, or « rage »); `note` is added after the lede. */
@@ -275,19 +275,26 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
+        // Priveo Santé's prescription renewal service, in its own words (priveosante.com/services/
+        // renouvellement-medicaments/, read 2026-11-29). No price: that page shows two different ones.
         type: 'callout',
-        badge: { fr: 'Bon à savoir', en: 'Good to know' },
+        tight: true,
+        badge: { fr: 'Avec Priveo Santé', en: 'With Priveo Santé' },
         title: { fr: 'Vos médicaments habituels', en: 'Your usual medications' },
         text: {
-          fr: 'La consultation santé-voyage porte seulement sur les médicaments liés à votre voyage. Pour renouveler vos médicaments habituels, vous pouvez prendre un autre rendez-vous avec un médecin ou une infirmière praticienne spécialisée (IPS).',
-          en: 'The travel health consultation covers only medications related to your trip. To renew your usual medications, you can book a separate appointment with a doctor or a nurse practitioner (IPS).',
+          fr: 'La consultation santé-voyage porte seulement sur les médicaments liés à votre voyage. Pour renouveler vos médicaments habituels avant de partir, Priveo Santé vous offre un service de renouvellement de médicaments, en clinique ou en ligne : un médecin ou une IPS évalue votre situation et peut délivrer une ordonnance pour la plupart des médicaments.',
+          en: 'The travel health consultation covers only medications related to your trip. To refill your usual medications before you leave, Priveo Santé offers a prescription refill service, in clinic or online: a doctor or IPS assesses your situation and can issue a prescription for most medications.',
         },
-        cta: { label: { fr: 'Consulter à distance', en: 'Consult remotely' }, href: tele },
-        asideTitle: { fr: 'En télémédecine aussi :', en: 'By telemedicine too:' },
+        cta: {
+          label: { fr: 'Renouveler mes médicaments', en: 'Refill my prescriptions' },
+          href: { fr: 'https://priveosante.com/services/renouvellement-medicaments/', en: 'https://priveosante.com/en/services/prescription-refills/' },
+        },
+        asideTitle: { fr: 'Renouvellement de médicaments :', en: 'Prescription refills:' },
         items: [
-          { fr: 'Évaluation de votre itinéraire et des risques', en: 'Assessment of your itinerary and the risks' },
-          { fr: 'Conseils santé pour votre voyage', en: 'Health advice for your trip' },
-          { fr: 'Au besoin, une prescription envoyée à votre pharmacie', en: 'If needed, a prescription sent to your pharmacy' },
+          { fr: 'Avec nos médecins et IPS', en: 'With our doctors and IPS' },
+          { fr: 'Consultations en clinique et en virtuel', en: 'In-clinic and virtual consultations' },
+          { fr: 'Ordonnance envoyée directement à votre pharmacie', en: 'Prescription sent directly to your pharmacy' },
+          { fr: 'Pour les patients de tous les âges', en: 'For patients of all ages' },
         ],
       },
       { type: 'faq', ids: ['paludisme-medicaments-duree', 'diarrhee-du-voyageur-prevenir', 'dukoral-diarrhee-du-voyageur', 'medicaments-habituels', 'telemedecine'] },
