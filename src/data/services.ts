@@ -369,21 +369,20 @@ export const servicePages: ServicePage[] = [
         fr: 'Offrir la santé à vos employés, c’est possible, et nous nous déplaçons. Nous accompagnons aussi les écoles et les groupes de voyageurs.',
         en: 'Offering health to your employees is possible, and we come to you. We also serve schools and groups of travellers.',
       },
-      // Unsplash faEfWCdOKIg (Unsplash licence), downloaded 2026-11-30.
-      image: { src: '/images/photos/entreprise.jpg', width: 1600, height: 1068, alt: { fr: 'Une équipe réunie autour d’une table de conférence', en: 'A team around a conference table' } },
+      // Unsplash gMsnXqILjp4 (Unsplash licence), downloaded 2026-11-30.
+      image: { src: '/images/photos/entreprise.jpg', width: 1600, height: 1067, alt: { fr: 'Une présentation devant une équipe en salle de conférence', en: 'A presentation to a team in a conference room' } },
     },
     blocks: [
       {
         // The group offer as the client described it (2026-11-30).
         type: 'highlights',
         tagline: { fr: 'Notre offre de groupe', en: 'Our group offer' },
-        title: { fr: 'Simple pour vous, de 5 à 200 personnes', en: 'Simple for you, from 5 to 200 people' },
+        title: { fr: 'Une offre clé en main pour votre groupe', en: 'A turnkey offer for your group' },
         items: [
-          { icon: 'users', label: { fr: 'Groupes de 5 à 200 personnes', en: 'Groups of 5 to 200 people' } },
-          { icon: 'tag', label: { fr: 'Tarif fixe', en: 'Fixed rate' } },
+          { icon: 'users', label: { fr: 'Groupes de 10 à 200 personnes', en: 'Groups of 10 to 200 people' } },
           { icon: 'map-pin', label: { fr: 'Partout dans le Grand Montréal', en: 'Anywhere in Greater Montreal' } },
           { icon: 'info', label: { fr: 'Séance d’information gratuite', en: 'Free information session' } },
-          { icon: 'calendar', label: { fr: 'Plateforme de prise de rendez-vous personnalisée', en: 'Custom booking platform' } },
+          { icon: 'calendar', label: { fr: 'Plateforme personnalisée', en: 'Custom platform' } },
         ],
       },
       {
