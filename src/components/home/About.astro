@@ -1,5 +1,6 @@
 ---
 // Image and text side by side, after Priveo's feature split.
+import { sharpest } from '../../lib/images';
 import Icon from '../Icon.astro';
 import type { HomeContent } from '../../data/home';
 
@@ -13,7 +14,7 @@ const { content } = Astro.props;
 <section class="gsv-section about">
   <div class="gsv-container about__grid">
     <figure class="about__media">
-      <img src={content.image} alt={content.imageAlt} loading="lazy" width="625" height="400" />
+      <img src={sharpest(content.image)} alt={content.imageAlt} loading="lazy" width="625" height="400" />
     </figure>
     <div class="about__text">
       <span class="gsv-eyebrow">{content.eyebrow}</span>

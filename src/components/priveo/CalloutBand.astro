@@ -1,5 +1,6 @@
 ---
 // Priveo's callout band (web-priveo-sante: sections/Cta.astro, the « callout-band » layout).
+import { sharpest } from '../../lib/images';
 import Icon from '../Icon.astro';
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
@@ -28,7 +29,7 @@ const { badge, title, text, cta, asideTitle, items, source, image, tight } = Ast
   <div class="layout-element layout-container container">
     <div class="callout-media__card">
       <div class="callout-media__photo">
-        <img src={image} alt="" loading="lazy" decoding="async" />
+        <img src={sharpest(image)} alt="" loading="lazy" decoding="async" />
       </div>
       <div class="callout-media__body">
         <span class="callout-media__badge">{badge}</span>

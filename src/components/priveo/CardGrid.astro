@@ -1,6 +1,7 @@
 ---
 // A Priveo section of cards (section header + card grid, as in web-priveo-sante's service grids): each card
 // has a title, a short text (HTML), and optionally a photo, a meta line (e.g. a price) and a link.
+import { sharpest } from '../../lib/images';
 import Icon from '../Icon.astro';
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
@@ -41,7 +42,7 @@ const { tagline, title, lede, cards, columns = 3, id, tone = 'plain' } = Astro.p
             <article class="layout-element layout-container card card--service card--elevated">
               {card.image && (
                 <div class="layout-element layout-stack card__media">
-                  <img class="layout-element media-image card__image css-filter size-large" src={card.image} alt="" loading="lazy" decoding="async" />
+                  <img class="layout-element media-image card__image css-filter size-large" src={sharpest(card.image)} alt="" loading="lazy" decoding="async" />
                 </div>
               )}
               <div class="layout-element layout-stack card__content">

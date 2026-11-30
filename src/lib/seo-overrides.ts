@@ -1,4 +1,5 @@
 // Applies src/data/seo.ts to the SEO tags kept from the WordPress pages (meta, Open Graph, Yoast JSON-LD).
+import { sharpest } from './images';
 import * as cheerio from 'cheerio';
 import { seoFor } from '../data/seo';
 import siteRedirects from '../data/redirects.json';
@@ -66,7 +67,7 @@ export function withSeo(route: string, title: string, imported: string[]): { tit
  */
 export function withSeoBody(html: string, route: string, redirects: Record<string, string>): string {
   // Internal links need a trailing slash (trailingSlash: 'always'); files (with a dot) are left alone.
-  let out = html.replace(BRAND, OUR_NAME).replace(/href="(\/[^"?#.]*[^"?#./])([?#][^"]*)?"/g, (_, path, rest = '') => `href="${path}/${rest}"`);
+  let out = html.replace(BRAND, OUR_NAME).replace(/(<img[^>]*\ssrc=")(\/wp-content\/uploads\/[^"]+)/g, (_, pre, src) => pre + sharpest(src)).replace(/href="(\/[^"?#.]*[^"?#./])([?#][^"]*)?"/g, (_, path, rest = '') => `href="${path}/${rest}"`);
   for (const [from, to] of Object.entries(redirects)) out = out.split(`href="${from}"`).join(`href="${to}"`);
 
   // There are four clinics; the client confirmed there is no Pointe-Claire (West Island) clinic any more.

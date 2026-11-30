@@ -1,5 +1,6 @@
 ---
 // Three photo cards with a frosted label, after Priveo's audience cards.
+import { sharpest } from '../../lib/images';
 import type { HomeContent } from '../../data/home';
 
 interface Props {
@@ -19,7 +20,7 @@ const { content } = Astro.props;
         content.cards.map((card) => (
           <li>
             <a class="audience__card" href={card.href}>
-              <img src={card.image} alt={card.alt} loading="lazy" />
+              <img src={sharpest(card.image)} alt={card.alt} loading="lazy" />
               <span class="audience__label">
                 <span class="audience__title">{card.title}</span>
               </span>

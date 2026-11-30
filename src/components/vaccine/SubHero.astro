@@ -1,5 +1,6 @@
 ---
 // Split hero: pale-blue text panel and a photo with the clinic locations, after Priveo's service pages.
+import { sharpest } from '../../lib/images';
 import Icon from '../Icon.astro';
 import { CLINICS } from '../../data/site';
 
@@ -44,7 +45,7 @@ const places = CLINICS.map((c) => c.city.replace(/\s*\(.*\)$/, ''));
     <a class="gsv-button" href={cta.href}>{cta.label}<Icon name="arrow-right" /></a>
   </div>
   <div class="sub-hero__media">
-    <img src={image} alt="" fetchpriority="high" />
+    <img src={sharpest(image)} alt="" fetchpriority="high" />
     <ul class="sub-hero__places">
       {
         places.map((place) => (
