@@ -17,6 +17,7 @@ import { clinicCopy } from '../data/clinics';
 import { serviceCopy, type ServicePage } from '../data/services';
 import { vaccineSeo } from '../data/seo';
 import { vaccineList } from '../lib/vaccines';
+import { vaccineNames } from '../data/vaccine-names';
 import { answerHtml, faqCopy, faqJsonLd, type FaqItem } from '../lib/faq';
 import { seoFor } from '../data/seo';
 import { seoHead } from '../lib/seo';
@@ -47,7 +48,8 @@ const faqItems = (ids: string[]) =>
   });
 const allFaq = page.blocks.flatMap((b) => (b.type === 'faq' ? faqItems(b.ids) : []));
 
-// Vaccines block: a clickable tile per vaccine page (diseases without a vaccine left out), no prices.
+// Vaccines block: a clickable tile per vaccine page (diseases without a vaccine left out): the disease and
+// the vaccine's product name(s) (src/data/vaccine-names.ts), no prices.
 const topics = import.meta.glob<{ routes: Record<Lang, string> }>('../data/vaccines/*.json', { eager: true, import: 'default' });
 const topicByRoute = new Map<string, string>([
   ...Object.entries(topics).map(([f, j]) => [j.routes[lang], f.replace(/^.*\/|\.json$/g, '')] as [string, string]),
@@ -56,7 +58,12 @@ const topicByRoute = new Map<string, string>([
 const vaccineCards = (topics?: string[]) => vaccineList(lang)
   .filter((v) => !vaccineSeo[v.route]?.noVaccine)
   .filter((v) => !topics || topics.includes(topicByRoute.get(v.route) ?? ''))
-  .map((v) => ({ label: v.name, href: v.route }));
+  .map((v) => {
+    const names = vaccineNames[topicByRoute.get(v.route) ?? ''];
+    if (!names) throw new Error(`vaccine tiles: no entry in src/data/vaccine-names.ts for ${v.route}`);
+    return { label: names.disease[lang], note: names.vaccine, href: v.route };
+  })
+  .sort((a, b) => a.label.localeCompare(b.label, lang));
 
 const head = seoHead({
   title: seo?.title ?? page.hero.title[lang],
