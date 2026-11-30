@@ -88,7 +88,7 @@ const items = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0;
-    padding: 40px 16px;
+    padding: 32px 16px;
     border-radius: 28px;
     background:
       radial-gradient(120% 140% at 100% 0%, rgba(111, 177, 255, 0.22), transparent 55%),
@@ -98,28 +98,37 @@ const items = [
     list-style: none;
   }
   .stats__item {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    min-height: 150px;
     padding: 4px 20px;
     text-align: center;
+  }
+  .stats__item > :not(.stats__icon) {
+    position: relative;
   }
   .stats__item + .stats__item {
     border-left: 1px solid rgba(255, 255, 255, 0.18);
   }
+  /* A large, faint icon behind each number. */
   .stats__icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    margin-bottom: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: var(--gsv-white);
+    opacity: 0.1;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
   .stats__icon :global(svg) {
-    width: 24px;
-    height: 24px;
+    display: block;
+    width: 140px;
+    height: 140px;
+    stroke-width: 1;
   }
   .stats__value {
     font: 500 clamp(38px, 3.6vw, 52px) / 1 var(--gsv-font-serif);
@@ -153,7 +162,11 @@ const items = [
       padding: 28px 8px;
       border-radius: 22px;
     }
+    .stats__band {
+      row-gap: 12px;
+    }
     .stats__item {
+      min-height: 120px;
       padding-inline: 8px;
     }
     .stats__value {
@@ -161,6 +174,10 @@ const items = [
     }
     .stats__label {
       font-size: 14px;
+    }
+    .stats__icon :global(svg) {
+      width: 88px;
+      height: 88px;
     }
   }
 </style>
