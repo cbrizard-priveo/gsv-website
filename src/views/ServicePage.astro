@@ -112,6 +112,11 @@ const head = seoHead({
             tone={block.tone}
             cards={block.cards.map((c) => ({ title: c.title[lang], text: c.text[lang], href: c.href?.[lang], linkLabel: c.linkLabel?.[lang], image: c.image }))}
           >
+            {block.cta && (
+              <p class="service-cta">
+                <a class="action-button btn btn--primary button-base" href={block.cta.href[lang]}>{block.cta.label[lang]}</a>
+              </p>
+            )}
             {block.source && (
               <div class="service-source">
                 <p>

@@ -460,6 +460,11 @@
     }
   }
   /* Source and link under a country block on a service page (e.g. Hajj and Umrah). */
+  /* One call to action under a row of cards. */
+  .pv .service-cta {
+    margin-top: 2rem;
+    text-align: center;
+  }
   .pv .service-source {
     max-width: 48rem;
     margin: 2rem auto 0;

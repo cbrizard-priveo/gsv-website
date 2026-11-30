@@ -11,7 +11,7 @@ type Text = Record<Lang, string>;
 export type Block =
   | { type: 'steps'; tagline: Text; title: Text; steps: { title: Text; text: Text }[] }
   | { type: 'callout'; image?: string; tight?: true; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
-  | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; source?: { label: Text; href: Text } }
+  | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; cta?: { label: Text; href: Text }; source?: { label: Text; href: Text } }
   /** A clickable tile per vaccine page, name only (no price); `topics` limits them to those pages
    *  (src/data/vaccines keys, or « rage »); `note` is added after the lede. */
   | { type: 'vaccines'; id?: string; tagline: Text; title: Text; lede: Text; note?: Text; topics?: string[] }
@@ -566,36 +566,24 @@ export const servicePages: ServicePage[] = [
         tagline: { fr: 'Coût des vaccins', en: 'Cost of vaccines' },
         title: { fr: 'Vaccins gratuits ou payants ?', en: 'Free or paid vaccines?' },
         lede: { fr: 'Selon le vaccin et votre situation, la vaccination peut être gratuite ou non.', en: 'Depending on the vaccine and your situation, vaccination may or may not be free.' },
-        columns: 3,
+        columns: 2,
         cards: [
           {
             title: { fr: 'Vaccins gratuits', en: 'Free vaccines' },
             text: {
-              fr: '<p>Le Programme québécois d’immunisation offre gratuitement certains vaccins du calendrier à toute personne vivant au Québec, et d’autres selon votre santé, votre âge, vos habitudes de vie ou votre travail.</p>',
-              en: '<p>The Québec Immunization Program offers some schedule vaccines free to anyone living in Québec, and others depending on your health, age, lifestyle or work.</p>',
+              fr: '<p>Le Programme québécois d’immunisation offre gratuitement certains vaccins du calendrier à toute personne vivant au Québec, et d’autres selon votre santé, votre âge, vos habitudes de vie ou votre travail. Vous y êtes admissible ? Recevez-le dans nos cliniques, avec des frais d’injection de 20 $.</p>',
+              en: '<p>The Québec Immunization Program offers some schedule vaccines free to anyone living in Québec, and others depending on your health, age, lifestyle or work. Eligible? Get it at our clinics, with a $20 injection fee.</p>',
             },
-            href: { fr: 'https://www.quebec.ca/sante/conseils-et-prevention/vaccination/programme-quebecois-d-immunisation', en: 'https://www.quebec.ca/en/health/advice-and-prevention/vaccination/quebec-immunisation-program' },
-            linkLabel: { fr: 'Le programme sur Québec.ca', en: 'The program on Québec.ca' },
           },
           {
             title: { fr: 'Vaccins non couverts', en: 'Vaccines not covered' },
             text: {
-              fr: '<p>D’autres vaccins peuvent être recommandés sans être gratuits. Dans nos cliniques, vous payez alors seulement le prix du vaccin : aucuns frais d’injection ne s’ajoutent.</p>',
-              en: '<p>Other vaccines may be recommended without being free. At our clinics, you then pay only the price of the vaccine: no injection fee is added.</p>',
+              fr: '<p>D’autres vaccins peuvent être recommandés sans être gratuits. Dans nos cliniques, vous payez alors seulement le prix du vaccin : aucuns frais d’injection ne s’ajoutent. Plusieurs assureurs privés en remboursent une partie ou la totalité.</p>',
+              en: '<p>Other vaccines may be recommended without being free. At our clinics, you then pay only the price of the vaccine: no injection fee is added. Many private insurers reimburse part or all of it.</p>',
             },
-            href: tarifs,
-            linkLabel: { fr: 'Voir nos tarifs', en: 'See our prices' },
-          },
-          {
-            title: { fr: 'Un vaccin gratuit, chez nous', en: 'A free vaccine, with us' },
-            text: {
-              fr: '<p>Vous êtes admissible à un vaccin gratuit ? Recevez-le dans nos cliniques, avec des frais d’injection de 20 $. Votre professionnel de la santé ou votre CLSC peut vous dire lesquels vous sont offerts.</p>',
-              en: '<p>Eligible for a free vaccine? Get it at our clinics, with a $20 injection fee. Your health professional or CLSC can tell you which ones you are eligible for.</p>',
-            },
-            href: booking,
-            linkLabel: { fr: 'Prendre rendez-vous', en: 'Book an appointment' },
           },
         ],
+        cta: { label: { fr: 'Contactez-nous pour en savoir plus', en: 'Contact us to learn more' }, href: contact },
         source: {
           label: { fr: 'Québec.ca, « Programme québécois d’immunisation » (mis à jour le 12 novembre 2026)', en: 'Québec.ca, “Québec Immunization Program” (French page updated November 12, 2026)' },
           href: { fr: 'https://www.quebec.ca/sante/conseils-et-prevention/vaccination/programme-quebecois-d-immunisation', en: 'https://www.quebec.ca/en/health/advice-and-prevention/vaccination/quebec-immunisation-program' },
