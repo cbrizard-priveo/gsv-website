@@ -27,9 +27,16 @@ const { lang } = Astro.props;
 const route = lang === 'fr' ? '/' : '/en/';
 const page = (pages as WpPageData[]).find((p) => p.route === route)!;
 const content = home[lang];
+// The imported Yoast head has no hreflang: link the French and English homepages to each other.
+const head = [
+  ...page.head,
+  '<link rel="alternate" hreflang="fr-CA" href="https://cliniquesantevoyage.com/">',
+  '<link rel="alternate" hreflang="en-CA" href="https://cliniquesantevoyage.com/en/">',
+  '<link rel="alternate" hreflang="x-default" href="https://cliniquesantevoyage.com/">',
+];
 ---
 
-<BaseLayout lang={lang} htmlLang={page.htmlLang} title={page.title} head={page.head} route={route} alt={page.alt}>
+<BaseLayout lang={lang} htmlLang={page.htmlLang} title={page.title} head={head} route={route} alt={page.alt}>
   <Hero content={content.hero} lang={lang} />
   <AlertsBanner lang={lang} />
   <Destinations lang={lang} />

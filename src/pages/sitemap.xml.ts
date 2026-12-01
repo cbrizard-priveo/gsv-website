@@ -5,6 +5,7 @@ import redirects from '../data/redirects.json';
 import type { WpPageData } from '../layouts/WpPage.astro';
 import { countries, countryPath, hubPath } from '../lib/countries';
 import { absolute } from '../lib/seo';
+import { isThinArchive } from '../lib/seo-overrides';
 import { clinicPages, clinicPath, clinicsHubPath } from '../data/clinics';
 import { tarifsCopy } from '../data/tarifs';
 
@@ -22,6 +23,7 @@ const isJunk = (route: string) => {
     route.includes('/wp-json/') ||
     route in redirects ||
     /^\/(en\/)?\d{4}\//.test(route) ||
+    isThinArchive(route) ||
     !!page?.head.some((tag) => /<meta name="robots"[^>]*noindex/.test(tag))
   );
 };

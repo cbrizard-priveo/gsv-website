@@ -8,7 +8,7 @@ import ClinicMap from '../components/priveo/ClinicMap.astro';
 import Icon from '../components/Icon.astro';
 import { BOOKING, CONTACT, type Lang } from '../data/site';
 import { serviceCopy } from '../data/services';
-import { seoHead } from '../lib/seo';
+import { pageJsonLd, seoHead } from '../lib/seo';
 import '../styles/priveo/sections.css';
 import '../styles/sections.css';
 
@@ -85,12 +85,15 @@ const info = [
   { icon: 'clock', label: copy.hours, value: CONTACT.hours[lang] },
 ];
 
+const description =
+  `${copy.h1}. ${copy.phone} : ${CONTACT.phone}. ${copy.email} : ${CONTACT.email}.`.replace(/ :/g, lang === 'fr' ? ' :' : ':').replace('?.', '?');
 const head = seoHead({
   title: copy.title,
-  description: `${copy.h1}. ${copy.phone} : ${CONTACT.phone}. ${copy.email} : ${CONTACT.email}.`.replace(/ :/g, lang === 'fr' ? ' :' : ':').replace('?.', '?'),
+  description,
   path: route,
   lang,
   alternates: { fr: '/contact/', en: '/en/contact/' },
+  jsonLd: pageJsonLd({ type: 'ContactPage', title: copy.title, description, path: route, lang }),
 });
 ---
 

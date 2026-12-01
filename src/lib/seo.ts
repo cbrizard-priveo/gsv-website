@@ -33,3 +33,55 @@ export function seoHead({ description, path, alternates, lang, title, image, jso
 }
 
 export const absolute = (path: string) => `${SITE}${path}`;
+
+/**
+ * JSON-LD for a page built from our own data: the page (WebPage, AboutPage, ContactPage…), its breadcrumb
+ * from the homepage, and the organization (Groupe Santé Voyage, with its main phone and email).
+ */
+export function pageJsonLd({ type = 'WebPage', title, description, path, lang, extra = [] }: {
+  type?: string;
+  title: string;
+  description: string;
+  path: string;
+  lang: 'fr' | 'en';
+  extra?: object[];
+}): object {
+  const home = lang === 'fr' ? '/' : '/en/';
+  const org = {
+    '@type': 'MedicalOrganization',
+    '@id': `${SITE}/#organization`,
+    name: 'Groupe Santé Voyage',
+    alternateName: 'Clinique Santé Voyage',
+    url: `${SITE}/`,
+    logo: `${SITE}/wp-content/uploads/2023/08/Logo_GSV_FR.png`,
+    telephone: '+1-855-582-2246',
+    email: 'info@cliniquesantevoyage.com',
+    foundingDate: '1997',
+    sameAs: ['https://www.facebook.com/groupesantevoyage', 'https://www.instagram.com/grsantevoyage/', 'https://www.linkedin.com/company/10534724/'],
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': type,
+        '@id': `${SITE}${path}`,
+        url: `${SITE}${path}`,
+        name: title,
+        description,
+        inLanguage: lang === 'fr' ? 'fr-CA' : 'en-CA',
+        publisher: { '@id': org['@id'] },
+        breadcrumb: { '@id': `${SITE}${path}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SITE}${path}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: lang === 'fr' ? 'Accueil' : 'Home', item: `${SITE}${home}` },
+          { '@type': 'ListItem', position: 2, name: title.replace(/\s*\|.*$/, '') },
+        ],
+      },
+      org,
+      ...extra,
+    ],
+  };
+}
