@@ -95,8 +95,8 @@ export const servicePages: ServicePage[] = [
           {
             title: { fr: 'Nous vous conseillons', en: 'We advise you' },
             text: {
-              fr: 'Vous recevez des conseils santé pour votre voyage, des recommandations de vaccins et, au besoin, une prescription.',
-              en: 'You receive health advice for your trip, vaccine recommendations and, if needed, a prescription.',
+              fr: 'Vous recevez des conseils santé pour votre voyage, des recommandations de vaccins et, au besoin, une prescription de médicaments.',
+              en: 'You receive health advice for your trip, vaccine recommendations and, if needed, a prescription for medication.',
             },
           },
           {
