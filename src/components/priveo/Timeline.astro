@@ -1,7 +1,7 @@
 ---
-// The company's story in two eras (Groupe Santé Voyage, then Priveo Santé): each era under its logo and
-// period, its milestones as cards along a dotted line, in the site's card style. Planned milestones get a
-// dashed card and a « À venir » tag. From the client's timeline image (2026-12-01). Stacks on small screens.
+// The company's story on one line: milestone cards along a dotted line, each era's logo (Groupe Santé Voyage,
+// then Priveo Santé) above its own cards, in the site's card style. A planned milestone gets a dashed card
+// and a « À venir » tag. From the client's timeline image (2026-12-01). Stacks vertically on smaller screens.
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
 
@@ -10,10 +10,11 @@ interface Props {
   title: string;
   lede?: string;
   planned: string;
-  eras: { tone: 'gsv' | 'priveo'; period: string; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
+  eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
 }
 
 const { tagline, title, lede, planned, eras } = Astro.props;
+const count = eras.reduce((n, e) => n + e.items.length, 0);
 ---
 
 <div class="pv">
@@ -24,15 +25,14 @@ const { tagline, title, lede, planned, eras } = Astro.props;
         <h2 class="layout-element typography-heading section-header__title font-secondary">{title}</h2>
         {lede && <p class="layout-element text-inline section-header__description">{lede}</p>}
       </div>
-      <div class="timeline">
+      <div class="timeline" style={`--n: ${count}`}>
         {
           eras.map((era) => (
-            <div class={`timeline__era timeline__era--${era.tone}`}>
+            <div class={`timeline__era timeline__era--${era.tone}`} style={`--span: ${era.items.length}`}>
               <div class="timeline__head">
                 <img class="timeline__logo" src={era.logo.src} alt={era.logo.alt} width={era.logo.width} height={era.logo.height} loading="lazy" />
-                <span class="timeline__period">{era.period}</span>
               </div>
-              <ol class="timeline__track" style={`--n: ${era.items.length}`}>
+              <ol class="timeline__track">
                 {era.items.map((item) => (
                   <li class:list={['timeline__item', { 'timeline__item--future': item.future }]}>
                     <span class="timeline__dot" aria-hidden="true" />

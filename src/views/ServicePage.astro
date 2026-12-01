@@ -114,7 +114,7 @@ const head = seoHead({
             title={block.title[lang]}
             lede={block.lede?.[lang]}
             planned={lang === 'fr' ? 'à venir' : 'planned'}
-            eras={block.eras.map((e) => ({ tone: e.tone, period: e.period[lang], logo: { ...e.logo, alt: e.logo.alt[lang] }, items: e.items.map((i) => ({ year: i.year, text: i.text[lang], future: i.future })) }))}
+            eras={block.eras.map((e) => ({ tone: e.tone, logo: { ...e.logo, alt: e.logo.alt[lang] }, items: e.items.map((i) => ({ year: i.year, text: i.text[lang], future: i.future })) }))}
           />
         );
       if (block.type === 'people')
