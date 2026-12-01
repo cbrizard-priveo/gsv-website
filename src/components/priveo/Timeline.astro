@@ -10,7 +10,7 @@ interface Props {
   title: string;
   lede?: string;
   planned: string;
-  eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
+  eras: { tone: 'gsv' | 'priveo'; label?: string; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
 }
 
 const { tagline, title, lede, planned, eras } = Astro.props;
@@ -30,6 +30,7 @@ const count = eras.reduce((n, e) => n + e.items.length, 0);
           eras.map((era) => (
             <div class={`timeline__era timeline__era--${era.tone}`} style={`--span: ${era.items.length}`}>
               <div class="timeline__head">
+                {era.label && <span class="timeline__label">{era.label}</span>}
                 <img class="timeline__logo" src={era.logo.src} alt={era.logo.alt} width={era.logo.width} height={era.logo.height} loading="lazy" />
               </div>
               <ol class="timeline__track">

@@ -23,7 +23,7 @@ export type Block =
   /** Rows of a country page (src/data/countries/<slug>.json), word for word, with the INSPQ source. */
   | { type: 'country'; slug: string; tagline: Text; title: Text; lede: Text; rows: string[]; all: Text }
   /** The company's story in two eras, each under its logo; `future` greys a planned milestone. */
-  | { type: 'timeline'; tagline?: Text; title: Text; lede?: Text; eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: Text; width: number; height: number }; items: { year: string; text: Text; future?: true }[] }[] }
+  | { type: 'timeline'; tagline?: Text; title: Text; lede?: Text; eras: { tone: 'gsv' | 'priveo'; label?: Text; logo: { src: string; alt: Text; width: number; height: number }; items: { year: string; text: Text; future?: true }[] }[] }
   /** People with a square portrait, a role and a short bio (e.g. the founders). */
   | { type: 'people'; tagline?: Text; title: Text; people: { name: Text; role: Text; text: Text; image: string }[] }
   /** The homepage's Google review cards (src/data/home.ts). */
@@ -955,6 +955,7 @@ export const servicePages: ServicePage[] = [
           },
           {
             tone: 'priveo',
+            label: { fr: 'propulsé par', en: 'powered by' },
             logo: { src: '/wp-content/uploads/2023/08/PriveoSanteLogo.svg', alt: { fr: 'Priveo Santé', en: 'Priveo Santé' }, width: 125, height: 42 },
             items: [
               { year: '2024', text: { fr: 'Nouvelle clinique à Longueuil', en: 'New clinic in Longueuil' } },

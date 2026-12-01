@@ -798,6 +798,19 @@
     background: var(--primary-l-6);
     box-sizing: content-box;
   }
+  /* « propulsé par » beside the Priveo logo, on the same masking background as the logo. */
+  .pv .timeline__label {
+    position: relative;
+    padding: 6px 0 0 18px;
+    background: var(--primary-l-6);
+    color: #1d2b52;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pv .timeline__label + .timeline__logo {
+    padding-left: 8px;
+  }
   .pv .timeline__era--gsv .timeline__logo {
     height: 64px;
   }
@@ -895,6 +908,9 @@
     }
     .pv .timeline__logo {
       padding-inline: 0;
+    }
+    .pv .timeline__label {
+      padding: 4px 0 0;
     }
     .pv .timeline__head::before {
       display: none;
