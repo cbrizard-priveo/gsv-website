@@ -759,7 +759,7 @@
     display: grid;
     grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
     column-gap: 20px;
-    row-gap: 16px;
+    row-gap: 10px;
     width: 100%;
   }
   .pv .timeline__era {
@@ -770,19 +770,36 @@
     --line: #1d2b52;
   }
   .pv .timeline__head {
+    position: relative;
     display: flex;
     grid-row: 1;
     grid-column: span var(--span);
-    align-items: flex-end;
-    min-height: 60px;
+    justify-content: center;
+    align-items: center;
+    height: 72px;
+  }
+  /* A bracket over the era's cards, with the logo set into its top edge like a legend. */
+  .pv .timeline__head::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 2px solid var(--primary-l-4);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
   }
   .pv .timeline__logo {
+    position: relative;
     width: auto;
-    height: 44px;
+    height: 40px;
+    padding-inline: 18px;
+    background: var(--primary-l-6);
+    box-sizing: content-box;
   }
   .pv .timeline__era--gsv .timeline__logo {
     height: 64px;
-    margin-bottom: -8px;
   }
   .pv .timeline__track {
     display: contents;
@@ -873,7 +890,14 @@
       display: block;
     }
     .pv .timeline__head {
-      min-height: 0;
+      justify-content: flex-start;
+      height: auto;
+    }
+    .pv .timeline__logo {
+      padding-inline: 0;
+    }
+    .pv .timeline__head::before {
+      display: none;
     }
     .pv .timeline__track {
       position: relative;
