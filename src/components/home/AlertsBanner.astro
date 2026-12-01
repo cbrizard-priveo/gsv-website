@@ -13,9 +13,11 @@ interface Props {
 
 const { lang, max = 4 } = Astro.props;
 const items = alerts.slice(0, max);
+// The most recent INSPQ update among the alerts shown.
+const latest = items.reduce((d, a) => (a.updated > d ? a.updated : d), '');
 const t = {
-  fr: { label: 'Alertes santé-voyage', outbreak: 'éclosion en cours', updated: 'Fiche de l’INSPQ mise à jour le', source: 'Selon l’INSPQ' },
-  en: { label: 'Travel health alerts', outbreak: 'ongoing outbreak', updated: 'INSPQ page updated', source: 'According to the INSPQ' },
+  fr: { label: 'Alertes santé-voyage', outbreak: 'éclosion en cours', updated: 'Fiche de l’INSPQ mise à jour le', source: 'Selon l’INSPQ', asOf: 'mise à jour du' },
+  en: { label: 'Travel health alerts', outbreak: 'ongoing outbreak', updated: 'INSPQ page updated', source: 'According to the INSPQ', asOf: 'updated' },
 }[lang];
 ---
 
@@ -39,7 +41,7 @@ const t = {
             </li>
           ))}
         </ul>
-        <p class="alerts__source">{t.source}</p>
+        <p class="alerts__source">{t.source}, {t.asOf} <time datetime={latest}>{formatDate(latest, lang)}</time></p>
       </div>
     </aside>
   )
