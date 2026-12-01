@@ -1,0 +1,169 @@
+---
+// The Contact page (/contact/, /en/contact/), rebuilt in the site's design from the old page's content:
+// phone, fax, email and hours as cards beside the contact form, the clinic map, then the privacy officer.
+// The form keeps the old page's fields and names; it doesn't submit yet (forms are on hold).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSub from '../components/priveo/HeroSub.astro';
+import ClinicMap from '../components/priveo/ClinicMap.astro';
+import Icon from '../components/Icon.astro';
+import { BOOKING, CONTACT, type Lang } from '../data/site';
+import { serviceCopy } from '../data/services';
+import { seoHead } from '../lib/seo';
+import '../styles/priveo/sections.css';
+import '../styles/sections.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const route = lang === 'fr' ? '/contact/' : '/en/contact/';
+const other = lang === 'fr' ? '/en/contact/' : '/contact/';
+const book = { label: serviceCopy[lang].book, href: BOOKING };
+const FAX = '579-306-0313';
+const colon = lang === 'fr' ? ' :' : ':';
+
+const copy = {
+  fr: {
+    title: 'Contact | Groupe Santé Voyage',
+    tagline: 'Contactez-nous',
+    h1: 'Besoin d’assistance ? Contactez notre équipe dès aujourd’hui',
+    image: 'Réception d’une clinique du Groupe Santé Voyage',
+    infoTitle: 'Nous joindre',
+    phone: 'Téléphone',
+    fax: 'Fax',
+    email: 'Adresse email',
+    hours: 'Heures de service',
+    formTitle: 'Contactez-nous',
+    fields: { firstname: 'Prénom', name: 'Nom', email: 'Courriel', phone: 'Téléphone', clinic: 'Clinique', message: 'Message' },
+    phonePattern: 'Seuls les caractères de numéros de téléphone (#, -, *, etc.) sont acceptés.',
+    clinics: [
+      ['', 'Sélectionner une clinique'],
+      ['Toutes les cliniques', 'Toutes les cliniques'],
+      ['Laval - Boulevard Saint-Martin', 'Laval - Boulevard Saint-Martin'],
+      ['Blainville - Pharmacie Familiprix', 'Blainville - Pharmacie Familiprix'],
+      ['Outremont - Montréal', 'Outremont - Montréal'],
+      ['Saint-Hubert - Longueuil', 'Saint-Hubert - Longueuil'],
+    ],
+    send: 'Envoyer',
+    privacy: 'Responsable désigné pour la protection des renseignements personnels au sein de notre entreprise est :',
+    officer: 'Eric Latendresse, Directeur Général',
+    officerEmail: 'Courriel',
+    officerPhone: 'Tél.',
+  },
+  en: {
+    title: 'Contact Us | Groupe Santé Voyage',
+    tagline: 'Contact us',
+    h1: 'Need assistance? Contact our team today',
+    image: 'Reception at a Groupe Santé Voyage clinic',
+    infoTitle: 'Reach us',
+    phone: 'Phone',
+    fax: 'Fax',
+    email: 'Email address',
+    hours: 'Hours of operation',
+    formTitle: 'Contact us',
+    fields: { firstname: 'First name', name: 'Name', email: 'E-mail', phone: 'Phone', clinic: 'Clinic', message: 'Message' },
+    phonePattern: 'Only phone number characters (#, -, *, etc.) are accepted.',
+    clinics: [
+      ['', 'Select a clinic'],
+      ['All clinics', 'All clinics'],
+      ['Laval - Boulevard Saint-Martin', 'Laval - Boulevard Saint-Martin'],
+      ['Blainville - Pharmacie Familiprix', 'Blainville - Pharmacie Familiprix'],
+      ['Outremont - Montréal', 'Outremont - Montréal'],
+      ['Saint-Hubert - Longueuil', 'Saint-Hubert - Longueuil'],
+    ],
+    send: 'Send',
+    privacy: 'The person responsible for the protection of personal information within our company is:',
+    officer: 'Eric Latendresse, General Manager',
+    officerEmail: 'E-mail',
+    officerPhone: 'Tel.',
+  },
+}[lang];
+
+const info = [
+  { icon: 'phone', label: copy.phone, value: `+1 ${CONTACT.phone}`, href: `tel:+1${CONTACT.phone.replace(/-/g, '')}` },
+  { icon: 'fax', label: copy.fax, value: `+1 ${FAX}` },
+  { icon: 'mail', label: copy.email, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { icon: 'clock', label: copy.hours, value: CONTACT.hours[lang] },
+];
+
+const head = seoHead({
+  title: copy.title,
+  description: `${copy.h1}. ${copy.phone} : ${CONTACT.phone}. ${copy.email} : ${CONTACT.email}.`.replace(/ :/g, lang === 'fr' ? ' :' : ':').replace('?.', '?'),
+  path: route,
+  lang,
+  alternates: { fr: '/contact/', en: '/en/contact/' },
+});
+---
+
+<BaseLayout lang={lang} htmlLang={lang === 'fr' ? 'fr-CA' : 'en-CA'} title={copy.title} head={head} route={route} alt={other}>
+  <HeroSub
+    tagline={copy.tagline}
+    title={copy.h1}
+    cta={book}
+    image={{ src: '/images/clinics/reception.jpg', alt: copy.image, width: 1000, height: 1000 }}
+  />
+  <div class="pv">
+    <section class="layout-element layout-section section card-section contact-section">
+      <div class="layout-element layout-container container contact">
+        <div class="contact__info">
+          <h2 class="contact__title font-secondary">{copy.infoTitle}</h2>
+          <ul class="contact__list">
+            {
+              info.map((i) => (
+                <li class="contact__item">
+                  <span class="contact__icon"><Icon name={i.icon} /></span>
+                  <span class="contact__text">
+                    <span class="contact__label">{i.label}</span>
+                    {i.href ? <a class="contact__value" href={i.href}>{i.value}</a> : <span class="contact__value">{i.value}</span>}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="contact__privacy">
+            <p>{copy.privacy}</p>
+            <p><strong>{copy.officer}</strong></p>
+            <p>{copy.officerEmail}{colon} <a href="mailto:elatendresse@cliniquesantevoyage.com">elatendresse@cliniquesantevoyage.com</a></p>
+            <p>{copy.officerPhone}{colon} <a href={`tel:+1${CONTACT.phone.replace(/-/g, '')}`}>+1 {CONTACT.phone}</a></p>
+          </div>
+        </div>
+        <form class="contact__form" method="post" id="contact_form" name="Formulaire contact" aria-label={copy.formTitle}>
+          <h2 class="contact__title font-secondary">{copy.formTitle}</h2>
+          <div class="contact__fields">
+            <label class="contact__field">
+              <span>{copy.fields.firstname}</span>
+              <input type="text" name="form_fields[firstname]" autocomplete="given-name" required />
+            </label>
+            <label class="contact__field">
+              <span>{copy.fields.name}</span>
+              <input type="text" name="form_fields[name]" autocomplete="family-name" required />
+            </label>
+            <label class="contact__field">
+              <span>{copy.fields.email}</span>
+              <input type="email" name="form_fields[email]" autocomplete="email" required />
+            </label>
+            <label class="contact__field">
+              <span>{copy.fields.phone}</span>
+              <input type="tel" name="form_fields[phone]" autocomplete="tel" pattern="[0-9()#&+*\-=. ]+" title={copy.phonePattern} required />
+            </label>
+            <label class="contact__field contact__field--wide">
+              <span>{copy.fields.clinic}</span>
+              <select name="form_fields[clinic]" required>
+                {copy.clinics.map(([value, label]) => <option value={value}>{label}</option>)}
+              </select>
+            </label>
+            <label class="contact__field contact__field--wide">
+              <span>{copy.fields.message}</span>
+              <textarea name="form_fields[message]" rows="5"></textarea>
+            </label>
+          </div>
+          <button class="action-button btn btn--primary button-base" type="submit">
+            {copy.send}
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <ClinicMap lang={lang} />
+</BaseLayout>

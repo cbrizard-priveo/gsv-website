@@ -14,4 +14,7 @@ export const REBUILT_FAQ = ['/foire-aux-questions-sur-la-clinique-voyage/', '/en
 // The service pages (src/views/ServicePage.astro) keep the old site's URLs.
 export const REBUILT_SERVICES = servicePages.flatMap((p) => [p.route.fr, p.route.en]);
 
-export const REBUILT = new Set([...REBUILT_HOME, ...REBUILT_VACCINES, ...REBUILT_FAQ, ...REBUILT_SERVICES, ...Object.keys(redirects)]);
+// The Contact page (src/views/ContactPage.astro).
+export const REBUILT_CONTACT = ['/contact/', '/en/contact/'];
+
+export const REBUILT = new Set([...REBUILT_HOME, ...REBUILT_CONTACT, ...REBUILT_VACCINES, ...REBUILT_FAQ, ...REBUILT_SERVICES, ...Object.keys(redirects)]);

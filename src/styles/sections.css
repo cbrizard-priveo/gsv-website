@@ -977,4 +977,151 @@
       grid-column: 1 / -1;
     }
   }
+  /* Contact page (src/views/ContactPage.astro): contact cards beside the form. */
+  .pv .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .pv .contact__info {
+    padding-top: 33px;
+  }
+  .pv .contact__title {
+    margin: 0 0 20px;
+    color: var(--text-heading);
+    font-size: var(--heading-xs, 1.5rem);
+    font-weight: 500;
+  }
+  .pv .contact__list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pv .contact__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--primary-l-6);
+  }
+  .pv .contact__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--white, #fff);
+    color: var(--primary);
+  }
+  .pv .contact__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .pv .contact__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pv .contact__label {
+    color: var(--text-body);
+    font-size: 0.875rem;
+  }
+  .pv .contact__value {
+    color: var(--primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .pv a.contact__value:hover {
+    text-decoration: underline;
+  }
+  .pv .contact__privacy {
+    margin-top: 24px;
+    padding: 0 4px;
+    color: var(--text-body);
+    font-size: 0.875rem;
+    line-height: var(--lh-relaxed);
+  }
+  .pv .contact__privacy p {
+    margin: 0;
+  }
+  .pv .contact__privacy p:first-child {
+    margin-bottom: 6px;
+  }
+  .pv .contact__privacy a {
+    color: var(--primary);
+    overflow-wrap: anywhere;
+  }
+  .pv .contact__form {
+    padding: 32px;
+    border-radius: 20px;
+    background: var(--white, #fff);
+    box-shadow: var(--shadow-xs);
+    border: 1px solid var(--primary-l-5, #dfe8f2);
+  }
+  .pv .contact__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .pv .contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-heading);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .pv .contact__field--wide {
+    grid-column: 1 / -1;
+  }
+  .pv .contact__field input,
+  .pv .contact__field select,
+  .pv .contact__field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--primary-l-4);
+    border-radius: 12px;
+    background: var(--white, #fff);
+    color: var(--text-heading);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .pv .contact__field textarea {
+    resize: vertical;
+  }
+  .pv .contact__field input:focus,
+  .pv .contact__field select:focus,
+  .pv .contact__field textarea:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary-l-4);
+    outline-offset: 0;
+  }
+  @media (max-width: 1023px) {
+    .pv .contact__info {
+      padding-top: 0;
+    }
+    .pv .contact {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 640px;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 599px) {
+    .pv .contact__form {
+      padding: 20px;
+    }
+    .pv .contact__fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }
