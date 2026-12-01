@@ -32,7 +32,7 @@ const { tagline, title, lede, planned, eras } = Astro.props;
                 <img class="timeline__logo" src={era.logo.src} alt={era.logo.alt} width={era.logo.width} height={era.logo.height} loading="lazy" />
                 <span class="timeline__period">{era.period}</span>
               </div>
-              <ol class="timeline__track">
+              <ol class="timeline__track" style={`--n: ${era.items.length}`}>
                 {era.items.map((item) => (
                   <li class:list={['timeline__item', { 'timeline__item--future': item.future }]}>
                     <span class="timeline__dot" aria-hidden="true" />

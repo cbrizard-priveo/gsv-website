@@ -926,7 +926,7 @@ export const servicePages: ServicePage[] = [
   // ---- À propos (replaces the imported page) -----------------------------------------------------------------
   // The client's choices (2026-12-01): their timeline image, the two founders only, why choose us, the link with
   // Priveo; no stats. Founders' bios from the old « À propos » page; Priveo's description from priveosante.com
-  // « À propos » (read 2026-12-01). Milestones marked `future` are the image's planned clinics (client, 2026-12-01: no Vaudreuil; Blainville in 2027).
+  // « À propos » (read 2026-12-01). Client's edits (2026-12-01): no Vaudreuil, no 2012 North Shore or 2023 Laval; Blainville opened in 2026. `future` greys a planned milestone (none now).
   {
     route: { fr: '/a-propos/', en: '/en/about-us/' },
     hero: {
@@ -946,13 +946,12 @@ export const servicePages: ServicePage[] = [
         eras: [
           {
             tone: 'gsv',
-            period: { fr: '1997 – 2012', en: '1997 – 2012' },
+            period: { fr: 'Depuis 1997', en: 'Since 1997' },
             logo: { src: '/wp-content/uploads/2023/08/Logo_GSV_FR.png', alt: { fr: 'Groupe Santé Voyage', en: 'Groupe Santé Voyage' }, width: 350, height: 175 },
             items: [
               { year: '1997', text: { fr: 'Fondation du Groupe Santé Voyage', en: 'Groupe Santé Voyage is founded' } },
               { year: '2010', text: { fr: 'Ouverture du 1er point de service à Montréal', en: 'First point of service opens in Montreal' } },
               { year: '2011', text: { fr: '1re conférence du Colloque Bleu', en: 'First Colloque Bleu conference' } },
-              { year: '2012', text: { fr: 'Ouverture d’un point de service sur la Rive-Nord', en: 'A point of service opens on the North Shore' } },
             ],
           },
           {
@@ -960,10 +959,9 @@ export const servicePages: ServicePage[] = [
             period: { fr: 'Depuis 2023', en: 'Since 2023' },
             logo: { src: '/wp-content/uploads/2023/08/PriveoSanteLogo.svg', alt: { fr: 'Priveo Santé', en: 'Priveo Santé' }, width: 125, height: 42 },
             items: [
-              { year: '2023', text: { fr: 'Nouvelle clinique à Laval', en: 'New clinic in Laval' } },
               { year: '2024', text: { fr: 'Nouvelle clinique à Longueuil', en: 'New clinic in Longueuil' } },
               { year: '2025', text: { fr: 'Nouvelle clinique à Montréal', en: 'New clinic in Montreal' } },
-              { year: '2027', text: { fr: 'Nouvelle clinique à Blainville', en: 'New clinic in Blainville' }, future: true },
+              { year: '2026', text: { fr: 'Nouvelle clinique à Blainville', en: 'New clinic in Blainville' } },
             ],
           },
         ],
