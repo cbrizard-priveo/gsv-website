@@ -76,8 +76,6 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         group: 'Découvrir',
         links: [
           { label: 'À propos', href: '/a-propos/' },
-          { label: 'Équipe médicale', href: `${PRIVEO}/equipe/` },
-          { label: 'Abonnement', href: `${PRIVEO}/abonnement/` },
           { label: 'Carrières', href: '/carriere/' },
           { label: 'Blogue', href: '/info-sante/' },
           { label: 'Nous joindre', href: '/contact/' },
@@ -144,8 +142,6 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         group: 'Discover',
         links: [
           { label: 'About us', href: '/en/about-us/' },
-          { label: 'Medical team', href: `${PRIVEO}/en/team/` },
-          { label: 'Membership', href: `${PRIVEO}/en/membership/` },
           { label: 'Careers', href: '/en/career/' },
           { label: 'Blog', href: '/en/info-sante/' },
           { label: 'Contact us', href: '/en/contact/' },

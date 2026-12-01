@@ -99,6 +99,13 @@ export const servicePages: ServicePage[] = [
               en: 'You receive health advice for your trip, vaccine recommendations and, if needed, a prescription.',
             },
           },
+          {
+            title: { fr: 'Au besoin, vous rencontrez notre médecin', en: 'If needed, you see our doctor' },
+            text: {
+              fr: 'Si l’infirmière le juge nécessaire, une consultation avec Dre Dominique Tessier, médecin en santé-voyage, vous est offerte sans frais, même après une consultation en télémédecine.',
+              en: 'If the nurse finds it necessary, a consultation with Dr. Dominique Tessier, a travel health physician, is offered at no charge, even after a telemedicine consultation.',
+            },
+          },
         ],
       },
       {
@@ -999,6 +1006,7 @@ export const servicePages: ServicePage[] = [
           { icon: 'syringe', label: { fr: 'Tous les vaccins, couverts ou non par la RAMQ', en: 'All vaccines, covered by the RAMQ or not' } },
           { icon: 'plane', label: { fr: 'Départs de dernière minute', en: 'Last-minute departures' } },
           { icon: 'map-pin', label: { fr: 'Quatre cliniques et la télémédecine', en: 'Four clinics and telemedicine' } },
+          { icon: 'check-circle', label: { fr: 'Une médecin en santé-voyage, sans frais au besoin', en: 'A travel health doctor, at no charge if needed' } },
         ],
       },
       {
