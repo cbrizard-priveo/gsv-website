@@ -141,8 +141,8 @@ export const servicePages: ServicePage[] = [
         badge: { fr: 'Avant la visite', en: 'Before your visit' },
         title: { fr: 'Préparer votre rendez-vous', en: 'Preparing for your appointment' },
         text: {
-          fr: 'Le gouvernement du Canada recommande de consulter environ six semaines avant le départ. Il n’est jamais trop tard pour une consultation. Vous êtes reçu par une infirmière spécialisée en santé-voyage ; au besoin, une consultation complémentaire avec un médecin vous est offerte sans frais.',
-          en: 'The Government of Canada advises consulting about six weeks before your trip. It’s never too late for a consultation. You are seen by a nurse who specializes in travel health; if needed, a follow-up consultation with a doctor is offered at no charge.',
+          fr: 'Bien qu’il soit recommandé de consulter en santé-voyage quelques semaines avant le départ, il n’est jamais trop tard pour une consultation. Vous êtes reçu par une infirmière spécialisée en santé-voyage ; au besoin, une consultation complémentaire avec un médecin vous est offerte sans frais.',
+          en: 'Although it is recommended to see a travel health professional a few weeks before you leave, it’s never too late for a consultation. You are seen by a nurse who specializes in travel health; if needed, a follow-up consultation with a doctor is offered at no charge.',
         },
         cta: { label: { fr: 'Voir nos tarifs', en: 'See our prices' }, href: tarifs },
         asideTitle: { fr: 'À apporter :', en: 'What to bring:' },
