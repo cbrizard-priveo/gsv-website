@@ -9,6 +9,9 @@ import CalloutBand from '../components/priveo/CalloutBand.astro';
 import CardGrid from '../components/priveo/CardGrid.astro';
 import CostCompare from '../components/priveo/CostCompare.astro';
 import Highlights from '../components/priveo/Highlights.astro';
+import Timeline from '../components/priveo/Timeline.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import { home } from '../data/home';
 import ClinicMap from '../components/priveo/ClinicMap.astro';
 import Faq from '../components/priveo/Faq.astro';
 import PromoBanner from '../components/priveo/PromoBanner.astro';
@@ -103,6 +106,17 @@ const head = seoHead({
             source={block.source && { prefix: lang === 'fr' ? 'Source :' : 'Source:', label: block.source.label[lang], href: block.source.href[lang] }}
           />
         );
+      if (block.type === 'timeline')
+        return (
+          <Timeline
+            tagline={block.tagline?.[lang]}
+            title={block.title[lang]}
+            lede={block.lede?.[lang]}
+            planned={lang === 'fr' ? 'à venir' : 'planned'}
+            eras={block.eras.map((e) => ({ tone: e.tone, logo: { ...e.logo, alt: e.logo.alt[lang] }, items: e.items.map((i) => ({ year: i.year, text: i.text[lang], future: i.future })) }))}
+          />
+        );
+      if (block.type === 'testimonials') return <Testimonials content={home[lang].testimonials} />;
       if (block.type === 'highlights')
         return <Highlights tagline={block.tagline?.[lang]} title={block.title[lang]} items={block.items.map((i) => ({ icon: i.icon, label: i.label[lang] }))} />;
       if (block.type === 'costs')

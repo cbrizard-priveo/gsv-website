@@ -683,4 +683,211 @@
   .pv .clinic-map__canvas .maplibregl-ctrl-attrib {
     font-size: 0.6875rem;
   }
+  /* The founders' portraits on the About page: keep the faces in the frame. */
+  .pv #fondateurs .card__image {
+    object-position: center 18%;
+  }
+  /* The company's story (src/components/priveo/Timeline.astro), after the client's timeline image. */
+  .pv .timeline {
+    --track: 300px;
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .pv .timeline__era {
+    --line: var(--gsv-primary);
+    display: flex;
+    flex-basis: 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+  .pv .timeline__era--priveo {
+    --line: #1d2b52;
+  }
+  .pv .timeline__logo {
+    width: auto;
+    height: 64px;
+    margin-bottom: 4px;
+  }
+  .pv .timeline__era--gsv .timeline__logo {
+    height: 84px;
+    margin-block: -10px -6px;
+  }
+  .pv .timeline__track {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    width: 100%;
+    height: var(--track);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pv .timeline__track::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 2px);
+    right: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+  .pv .timeline__era--priveo .timeline__track::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 8px);
+    right: 0;
+    width: 16px;
+    height: 16px;
+    border-top: 4px solid var(--line);
+    border-right: 4px solid var(--line);
+    transform: rotate(45deg);
+  }
+  .pv .timeline__item {
+    position: relative;
+    color: var(--line);
+  }
+  .pv .timeline__item::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);
+    width: 3px;
+    height: 72px;
+    background: currentColor;
+  }
+  .pv .timeline__item--up::before {
+    top: calc(50% - 56px);
+  }
+  .pv .timeline__item--down::before {
+    top: calc(50% - 16px);
+  }
+  .pv .timeline__text,
+  .pv .timeline__year {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .pv .timeline__text {
+    width: 178px;
+    color: #1d2b52;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .pv .timeline__year {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .pv .timeline__item--up .timeline__text {
+    bottom: calc(50% + 66px);
+  }
+  .pv .timeline__item--up .timeline__year {
+    top: calc(50% + 22px);
+  }
+  .pv .timeline__item--down .timeline__text {
+    top: calc(50% + 66px);
+  }
+  .pv .timeline__item--down .timeline__year {
+    bottom: calc(50% + 22px);
+  }
+  .pv .timeline__item--future,
+  .pv .timeline__item--future .timeline__text {
+    color: #b8bdc6;
+  }
+  .pv .timeline__break {
+    position: relative;
+    flex: 0 0 36px;
+    height: var(--track);
+  }
+  .pv .timeline__break::before,
+  .pv .timeline__break::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 22px);
+    width: 4px;
+    height: 44px;
+    background: var(--gsv-primary);
+    transform: rotate(22deg);
+  }
+  .pv .timeline__break::before {
+    left: 10px;
+  }
+  .pv .timeline__break::after {
+    left: 22px;
+    background: #1d2b52;
+  }
+  .pv .timeline__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 1023px) {
+    .pv .timeline {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 28px;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+    .pv .timeline__break {
+      display: none;
+    }
+    .pv .timeline__era {
+      align-items: flex-start;
+    }
+    .pv .timeline__logo {
+      height: 52px;
+      margin-bottom: 16px;
+    }
+    .pv .timeline__track {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      height: auto;
+      padding-left: 36px;
+    }
+    .pv .timeline__track::before {
+      top: 0;
+      bottom: 0;
+      left: 9px;
+      width: 4px;
+      height: auto;
+    }
+    .pv .timeline__era--priveo .timeline__track::after {
+      display: none;
+    }
+    .pv .timeline__item {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 2px;
+    }
+    .pv .timeline__item::before,
+    .pv .timeline__item--up::before,
+    .pv .timeline__item--down::before {
+      top: 4px;
+      left: -33px;
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--white, #fff);
+      border-radius: 50%;
+    }
+    .pv .timeline__text,
+    .pv .timeline__year,
+    .pv .timeline__item--up .timeline__text,
+    .pv .timeline__item--up .timeline__year,
+    .pv .timeline__item--down .timeline__text,
+    .pv .timeline__item--down .timeline__year {
+      position: static;
+      width: auto;
+      transform: none;
+      text-align: left;
+    }
+  }
 }

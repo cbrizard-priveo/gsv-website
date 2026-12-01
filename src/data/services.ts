@@ -22,6 +22,10 @@ export type Block =
   | { type: 'faq'; ids: string[] }
   /** Rows of a country page (src/data/countries/<slug>.json), word for word, with the INSPQ source. */
   | { type: 'country'; slug: string; tagline: Text; title: Text; lede: Text; rows: string[]; all: Text }
+  /** The company's story in two eras, each under its logo; `future` greys a planned milestone. */
+  | { type: 'timeline'; tagline?: Text; title: Text; lede?: Text; eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: Text; width: number; height: number }; items: { year: string; text: Text; future?: true }[] }[] }
+  /** The homepage's Google review cards (src/data/home.ts). */
+  | { type: 'testimonials' }
   | { type: 'clinics' }
   | { type: 'booking' }
   /** Québec's vaccination schedule for children (src/data/calendar.ts). */
@@ -912,6 +916,111 @@ export const servicePages: ServicePage[] = [
           },
         ],
       },
+      { type: 'clinics' },
+      { type: 'booking' },
+    ],
+  },
+
+  // ---- À propos (replaces the imported page) -----------------------------------------------------------------
+  // The client's choices (2026-12-01): their timeline image, the two founders only, why choose us, the link with
+  // Priveo; no stats. Founders' bios from the old « À propos » page; Priveo's description from priveosante.com
+  // « À propos » (read 2026-12-01). Greyed milestones are the image's planned clinics.
+  {
+    route: { fr: '/a-propos/', en: '/en/about-us/' },
+    hero: {
+      tagline: { fr: 'À propos', en: 'About us' },
+      title: { fr: 'À propos du Groupe Santé Voyage', en: 'About Groupe Santé Voyage' },
+      description: {
+        fr: 'Depuis 1997, nos médecins et infirmières spécialisées en santé-voyage et en vaccination vous accompagnent dans nos quatre cliniques de Montréal, Laval, Longueuil et Blainville.',
+        en: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics in Montreal, Laval, Longueuil and Blainville.',
+      },
+      image: { src: '/images/photos/consultation.jpg', width: 1600, height: 1043, alt: { fr: 'Une médecin parle avec une patiente', en: 'A doctor talking with a patient' } },
+    },
+    blocks: [
+      {
+        type: 'timeline',
+        tagline: { fr: 'Notre histoire', en: 'Our story' },
+        title: { fr: 'Au service des voyageurs depuis 1997', en: 'Serving travellers since 1997' },
+        eras: [
+          {
+            tone: 'gsv',
+            logo: { src: '/wp-content/uploads/2023/08/Logo_GSV_FR.png', alt: { fr: 'Groupe Santé Voyage', en: 'Groupe Santé Voyage' }, width: 350, height: 175 },
+            items: [
+              { year: '1997', text: { fr: 'Fondation du Groupe Santé Voyage', en: 'Groupe Santé Voyage is founded' } },
+              { year: '2010', text: { fr: 'Ouverture du 1er point de service à Montréal', en: 'First point of service opens in Montreal' } },
+              { year: '2011', text: { fr: '1re conférence du Colloque Bleu', en: 'First Colloque Bleu conference' } },
+              { year: '2012', text: { fr: 'Ouverture d’un point de service sur la Rive-Nord', en: 'A point of service opens on the North Shore' } },
+            ],
+          },
+          {
+            tone: 'priveo',
+            logo: { src: '/wp-content/uploads/2023/08/PriveoSanteLogo.svg', alt: { fr: 'Priveo Santé', en: 'Priveo Santé' }, width: 125, height: 42 },
+            items: [
+              { year: '2023', text: { fr: 'Nouvelle clinique à Laval', en: 'New clinic in Laval' } },
+              { year: '2024', text: { fr: 'Nouvelle clinique à Longueuil', en: 'New clinic in Longueuil' } },
+              { year: '2025', text: { fr: 'Nouvelle clinique à Montréal', en: 'New clinic in Montreal' } },
+              { year: '2026', text: { fr: 'Nouvelle clinique à Vaudreuil', en: 'New clinic in Vaudreuil' }, future: true },
+              { year: '2027', text: { fr: 'Nouvelle clinique sur la Rive-Nord', en: 'New clinic on the North Shore' }, future: true },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'cards',
+        id: 'fondateurs',
+        tagline: { fr: 'Nos fondateurs', en: 'Our founders' },
+        title: { fr: 'Des médecins engagés en santé des voyageurs', en: 'Doctors committed to travellers’ health' },
+        columns: 2,
+        tone: 'soft',
+        cards: [
+          {
+            title: { fr: 'Dr Martin Brizard', en: 'Dr. Martin Brizard' },
+            image: '/wp-content/uploads/2023/12/martin-brizard-img.jpg',
+            text: {
+              fr: '<p>Fondateur du Groupe Santé Voyage en 1997. Médecin de famille depuis 1987, il est aussi codirecteur scientifique du Colloque Bleu.</p>',
+              en: '<p>Founded Groupe Santé Voyage in 1997. A family doctor since 1987, he is also scientific co-director of the Colloque Bleu.</p>',
+            },
+          },
+          {
+            title: { fr: 'Dre Dominique Tessier', en: 'Dr. Dominique Tessier' },
+            image: '/wp-content/uploads/2023/12/dominique-tessier-img.jpg',
+            text: {
+              fr: '<p>Directrice médicale. Médecin de famille, elle a mis sur pied le Colloque Bleu, un congrès annuel sur la santé des voyageurs et les immunisations pour les médecins, infirmières et pharmaciens.</p>',
+              en: '<p>Medical director. A family doctor, she set up the Colloque Bleu, an annual conference on travellers’ health and immunization for doctors, nurses and pharmacists.</p>',
+            },
+          },
+        ],
+      },
+      {
+        type: 'highlights',
+        tagline: { fr: 'Pourquoi nous choisir', en: 'Why choose us' },
+        title: { fr: 'Une seule clinique pour préparer votre voyage', en: 'One clinic to prepare your trip' },
+        items: [
+          { icon: 'users', label: { fr: 'Médecins et infirmières spécialisées en santé-voyage', en: 'Doctors and nurses specializing in travel health' } },
+          { icon: 'syringe', label: { fr: 'Tous les vaccins, couverts ou non par la RAMQ', en: 'All vaccines, covered by the RAMQ or not' } },
+          { icon: 'plane', label: { fr: 'Départs de dernière minute', en: 'Last-minute departures' } },
+          { icon: 'map-pin', label: { fr: 'Quatre cliniques et la télémédecine', en: 'Four clinics and telemedicine' } },
+        ],
+      },
+      {
+        type: 'callout',
+        image: '/images/clinics/reception.jpg',
+        badge: { fr: 'Propulsé par Priveo', en: 'Powered by Priveo' },
+        title: { fr: 'Le Groupe Santé Voyage et Priveo Santé', en: 'Groupe Santé Voyage and Priveo Santé' },
+        text: {
+          fr: 'Priveo Santé est une clinique médicale privée fondée sur l’héritage et l’expertise du Groupe Santé Voyage, une référence en santé pour les voyageurs et en vaccination depuis 1997. En plus de la santé-voyage et de la vaccination, Priveo Santé offre des soins de première ligne et des soins spécialisés.',
+          en: 'Priveo Santé is a private medical clinic founded on the heritage and expertise of Groupe Santé Voyage, a reference in travel health and vaccination since 1997. Besides travel health and vaccination, Priveo Santé offers primary care and specialized care.',
+        },
+        cta: { label: { fr: 'Découvrir Priveo Santé', en: 'Discover Priveo Santé' }, href: { fr: 'https://priveosante.com/', en: 'https://priveosante.com/en/' } },
+        asideTitle: { fr: 'Aussi chez Priveo Santé :', en: 'Also at Priveo Santé:' },
+        items: [
+          { fr: 'Urgences mineures', en: 'Minor emergencies' },
+          { fr: 'Renouvellement de médicaments', en: 'Prescription refills' },
+          { fr: 'Bilan de santé', en: 'Health assessment' },
+          { fr: 'Pédiatrie', en: 'Pediatrics' },
+        ],
+      },
+      { type: 'testimonials' },
       { type: 'clinics' },
       { type: 'booking' },
     ],

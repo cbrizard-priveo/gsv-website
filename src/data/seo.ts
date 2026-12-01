@@ -388,6 +388,14 @@ export const pageSeo: Record<string, SeoOverride> = {
     title: 'Vaccines for Hajj and Umrah | Travel Health Clinic',
     description: 'Meningococcal vaccine required for Hajj and Umrah: INSPQ requirements and recommendations for Saudi Arabia. Montreal, Laval, Longueuil, Blainville.',
   },
+  '/a-propos/': {
+    title: 'À propos | Groupe Santé Voyage',
+    description: 'Depuis 1997, nos médecins et infirmières spécialisées en santé-voyage et en vaccination vous accompagnent dans nos quatre cliniques du Grand Montréal.',
+  },
+  '/en/about-us/': {
+    title: 'About us | Groupe Santé Voyage',
+    description: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics across Greater Montreal.',
+  },
   '/voyage-en-altitude/': {
     title: 'Voyage en altitude : mal aigu des montagnes | Clinique Santé Voyage',
     description: 'Mal aigu des montagnes, œdèmes de haute altitude, montée graduelle et prescription préventive : préparez votre voyage en altitude dans nos cliniques.',

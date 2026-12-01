@@ -1,0 +1,53 @@
+---
+// The company's story as a horizontal timeline in two eras (Groupe Santé Voyage, then Priveo Santé), each
+// under its logo, with a break between them; labels alternate above and below the line. Planned milestones
+// are greyed. After the client's own timeline image (2026-12-01). Stacks vertically on small screens.
+import '../../styles/priveo/sections.css';
+import '../../styles/sections.css';
+
+interface Props {
+  tagline?: string;
+  title: string;
+  lede?: string;
+  planned: string;
+  eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
+}
+
+const { tagline, title, lede, planned, eras } = Astro.props;
+let n = 0;
+---
+
+<div class="pv">
+  <section class="layout-element layout-section section card-section timeline-section">
+    <div class="layout-element layout-container container">
+      <div class="layout-element layout-stack section-header section-header--center">
+        {tagline && <p class="layout-element text-inline section-header__tagline">{tagline}</p>}
+        <h2 class="layout-element typography-heading section-header__title font-secondary">{title}</h2>
+        {lede && <p class="layout-element text-inline section-header__description">{lede}</p>}
+      </div>
+      <div class="timeline">
+        {
+          eras.map((era, e) => (
+            <>
+              {e > 0 && <span class="timeline__break" aria-hidden="true" />}
+              <div class={`timeline__era timeline__era--${era.tone}`} style={`flex-grow: ${era.items.length}`}>
+                <img class="timeline__logo" src={era.logo.src} alt={era.logo.alt} width={era.logo.width} height={era.logo.height} loading="lazy" />
+                <ol class="timeline__track">
+                  {era.items.map((item) => (
+                    <li class:list={['timeline__item', n++ % 2 ? 'timeline__item--down' : 'timeline__item--up', { 'timeline__item--future': item.future }]}>
+                      <span class="timeline__text">
+                        {item.text}
+                        {item.future && <span class="timeline__sr"> ({planned})</span>}
+                      </span>
+                      <span class="timeline__year">{item.year}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>
