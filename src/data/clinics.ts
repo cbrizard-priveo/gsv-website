@@ -219,9 +219,9 @@ export const clinicCopy: Record<Lang, {
       tagline: 'Comment prendre rendez-vous',
       title: 'Obtenez un accès rapide et facile aux soins',
       items: [
-        { title: 'Choisissez un service', text: 'Consultation pré-voyage, vaccination ou prescription de médicaments : sélectionnez le service qui vous convient.' },
+        { title: 'Choisissez un service', text: 'Consultation pré-voyage ou vaccination générale avec des professionnels de la santé spécialisés : sélectionnez le service qui vous convient.' },
         { title: 'Prenez rendez-vous', text: 'Optez pour une consultation en clinique ou en télémédecine, en choisissant l’emplacement, la date et l’heure qui vous conviennent.' },
-        { title: 'Consultez un professionnel', text: 'Recevez une évaluation de votre itinéraire, des conseils santé et des recommandations de vaccins pour votre voyage.' },
+        { title: 'Consultez un professionnel', text: 'Recevez des conseils santé, des recommandations de vaccins et des prescriptions de médicaments au besoin pour votre voyage.' },
       ],
     },
   },
@@ -289,9 +289,9 @@ export const clinicCopy: Record<Lang, {
       tagline: 'How to book',
       title: 'Get quick and easy access to care',
       items: [
-        { title: 'Choose a service', text: 'Pre-travel consultation, vaccination or prescription drugs: select the service that suits you.' },
+        { title: 'Choose a service', text: 'Pre-travel consultation or general vaccination with specialized health professionals: select the service that suits you.' },
         { title: 'Book an appointment', text: 'Choose an in-clinic or telemedicine consultation, with the location, date and time that suit you.' },
-        { title: 'Consult a professional', text: 'Receive an assessment of your itinerary, health tips and vaccine recommendations for your trip.' },
+        { title: 'Consult a professional', text: 'Receive health tips, vaccine recommendations and prescription drugs as needed for your trip.' },
       ],
     },
   },
