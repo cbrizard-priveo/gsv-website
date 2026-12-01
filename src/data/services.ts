@@ -23,7 +23,9 @@ export type Block =
   /** Rows of a country page (src/data/countries/<slug>.json), word for word, with the INSPQ source. */
   | { type: 'country'; slug: string; tagline: Text; title: Text; lede: Text; rows: string[]; all: Text }
   /** The company's story in two eras, each under its logo; `future` greys a planned milestone. */
-  | { type: 'timeline'; tagline?: Text; title: Text; lede?: Text; eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: Text; width: number; height: number }; items: { year: string; text: Text; future?: true }[] }[] }
+  | { type: 'timeline'; tagline?: Text; title: Text; lede?: Text; eras: { tone: 'gsv' | 'priveo'; period: Text; logo: { src: string; alt: Text; width: number; height: number }; items: { year: string; text: Text; future?: true }[] }[] }
+  /** People with a square portrait, a role and a short bio (e.g. the founders). */
+  | { type: 'people'; tagline?: Text; title: Text; people: { name: Text; role: Text; text: Text; image: string }[] }
   /** The homepage's Google review cards (src/data/home.ts). */
   | { type: 'testimonials' }
   | { type: 'clinics' }
@@ -924,7 +926,7 @@ export const servicePages: ServicePage[] = [
   // ---- À propos (replaces the imported page) -----------------------------------------------------------------
   // The client's choices (2026-12-01): their timeline image, the two founders only, why choose us, the link with
   // Priveo; no stats. Founders' bios from the old « À propos » page; Priveo's description from priveosante.com
-  // « À propos » (read 2026-12-01). Greyed milestones are the image's planned clinics.
+  // « À propos » (read 2026-12-01). Milestones marked `future` are the image's planned clinics (client, 2026-12-01: no Vaudreuil; Blainville in 2027).
   {
     route: { fr: '/a-propos/', en: '/en/about-us/' },
     hero: {
@@ -934,7 +936,7 @@ export const servicePages: ServicePage[] = [
         fr: 'Depuis 1997, nos médecins et infirmières spécialisées en santé-voyage et en vaccination vous accompagnent dans nos quatre cliniques de Montréal, Laval, Longueuil et Blainville.',
         en: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics in Montreal, Laval, Longueuil and Blainville.',
       },
-      image: { src: '/images/photos/consultation.jpg', width: 1600, height: 1043, alt: { fr: 'Une médecin parle avec une patiente', en: 'A doctor talking with a patient' } },
+      image: { src: '/images/home/travel-main.jpg', width: 1200, height: 800, alt: { fr: 'Voyageur qui consulte une carte avant une randonnée', en: 'Traveller looking at a map before a hike' } },
     },
     blocks: [
       {
@@ -944,6 +946,7 @@ export const servicePages: ServicePage[] = [
         eras: [
           {
             tone: 'gsv',
+            period: { fr: '1997 – 2012', en: '1997 – 2012' },
             logo: { src: '/wp-content/uploads/2023/08/Logo_GSV_FR.png', alt: { fr: 'Groupe Santé Voyage', en: 'Groupe Santé Voyage' }, width: 350, height: 175 },
             items: [
               { year: '1997', text: { fr: 'Fondation du Groupe Santé Voyage', en: 'Groupe Santé Voyage is founded' } },
@@ -954,40 +957,39 @@ export const servicePages: ServicePage[] = [
           },
           {
             tone: 'priveo',
+            period: { fr: 'Depuis 2023', en: 'Since 2023' },
             logo: { src: '/wp-content/uploads/2023/08/PriveoSanteLogo.svg', alt: { fr: 'Priveo Santé', en: 'Priveo Santé' }, width: 125, height: 42 },
             items: [
               { year: '2023', text: { fr: 'Nouvelle clinique à Laval', en: 'New clinic in Laval' } },
               { year: '2024', text: { fr: 'Nouvelle clinique à Longueuil', en: 'New clinic in Longueuil' } },
               { year: '2025', text: { fr: 'Nouvelle clinique à Montréal', en: 'New clinic in Montreal' } },
-              { year: '2026', text: { fr: 'Nouvelle clinique à Vaudreuil', en: 'New clinic in Vaudreuil' }, future: true },
-              { year: '2027', text: { fr: 'Nouvelle clinique sur la Rive-Nord', en: 'New clinic on the North Shore' }, future: true },
+              { year: '2027', text: { fr: 'Nouvelle clinique à Blainville', en: 'New clinic in Blainville' }, future: true },
             ],
           },
         ],
       },
       {
-        type: 'cards',
-        id: 'fondateurs',
+        type: 'people',
         tagline: { fr: 'Nos fondateurs', en: 'Our founders' },
         title: { fr: 'Des médecins engagés en santé des voyageurs', en: 'Doctors committed to travellers’ health' },
-        columns: 2,
-        tone: 'soft',
-        cards: [
+        people: [
           {
-            title: { fr: 'Dr Martin Brizard', en: 'Dr. Martin Brizard' },
-            image: '/wp-content/uploads/2023/12/martin-brizard-img.jpg',
+            name: { fr: 'Dr Martin Brizard', en: 'Dr. Martin Brizard' },
+            role: { fr: 'Fondateur du Groupe Santé Voyage', en: 'Founder of Groupe Santé Voyage' },
             text: {
-              fr: '<p>Fondateur du Groupe Santé Voyage en 1997. Médecin de famille depuis 1987, il est aussi codirecteur scientifique du Colloque Bleu.</p>',
-              en: '<p>Founded Groupe Santé Voyage in 1997. A family doctor since 1987, he is also scientific co-director of the Colloque Bleu.</p>',
+              fr: 'Il a fondé le Groupe Santé Voyage en 1997. Médecin de famille depuis 1987, il est aussi codirecteur scientifique du Colloque Bleu.',
+              en: 'He founded Groupe Santé Voyage in 1997. A family doctor since 1987, he is also scientific co-director of the Colloque Bleu.',
             },
+            image: '/wp-content/uploads/2023/12/martin-brizard-img.jpg',
           },
           {
-            title: { fr: 'Dre Dominique Tessier', en: 'Dr. Dominique Tessier' },
-            image: '/wp-content/uploads/2023/12/dominique-tessier-img.jpg',
+            name: { fr: 'Dre Dominique Tessier', en: 'Dr. Dominique Tessier' },
+            role: { fr: 'Directrice médicale', en: 'Medical director' },
             text: {
-              fr: '<p>Directrice médicale. Médecin de famille, elle a mis sur pied le Colloque Bleu, un congrès annuel sur la santé des voyageurs et les immunisations pour les médecins, infirmières et pharmaciens.</p>',
-              en: '<p>Medical director. A family doctor, she set up the Colloque Bleu, an annual conference on travellers’ health and immunization for doctors, nurses and pharmacists.</p>',
+              fr: 'Médecin de famille, elle a mis sur pied le Colloque Bleu, un congrès annuel sur la santé des voyageurs et les immunisations pour les médecins, infirmières et pharmaciens.',
+              en: 'A family doctor, she set up the Colloque Bleu, an annual conference on travellers’ health and immunization for doctors, nurses and pharmacists.',
             },
+            image: '/wp-content/uploads/2023/12/dominique-tessier-img.jpg',
           },
         ],
       },

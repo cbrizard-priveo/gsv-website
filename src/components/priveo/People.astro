@@ -1,0 +1,39 @@
+---
+// People cards (e.g. the founders on the About page): the square portrait shown whole beside the name, role
+// and a short bio, so faces are never cropped as in a wide card image. Stacks on small screens.
+import '../../styles/priveo/sections.css';
+import '../../styles/sections.css';
+
+interface Props {
+  tagline?: string;
+  title: string;
+  people: { name: string; role: string; text: string; image: string }[];
+}
+
+const { tagline, title, people } = Astro.props;
+---
+
+<div class="pv">
+  <section class="layout-element layout-section section card-section people-section">
+    <div class="layout-element layout-container container">
+      <div class="layout-element layout-stack section-header section-header--center">
+        {tagline && <p class="layout-element text-inline section-header__tagline">{tagline}</p>}
+        <h2 class="layout-element typography-heading section-header__title font-secondary">{title}</h2>
+      </div>
+      <ul class="people">
+        {
+          people.map((p) => (
+            <li class="people__card">
+              <img class="people__photo" src={p.image} alt={p.name} width="800" height="800" loading="lazy" decoding="async" />
+              <div class="people__body">
+                <h3 class="people__name font-secondary">{p.name}</h3>
+                <p class="people__role">{p.role}</p>
+                <p class="people__text">{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</div>
