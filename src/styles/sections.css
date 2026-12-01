@@ -1042,21 +1042,21 @@
   .pv a.contact__value:hover {
     text-decoration: underline;
   }
-  .pv .contact__privacy {
-    margin-top: 24px;
-    padding: 0 4px;
+  /* Privacy officer: a quiet note at the very end of the page. */
+  .pv .contact-privacy {
+    display: block;
+    padding-block: 8px 48px;
     color: var(--text-body);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     line-height: var(--lh-relaxed);
+    text-align: center;
+    opacity: 0.85;
   }
-  .pv .contact__privacy p {
+  .pv .contact-privacy p {
     margin: 0;
   }
-  .pv .contact__privacy p:first-child {
-    margin-bottom: 6px;
-  }
-  .pv .contact__privacy a {
-    color: var(--primary);
+  .pv .contact-privacy a {
+    color: inherit;
     overflow-wrap: anywhere;
   }
   .pv .contact__form {

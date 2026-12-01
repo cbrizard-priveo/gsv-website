@@ -121,12 +121,6 @@ const head = seoHead({
               ))
             }
           </ul>
-          <div class="contact__privacy">
-            <p>{copy.privacy}</p>
-            <p><strong>{copy.officer}</strong></p>
-            <p>{copy.officerEmail}{colon} <a href="mailto:elatendresse@cliniquesantevoyage.com">elatendresse@cliniquesantevoyage.com</a></p>
-            <p>{copy.officerPhone}{colon} <a href={`tel:+1${CONTACT.phone.replace(/-/g, '')}`}>+1 {CONTACT.phone}</a></p>
-          </div>
         </div>
         <form class="contact__form" method="post" id="contact_form" name="Formulaire contact" aria-label={copy.formTitle}>
           <h2 class="contact__title font-secondary">{copy.formTitle}</h2>
@@ -166,4 +160,14 @@ const head = seoHead({
     </section>
   </div>
   <ClinicMap lang={lang} />
+  <div class="pv">
+    <aside class="layout-element layout-container container contact-privacy">
+      <p>{copy.privacy} {copy.officer}</p>
+      <p>
+        {copy.officerEmail}{colon} <a href="mailto:elatendresse@cliniquesantevoyage.com">elatendresse@cliniquesantevoyage.com</a>
+        <span aria-hidden="true"> · </span>
+        {copy.officerPhone}{colon} <a href={`tel:+1${CONTACT.phone.replace(/-/g, '')}`}>+1 {CONTACT.phone}</a>
+      </p>
+    </aside>
+  </div>
 </BaseLayout>
