@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { countryCopy } from '../data/country';
 import type { Lang } from '../data/site';
 import { REGIONS, countries, countryPath, hubPath } from '../lib/countries';
-import { seoHead } from '../lib/seo';
+import { pageJsonLd, seoHead } from '../lib/seo';
 import Icon from '../components/Icon.astro';
 import WorldMap from '../components/WorldMap.astro';
 import { BOOKING } from '../data/site';
@@ -16,7 +16,14 @@ interface Props {
 const { lang } = Astro.props;
 const t = countryCopy[lang];
 const path = hubPath(lang);
-const head = seoHead({ title: t.hubSeoTitle, description: t.hubDescription, path, lang, alternates: { fr: hubPath('fr'), en: hubPath('en') } });
+const head = seoHead({
+  title: t.hubSeoTitle,
+  description: t.hubDescription,
+  path,
+  lang,
+  alternates: { fr: hubPath('fr'), en: hubPath('en') },
+  jsonLd: pageJsonLd({ type: 'CollectionPage', title: t.hubSeoTitle, description: t.hubDescription, path, lang }),
+});
 const regions = REGIONS.map((r) => ({
   ...r,
   countries: countries.filter((c) => c.region === r.id).sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)),

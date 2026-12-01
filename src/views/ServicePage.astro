@@ -26,7 +26,7 @@ import { vaccineList } from '../lib/vaccines';
 import { vaccineNames } from '../data/vaccine-names';
 import { answerHtml, faqCopy, faqJsonLd, type FaqItem } from '../lib/faq';
 import { seoFor } from '../data/seo';
-import { seoHead } from '../lib/seo';
+import { pageJsonLd, seoHead } from '../lib/seo';
 import { countries, countryPath, formatDate } from '../lib/countries';
 import { countryCopy } from '../data/country';
 
@@ -71,13 +71,18 @@ const vaccineCards = (topics?: string[]) => vaccineList(lang)
   })
   .sort((a, b) => a.label.localeCompare(b.label, lang));
 
+const pageTitle = seo?.title ?? page.hero.title[lang];
+const pageDescription = seo?.description ?? page.hero.description[lang];
 const head = seoHead({
-  title: seo?.title ?? page.hero.title[lang],
-  description: seo?.description ?? page.hero.description[lang],
+  title: pageTitle,
+  description: pageDescription,
   path: route,
   lang,
   alternates: { fr: page.route.fr, en: page.route.en },
-  jsonLd: allFaq.length ? faqJsonLd(allFaq) : undefined,
+  // Pages with a FAQ describe it; the others (About, High-altitude travel…) describe the page itself.
+  jsonLd: allFaq.length
+    ? faqJsonLd(allFaq)
+    : pageJsonLd({ type: page.route.fr === '/a-propos/' ? 'AboutPage' : 'MedicalWebPage', title: pageTitle, description: pageDescription, path: route, lang }),
 });
 ---
 

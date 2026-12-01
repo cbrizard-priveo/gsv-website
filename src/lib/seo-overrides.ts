@@ -94,3 +94,62 @@ export function withSeoBody(html: string, route: string, redirects: Record<strin
   (hero.get(0) as unknown as { name: string }).name = 'h1';
   return $.html();
 }
+
+/** Blog author and category archives: thin lists of posts, kept out of search like the date archives. */
+export const isThinArchive = (route: string) => /^\/(en\/)?(author|category)\//.test(route);
+
+// Imported posts whose Yoast description belongs to another post (the Outremont opening post carried
+// the measles post's description): they get an excerpt of their own text instead.
+const WRONG_DESCRIPTION = new Set([
+  '/decouvrez-notre-nouveau-point-de-service-a-outremont-a-partir-du-1er-mai/',
+  '/en/discover-our-new-point-of-service-in-outremont-from-may-1st/',
+]);
+
+// The blog index has no text of its own to quote.
+const BLOG_INDEX: Record<string, string> = {
+  fr: 'Info Santé : les articles et conseils santé-voyage du Groupe Santé Voyage.',
+  en: 'Info Santé: travel health articles and advice from Groupe Santé Voyage.',
+};
+
+const clip = (s: string, max = 155) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}…`;
+};
+
+/**
+ * Imported pages with no description (or a wrong one) get the start of their own text, word for word: the
+ * post's content, or else the page's first real paragraph. Author and category archives get noindex.
+ */
+export function fillDescription(route: string, lang: 'fr' | 'en', head: string[], content: string): string[] {
+  if (isThinArchive(route)) {
+    return [...head.filter((t) => !/^<meta name="robots"/.test(t)), '<meta name="robots" content="noindex, follow">'];
+  }
+  // Pages already kept out of search (date archives) are left as they are.
+  if (head.some((t) => /^<meta name="robots"[^>]*noindex/.test(t))) return head;
+  const has = head.some((t) => /^<meta name="description" content="[^"]+"/.test(t));
+  if (has && !WRONG_DESCRIPTION.has(route)) return head;
+  let description: string | undefined;
+  const blog = route.match(/^\/(en\/)?info-sante\/(?:page\/(\d+)\/)?$/);
+  if (blog) description = BLOG_INDEX[lang] + (blog[2] ? (lang === 'fr' ? ` Page ${blog[2]}.` : ` Page ${blog[2]}.`) : '');
+  else {
+    const $ = cheerio.load(content, null, false);
+    $('script, style, form, nav, header, footer, .elementor-location-header, .elementor-location-footer').remove();
+    const post = $('[data-widget_type="theme-post-content.default"]');
+    const scope = post.length ? post : $.root();
+    const blocks = scope
+      .find('p, li, h2, h3')
+      .map((_, el) => $(el).clone().children('ul, ol').remove().end().text().replace(/\s+/g, ' ').trim())
+      .get()
+      .filter((t) => t.length > 0);
+    // Blocks end with a full stop when they have no punctuation of their own (list items, headings).
+    const sentences = blocks.map((t) => (/[.!?:…]$/.test(t) ? t : `${t}.`));
+    const text = post.length ? sentences.join(' ') : blocks.find((t) => t.length >= 60) ?? '';
+    if (text.length >= 40) description = clip(text.replace(BRAND, OUR_NAME));
+  }
+  if (!description) return head;
+  const meta = `<meta name="description" content="${attr(description)}">`;
+  const og = `<meta property="og:description" content="${attr(description)}">`;
+  const out = head.filter((t) => !/^<meta (name="description"|property="og:description")/.test(t));
+  return [meta, ...out, og];
+}

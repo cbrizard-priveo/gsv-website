@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ThirdParty from '../components/ThirdParty.astro';
 import { themeBody } from '../lib/theme';
-import { redirects, withSeo, withSeoBody } from '../lib/seo-overrides';
+import { fillDescription, redirects, withSeo, withSeoBody } from '../lib/seo-overrides';
 import '../styles/theme.css';
 
 export interface WpStyle {
@@ -38,6 +38,7 @@ const [beforeHeader, rest = ''] = body.split('<!--wp:header-->');
 const [content, afterFooter = ''] = rest.split('<!--wp:footer-->');
 const main = withSeoBody(themeBody(content, page.route), page.route, redirects);
 const seo = withSeo(page.route, page.title, page.head);
+seo.head = fillDescription(page.route, page.lang, seo.head, content);
 const hasChrome = body.includes('<!--wp:header-->');
 ---
 
