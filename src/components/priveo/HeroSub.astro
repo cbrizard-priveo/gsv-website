@@ -1,5 +1,6 @@
 ---
 // Priveo's sub-page hero (web-priveo-sante: frames/ClinicFrame.astro, service/hero-sub).
+import { sharpest } from '../../lib/images';
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
 
@@ -26,7 +27,7 @@ const { tagline, title, description, cta, image } = Astro.props;
       </div>
     </div>
     <div class="layout-element layout-stack hero-sub__media">
-      {image && <img width={image.width} height={image.height} src={image.src} class="layout-element media-image hero-sub__image css-filter size-large" alt={image.alt} loading="eager" decoding="async" fetchpriority="high" />}
+      {image && <img width={image.width} height={image.height} src={sharpest(image.src)} class="layout-element media-image hero-sub__image css-filter size-large" alt={image.alt} loading="eager" decoding="async" fetchpriority="high" />}
     </div>
   </div>
 </section>

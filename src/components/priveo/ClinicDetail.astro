@@ -15,6 +15,7 @@ interface Props {
 const { clinic, lang } = Astro.props;
 const t = clinicCopy[lang];
 const place = CLINICS[clinic.index];
+// Same hours at every clinic: Monday to Friday, closed on weekends.
 const hours = lang === 'fr' ? '8 h 30 – 16 h 30' : '8:30 a.m. – 4:30 p.m.';
 const tel = (n: string) => `tel:+1${n.replaceAll('-', '')}`;
 const ICONS = { parking: 'parking', pharmacy: 'pharmacy', radiology: 'radiology', elevator: 'elevator' } as const;
@@ -74,14 +75,14 @@ const tiles = [
         <div class="layout-element layout-stack card__content">
           <h3 class="layout-element typography-heading card__title">{t.clinic.hours}</h3>
           <div class="layout-element layout-stack price-card__pane">
-            <div class="layout-element layout-stack price-card__row">
-              <div class="layout-element layout-stack price-card__info"><span class="layout-element text-inline price-card__name">{t.clinic.weekdays}</span></div>
-              <span class="layout-element text-inline price-card__duration">{hours}</span>
-            </div>
-            <div class="layout-element layout-stack price-card__row">
-              <div class="layout-element layout-stack price-card__info"><span class="layout-element text-inline price-card__name">{t.clinic.weekend}</span></div>
-              <span class="layout-element text-inline price-card__duration">{t.clinic.closed}</span>
-            </div>
+            {
+              t.clinic.days.map((day, i) => (
+                <div class="layout-element layout-stack price-card__row">
+                  <div class="layout-element layout-stack price-card__info"><span class="layout-element text-inline price-card__name">{day}</span></div>
+                  <span class="layout-element text-inline price-card__duration">{i < 5 ? hours : t.clinic.closed}</span>
+                </div>
+              ))
+            }
           </div>
         </div>
       </div>

@@ -1,0 +1,54 @@
+---
+// The company's story on one line: milestone cards along a dotted line, each era's logo (Groupe Santé Voyage,
+// then Priveo Santé) above its own cards, in the site's card style. A planned milestone gets a dashed card
+// and a « À venir » tag. From the client's timeline image (2026-12-01). Stacks vertically on smaller screens.
+import '../../styles/priveo/sections.css';
+import '../../styles/sections.css';
+
+interface Props {
+  tagline?: string;
+  title: string;
+  lede?: string;
+  planned: string;
+  eras: { tone: 'gsv' | 'priveo'; label?: string; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
+}
+
+const { tagline, title, lede, planned, eras } = Astro.props;
+const count = eras.reduce((n, e) => n + e.items.length, 0);
+---
+
+<div class="pv">
+  <section class="layout-element layout-section section card-section card-section--soft timeline-section">
+    <div class="layout-element layout-container container">
+      <div class="layout-element layout-stack section-header section-header--center">
+        {tagline && <p class="layout-element text-inline section-header__tagline">{tagline}</p>}
+        <h2 class="layout-element typography-heading section-header__title font-secondary">{title}</h2>
+        {lede && <p class="layout-element text-inline section-header__description">{lede}</p>}
+      </div>
+      <div class="timeline" style={`--n: ${count}`}>
+        {
+          eras.map((era) => (
+            <div class={`timeline__era timeline__era--${era.tone}`} style={`--span: ${era.items.length}`}>
+              <div class="timeline__head">
+                {era.label && <span class="timeline__label">{era.label}</span>}
+                <img class="timeline__logo" src={era.logo.src} alt={era.logo.alt} width={era.logo.width} height={era.logo.height} loading="lazy" />
+              </div>
+              <ol class="timeline__track">
+                {era.items.map((item) => (
+                  <li class:list={['timeline__item', { 'timeline__item--future': item.future }]}>
+                    <span class="timeline__dot" aria-hidden="true" />
+                    <div class="timeline__card">
+                      <p class="timeline__year font-secondary">{item.year}</p>
+                      <p class="timeline__text">{item.text}</p>
+                      {item.future && <span class="timeline__tag">{planned}</span>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>

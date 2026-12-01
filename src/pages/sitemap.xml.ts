@@ -38,9 +38,12 @@ export const GET: APIRoute = () => {
   entries.push({ path: hubPath('en'), alternates: { fr: hubPath('fr'), en: hubPath('en') } });
   const tarifs = { fr: tarifsCopy.fr.path, en: tarifsCopy.en.path };
   entries.push({ path: tarifs.fr, alternates: tarifs }, { path: tarifs.en, alternates: tarifs });
-  // Service pages with no imported WordPress page behind them (Hajj and Umrah).
-  const hajj = { fr: '/pelerinage-hadj-omra/', en: '/en/hajj-umrah-pilgrimage/' };
-  entries.push({ path: hajj.fr, alternates: hajj }, { path: hajj.en, alternates: hajj });
+  // Service pages with no imported WordPress page behind them (Hajj and Umrah, high-altitude travel).
+  for (const alternates of [
+    { fr: '/pelerinage-hadj-omra/', en: '/en/hajj-umrah-pilgrimage/' },
+    { fr: '/voyage-en-altitude/', en: '/en/high-altitude-travel/' },
+  ])
+    entries.push({ path: alternates.fr, alternates }, { path: alternates.en, alternates });
   const hubs = { fr: clinicsHubPath('fr'), en: clinicsHubPath('en') };
   entries.push({ path: hubs.fr, alternates: hubs }, { path: hubs.en, alternates: hubs });
   for (const c of clinicPages) {

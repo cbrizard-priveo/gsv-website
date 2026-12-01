@@ -36,11 +36,10 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
           { label: 'Destinations', href: '/pays/' },
           { label: 'Vaccination', href: '/vaccination/' },
           { label: 'Prescription', href: '/prescription/' },
-          { label: 'Tarifs', href: '/tarifs/' },
         ],
         intro: {
           title: 'Santé-voyage',
-          cta: { label: 'Clinique du voyageur', href: '/clinique-du-voyageur/' },
+          cta: { label: 'Clinique santé-voyage', href: '/clinique-du-voyageur/' },
         },
       },
       {
@@ -77,8 +76,6 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         group: 'Découvrir',
         links: [
           { label: 'À propos', href: '/a-propos/' },
-          { label: 'Équipe médicale', href: `${PRIVEO}/equipe/` },
-          { label: 'Abonnement', href: `${PRIVEO}/abonnement/` },
           { label: 'Carrières', href: '/carriere/' },
           { label: 'Blogue', href: '/info-sante/' },
           { label: 'Nous joindre', href: '/contact/' },
@@ -105,7 +102,6 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
           { label: 'Destinations', href: '/en/countries/' },
           { label: 'Vaccination', href: '/en/pre-travel-vaccination-clinic/' },
           { label: 'Prescription', href: '/en/prescription-travel/' },
-          { label: 'Pricing', href: '/en/pricing/' },
         ],
         intro: {
           title: 'Travel health',
@@ -146,8 +142,6 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         group: 'Discover',
         links: [
           { label: 'About us', href: '/en/about-us/' },
-          { label: 'Medical team', href: `${PRIVEO}/en/team/` },
-          { label: 'Membership', href: `${PRIVEO}/en/membership/` },
           { label: 'Careers', href: '/en/career/' },
           { label: 'Blog', href: '/en/info-sante/' },
           { label: 'Contact us', href: '/en/contact/' },

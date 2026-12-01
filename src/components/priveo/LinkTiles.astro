@@ -1,5 +1,6 @@
 ---
-// A section header over small link tiles (name and arrow), e.g. the vaccines on the general vaccination page.
+// A section header over small link tiles of equal size (name, optional second line, arrow), e.g. the
+// vaccines on the vaccination pages (disease, then vaccine name).
 import Icon from '../Icon.astro';
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
@@ -8,7 +9,7 @@ interface Props {
   tagline?: string;
   title: string;
   lede?: string;
-  links: { label: string; href: string }[];
+  links: { label: string; note?: string; href: string }[];
   id?: string;
 }
 
@@ -28,7 +29,10 @@ const { tagline, title, lede, links, id } = Astro.props;
           links.map((l) => (
             <li>
               <a class="link-tiles__tile" href={l.href}>
-                <span>{l.label}</span>
+                <span class="link-tiles__text">
+                  <span class="link-tiles__label">{l.label}</span>
+                  {l.note && <span class="link-tiles__note">{l.note}</span>}
+                </span>
                 <Icon name="arrow-right" />
               </a>
             </li>

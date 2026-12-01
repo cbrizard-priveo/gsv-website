@@ -1,5 +1,6 @@
 ---
 // Latest three posts as cards.
+import { sharpest } from '../../lib/images';
 import Icon from '../Icon.astro';
 import type { HomeContent } from '../../data/home';
 import type { Lang } from '../../data/site';
@@ -29,7 +30,7 @@ const date = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', { dateSt
         posts.map((post) => (
           <li>
             <article class="blog__card">
-              <img src={post.image} alt="" loading="lazy" />
+              <img src={sharpest(post.image)} alt="" loading="lazy" />
               <div class="blog__body">
                 <time datetime={post.date.toISOString()}>{date.format(post.date)}</time>
                 <h3>

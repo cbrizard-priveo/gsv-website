@@ -338,8 +338,9 @@ export const pageSeo: Record<string, SeoOverride> = {
   },
   // Descriptions below restate each page's own opening text.
   '/clinique-du-voyageur/': {
-    title: 'Clinique du Voyageur et Vaccination Voyage | Santé Voyage',
-    description: 'Clinique du voyageur : consultation pré-voyage et vaccination avec notre équipe d’infirmières et de médecins à Montréal, Laval, Longueuil et Blainville.',
+    title: 'Clinique santé-voyage et vaccination voyage | Groupe Santé Voyage',
+    h1: 'Clinique santé-voyage',
+    description: 'Clinique santé-voyage : consultation pré-voyage et vaccination avec notre équipe d’infirmières et de médecins à Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/travellers-clinic/': {
     title: 'Travel Clinic, Vaccines & Prescriptions | Travel Health',
@@ -386,6 +387,22 @@ export const pageSeo: Record<string, SeoOverride> = {
   '/en/hajj-umrah-pilgrimage/': {
     title: 'Vaccines for Hajj and Umrah | Travel Health Clinic',
     description: 'Meningococcal vaccine required for Hajj and Umrah: INSPQ requirements and recommendations for Saudi Arabia. Montreal, Laval, Longueuil, Blainville.',
+  },
+  '/a-propos/': {
+    title: 'À propos | Groupe Santé Voyage',
+    description: 'Depuis 1997, nos médecins et infirmières spécialisées en santé-voyage et en vaccination vous accompagnent dans nos quatre cliniques du Grand Montréal.',
+  },
+  '/en/about-us/': {
+    title: 'About us | Groupe Santé Voyage',
+    description: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics across Greater Montreal.',
+  },
+  '/voyage-en-altitude/': {
+    title: 'Voyage en altitude : mal aigu des montagnes | Clinique Santé Voyage',
+    description: 'Mal aigu des montagnes, œdèmes de haute altitude, montée graduelle et prescription préventive : préparez votre voyage en altitude dans nos cliniques.',
+  },
+  '/en/high-altitude-travel/': {
+    title: 'High-Altitude Travel: Acute Mountain Sickness | Travel Health Clinic',
+    description: 'Acute mountain sickness, high-altitude edema, gradual ascent and preventive prescriptions: prepare your high-altitude trip at our clinics.',
   },
   '/vaccination-generale/': {
     title: 'Vaccination Générale : Grippe, Zona, VPH | Clinique Santé Voyage',

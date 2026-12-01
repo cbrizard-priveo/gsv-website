@@ -10,14 +10,24 @@ type Text = Record<Lang, string>;
 
 export type Block =
   | { type: 'steps'; tagline: Text; title: Text; steps: { title: Text; text: Text }[] }
-  | { type: 'callout'; image?: string; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
+  | { type: 'callout'; image?: string; tight?: true; badge: Text; title: Text; text: Text; cta: { label: Text; href: Text }; asideTitle: Text; items: Text[]; source?: { label: Text; href: Text } }
   | { type: 'cards'; id?: string; tagline?: Text; title: Text; lede?: Text; columns?: 2 | 3 | 4; tone?: 'plain' | 'soft'; cards: { title: Text; text: Text; href?: Text; linkLabel?: Text; image?: string }[]; source?: { label: Text; href: Text } }
-  /** Vaccine cards with their lowest price; `topics` limits them to those pages (src/data/vaccines keys, or
-   *  « rage »); `compact` shows small tiles with the name only (no price, no note). */
-  | { type: 'vaccines'; id?: string; tagline: Text; title: Text; lede: Text; note?: Text; topics?: string[]; compact?: true }
+  /** Short selling points in a row: an icon and a few words each. */
+  | { type: 'highlights'; tagline?: Text; title: Text; items: { icon: string; label: Text }[] }
+  /** Two options side by side (a title and one sentence each, or a big figure), and one call to action. */
+  | { type: 'costs'; id?: string; tagline?: Text; title: Text; lede?: Text; options: { label: Text; figure?: Text; unit?: Text; text: Text }[]; cta: { label: Text; href: Text } }
+  /** A clickable tile per vaccine page, name only (no price); `topics` limits them to those pages
+   *  (src/data/vaccines keys, or « rage »); `note` is added after the lede. */
+  | { type: 'vaccines'; id?: string; tagline: Text; title: Text; lede: Text; note?: Text; topics?: string[] }
   | { type: 'faq'; ids: string[] }
   /** Rows of a country page (src/data/countries/<slug>.json), word for word, with the INSPQ source. */
   | { type: 'country'; slug: string; tagline: Text; title: Text; lede: Text; rows: string[]; all: Text }
+  /** The company's story in two eras, each under its logo; `future` greys a planned milestone. */
+  | { type: 'timeline'; tagline?: Text; title: Text; lede?: Text; eras: { tone: 'gsv' | 'priveo'; label?: Text; logo: { src: string; alt: Text; width: number; height: number }; items: { year: string; text: Text; future?: true }[] }[] }
+  /** People with a square portrait, a role and a short bio (e.g. the founders). */
+  | { type: 'people'; tagline?: Text; title: Text; people: { name: Text; role: Text; text: Text; image: string }[] }
+  /** The homepage's Google review cards (src/data/home.ts). */
+  | { type: 'testimonials' }
   | { type: 'clinics' }
   | { type: 'booking' }
   /** Québec's vaccination schedule for children (src/data/calendar.ts). */
@@ -71,22 +81,29 @@ export const servicePages: ServicePage[] = [
           {
             title: { fr: 'Nous recueillons vos renseignements', en: 'We gather your information' },
             text: {
-              fr: 'Les pays et les régions visités, la durée et le type de voyage (circuit, sac à dos, trek…), votre santé et les vaccins que vous avez reçus.',
-              en: 'The countries and regions you will visit, the length and type of trip (tour, backpacking, trek…), your health and the vaccines you have received.',
+              fr: 'Les pays et les régions visités, la durée et le type de voyage, votre état de santé et les vaccins que vous avez reçus.',
+              en: 'The countries and regions you will visit, the length and type of trip, your health status and the vaccines you have received.',
             },
           },
           {
             title: { fr: 'Nous évaluons vos besoins', en: 'We assess your needs' },
             text: {
-              fr: 'Une infirmière spécialisée en santé-voyage évalue votre itinéraire et les risques pour votre santé.',
-              en: 'A nurse who specializes in travel health assesses your itinerary and the risks to your health.',
+              fr: 'Une infirmière spécialisée en santé-voyage évalue les risques pour votre santé précisément en lien avec votre voyage.',
+              en: 'A nurse who specializes in travel health assesses the health risks specific to your trip.',
             },
           },
           {
             title: { fr: 'Nous vous conseillons', en: 'We advise you' },
             text: {
-              fr: 'Vous recevez des conseils santé pour votre voyage, des recommandations de vaccins et, au besoin, une prescription.',
-              en: 'You receive health advice for your trip, vaccine recommendations and, if needed, a prescription.',
+              fr: 'Vous recevez des conseils santé pour votre voyage, des recommandations de vaccins et, au besoin, une prescription de médicaments.',
+              en: 'You receive health advice for your trip, vaccine recommendations and, if needed, a prescription for medication.',
+            },
+          },
+          {
+            title: { fr: 'Nous vous supportons médicalement', en: 'We support you medically' },
+            text: {
+              fr: 'Une consultation avec un médecin en santé-voyage est possible pour les cas plus complexes, sans frais supplémentaires.',
+              en: 'A consultation with a travel health physician is available for more complex cases, at no additional cost.',
             },
           },
         ],
@@ -103,6 +120,7 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Dans l’une de nos quatre cliniques, à Montréal, Laval, Longueuil et Blainville, sur rendez-vous. Les vaccins recommandés vous sont donnés pendant la même visite.</p>',
               en: '<p>At one of our four clinics, in Montreal, Laval, Longueuil and Blainville, by appointment. The recommended vaccines are given during the same visit.</p>',
             },
+            image: '/wp-content/uploads/2024/11/medical-staff-vaccinates-a-patient-in-order-to-pre-2024-10-14-08-23-31-utc-1536x1024.jpg',
             href: { fr: '/cliniques/', en: '/en/clinics/' },
             linkLabel: { fr: 'Nos cliniques', en: 'Our clinics' },
           },
@@ -112,6 +130,7 @@ export const servicePages: ServicePage[] = [
               fr: '<p>De chez vous : évaluation de votre itinéraire, conseils, recommandations de vaccins et, au besoin, une prescription envoyée à votre pharmacie. Les vaccins sont ensuite donnés dans l’une de nos cliniques.</p>',
               en: '<p>From home: an assessment of your itinerary, advice, vaccine recommendations and, if needed, a prescription sent to your pharmacy. Vaccines are then given at one of our clinics.</p>',
             },
+            image: '/wp-content/uploads/2025/04/medical-teleconsultation-1.png',
             href: tele,
             linkLabel: { fr: 'La télémédecine', en: 'Telemedicine' },
           },
@@ -122,8 +141,8 @@ export const servicePages: ServicePage[] = [
         badge: { fr: 'Avant la visite', en: 'Before your visit' },
         title: { fr: 'Préparer votre rendez-vous', en: 'Preparing for your appointment' },
         text: {
-          fr: 'Le gouvernement du Canada recommande de consulter environ six semaines avant le départ. Il n’est jamais trop tard pour une consultation. Vous êtes reçu par une infirmière spécialisée en santé-voyage ; au besoin, une consultation complémentaire avec un médecin vous est offerte sans frais.',
-          en: 'The Government of Canada advises consulting about six weeks before your trip. It’s never too late for a consultation. You are seen by a nurse who specializes in travel health; if needed, a follow-up consultation with a doctor is offered at no charge.',
+          fr: 'Bien qu’il soit recommandé de consulter en santé-voyage quelques semaines avant le départ, il n’est jamais trop tard pour une consultation. Vous êtes reçu par une infirmière spécialisée en santé-voyage ; au besoin, une consultation complémentaire avec un médecin vous est offerte sans frais.',
+          en: 'Although it is recommended to see a travel health professional a few weeks before you leave, it’s never too late for a consultation. You are seen by a nurse who specializes in travel health; if needed, a follow-up consultation with a doctor is offered at no charge.',
         },
         cta: { label: { fr: 'Voir nos tarifs', en: 'See our prices' }, href: tarifs },
         asideTitle: { fr: 'À apporter :', en: 'What to bring:' },
@@ -136,7 +155,7 @@ export const servicePages: ServicePage[] = [
       {
         type: 'cards',
         tagline: { fr: 'Pour tous les voyageurs', en: 'For every traveller' },
-        title: { fr: 'Situations particulières', en: 'Special situations' },
+        title: { fr: 'Chaque voyage a ses particularités', en: 'Every trip is different' },
         tone: 'soft',
         columns: 3,
         cards: [
@@ -147,7 +166,7 @@ export const servicePages: ServicePage[] = [
               en: '<p>A stay at altitude has its own challenges. Depending on your health and your destination, our experts can prescribe medication for acute mountain sickness.</p>',
             },
             image: '/wp-content/uploads/2023/08/montain-travel-1024x1536.jpg',
-            href: { fr: '/prescription/', en: '/en/prescription-travel/' },
+            href: { fr: '/voyage-en-altitude/', en: '/en/high-altitude-travel/' },
             linkLabel: more,
           },
           {
@@ -269,23 +288,32 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Pour un séjour en altitude, selon votre état de santé et votre destination, une médication préventive peut vous être prescrite.</p>',
               en: '<p>For a stay at altitude, depending on your health and your destination, preventive medication may be prescribed.</p>',
             },
+            href: { fr: '/voyage-en-altitude/', en: '/en/high-altitude-travel/' },
+            linkLabel: more,
           },
         ],
       },
       {
+        // Priveo Santé's prescription renewal service, in its own words (priveosante.com/services/
+        // renouvellement-medicaments/, read 2026-11-29). No price: that page shows two different ones.
         type: 'callout',
-        badge: { fr: 'Bon à savoir', en: 'Good to know' },
+        tight: true,
+        badge: { fr: 'Avec Priveo Santé', en: 'With Priveo Santé' },
         title: { fr: 'Vos médicaments habituels', en: 'Your usual medications' },
         text: {
-          fr: 'La consultation santé-voyage porte seulement sur les médicaments liés à votre voyage. Pour renouveler vos médicaments habituels, vous pouvez prendre un autre rendez-vous avec un médecin ou une infirmière praticienne spécialisée (IPS).',
-          en: 'The travel health consultation covers only medications related to your trip. To renew your usual medications, you can book a separate appointment with a doctor or a nurse practitioner (IPS).',
+          fr: 'La consultation santé-voyage porte seulement sur les médicaments liés à votre voyage. Pour renouveler vos médicaments habituels avant de partir, Priveo Santé vous offre un service de renouvellement de médicaments, en clinique ou en ligne : un médecin ou une IPS évalue votre situation et peut délivrer une ordonnance pour la plupart des médicaments.',
+          en: 'The travel health consultation covers only medications related to your trip. To refill your usual medications before you leave, Priveo Santé offers a prescription refill service, in clinic or online: a doctor or IPS assesses your situation and can issue a prescription for most medications.',
         },
-        cta: { label: { fr: 'Consulter à distance', en: 'Consult remotely' }, href: tele },
-        asideTitle: { fr: 'En télémédecine aussi :', en: 'By telemedicine too:' },
+        cta: {
+          label: { fr: 'Renouveler mes médicaments', en: 'Refill my prescriptions' },
+          href: { fr: 'https://priveosante.com/services/renouvellement-medicaments/', en: 'https://priveosante.com/en/services/prescription-refills/' },
+        },
+        asideTitle: { fr: 'Renouvellement de médicaments :', en: 'Prescription refills:' },
         items: [
-          { fr: 'Évaluation de votre itinéraire et des risques', en: 'Assessment of your itinerary and the risks' },
-          { fr: 'Conseils santé pour votre voyage', en: 'Health advice for your trip' },
-          { fr: 'Au besoin, une prescription envoyée à votre pharmacie', en: 'If needed, a prescription sent to your pharmacy' },
+          { fr: 'Avec nos médecins et IPS', en: 'With our doctors and IPS' },
+          { fr: 'Consultations en clinique et en virtuel', en: 'In-clinic and virtual consultations' },
+          { fr: 'Ordonnance envoyée directement à votre pharmacie', en: 'Prescription sent directly to your pharmacy' },
+          { fr: 'Pour les patients de tous les âges', en: 'For patients of all ages' },
         ],
       },
       { type: 'faq', ids: ['paludisme-medicaments-duree', 'diarrhee-du-voyageur-prevenir', 'dukoral-diarrhee-du-voyageur', 'medicaments-habituels', 'telemedecine'] },
@@ -354,11 +382,25 @@ export const servicePages: ServicePage[] = [
         fr: 'Offrir la santé à vos employés, c’est possible, et nous nous déplaçons. Nous accompagnons aussi les écoles et les groupes de voyageurs.',
         en: 'Offering health to your employees is possible, and we come to you. We also serve schools and groups of travellers.',
       },
-      image: { src: '/wp-content/uploads/2024/11/medical-staff-vaccinates-a-patient-in-order-to-pre-2024-10-14-08-23-31-utc-1536x1024.jpg', width: 1536, height: 1024, alt: { fr: 'Une infirmière vaccine une patiente', en: 'A nurse vaccinating a patient' } },
+      // Unsplash gMsnXqILjp4 (Unsplash licence), downloaded 2026-11-30.
+      image: { src: '/images/photos/entreprise.jpg', width: 1600, height: 1067, alt: { fr: 'Une présentation devant une équipe en salle de conférence', en: 'A presentation to a team in a conference room' } },
     },
     blocks: [
       {
+        // The group offer as the client described it (2026-11-30).
+        type: 'highlights',
+        tagline: { fr: 'Notre offre de groupe', en: 'Our group offer' },
+        title: { fr: 'Une offre clé en main pour votre groupe', en: 'A turnkey offer for your group' },
+        items: [
+          { icon: 'users', label: { fr: 'Groupes de 10 à 200 personnes', en: 'Groups of 10 to 200 people' } },
+          { icon: 'map-pin', label: { fr: 'Partout dans le Grand Montréal', en: 'Anywhere in Greater Montreal' } },
+          { icon: 'info', label: { fr: 'Séance d’information gratuite', en: 'Free information session' } },
+          { icon: 'calendar', label: { fr: 'Plateforme personnalisée', en: 'Custom platform' } },
+        ],
+      },
+      {
         type: 'cards',
+        tone: 'soft',
         tagline: { fr: 'Nos services', en: 'Our services' },
         title: { fr: 'Pour les entreprises, les écoles et les groupes', en: 'For companies, schools and groups' },
         columns: 3,
@@ -370,6 +412,8 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Toute la gamme de vaccins peut être donnée en entreprise. Nos professionnels de la santé se déplacent aux lieux et aux heures qui vous conviennent.</p>',
               en: '<p>The full range of vaccines can be given at your workplace. Our health professionals come to the place and at the time that suit you.</p>',
             },
+            href: contact,
+            linkLabel: { fr: 'Demander une offre', en: 'Ask for an offer' },
           },
           {
             title: { fr: 'Vaccination contre la grippe', en: 'Flu vaccination' },
@@ -398,6 +442,8 @@ export const servicePages: ServicePage[] = [
               fr: '<p>Une conférence santé-voyage pour les groupes de voyageurs (voyage étudiant, groupe organisé par une agence, gens d’affaires, etc.), à partir de 10 participants.</p>',
               en: '<p>A travel health talk for groups of travellers (student trips, groups organized by an agency, business travellers, etc.), from 10 participants.</p>',
             },
+            href: contact,
+            linkLabel: { fr: 'Organiser une conférence', en: 'Book a talk' },
           },
           {
             title: { fr: 'Vaccination de groupe contre la rage', en: 'Group rabies vaccination' },
@@ -533,11 +579,11 @@ export const servicePages: ServicePage[] = [
             title: { fr: 'Zona, VPH et autres vaccins', en: 'Shingles, HPV and other vaccines' },
             image: '/images/clinics/reception.jpg',
             text: {
-              fr: '<p>Profitez de la protection d’autres vaccins, comme ceux contre le zona ou les VPH. Certains peuvent être gratuits selon votre situation.</p>',
-              en: '<p>Benefit from the protection of other vaccines, such as those against shingles or HPV. Some may be free depending on your situation.</p>',
+              fr: '<p>Profitez de la protection d’autres vaccins, comme ceux contre le zona ou les VPH, qu’ils soient couverts ou non par la RAMQ.</p>',
+              en: '<p>Benefit from the protection of other vaccines, such as those against shingles or HPV, whether covered by the RAMQ or not.</p>',
             },
             href: { fr: '#cout-des-vaccins', en: '#cout-des-vaccins' },
-            linkLabel: { fr: 'Gratuit ou payant ?', en: 'Free or paid?' },
+            linkLabel: { fr: 'Couverts ou non', en: 'Covered or not' },
           },
         ],
       },
@@ -547,49 +593,32 @@ export const servicePages: ServicePage[] = [
         tagline: { fr: 'Vaccins offerts', en: 'Vaccines offered' },
         title: { fr: 'Vaccins généraux disponibles en clinique', en: 'General vaccines available at the clinic' },
         lede: { fr: 'Nous nous faisons un devoir de faciliter votre accès à une immunisation sécuritaire.', en: 'We make it our business to help you access safe immunization.' },
-        compact: true,
         topics: ['chikungunya', 'coqueluche', 'grippe', 'twinrix', 'meningocoque', 'pneumocoque', 'hib', 'vph', 'poliomyelite', 'oreillons', 'rougeole', 'rage', 'rubeole', 'tetanos', 'varicelle', 'zona'],
       },
       {
-        type: 'cards',
+        // The client's message (2026-11-30): every vaccine is offered, covered by the RAMQ or not. Wording of
+        // « couverts par la santé publique (RAMQ) » as on the price list (src/data/tarifs.ts).
+        type: 'costs',
         id: 'cout-des-vaccins',
-        tagline: { fr: 'Coût des vaccins', en: 'Cost of vaccines' },
-        title: { fr: 'Vaccins gratuits ou payants ?', en: 'Free or paid vaccines?' },
-        lede: { fr: 'Selon le vaccin et votre situation, la vaccination peut être gratuite ou non.', en: 'Depending on the vaccine and your situation, vaccination may or may not be free.' },
-        columns: 3,
-        cards: [
+        tagline: { fr: 'Tous les vaccins', en: 'Every vaccine' },
+        title: { fr: 'Couverts ou non par la RAMQ, nous les offrons tous', en: 'Covered by the RAMQ or not, we offer them all' },
+        options: [
           {
-            title: { fr: 'Vaccins gratuits', en: 'Free vaccines' },
+            label: { fr: 'Couverts par la RAMQ', en: 'Covered by the RAMQ' },
             text: {
-              fr: '<p>Le Programme québécois d’immunisation offre gratuitement certains vaccins du calendrier à toute personne vivant au Québec, et d’autres selon votre santé, votre âge, vos habitudes de vie ou votre travail.</p>',
-              en: '<p>The Québec Immunization Program offers some schedule vaccines free to anyone living in Québec, and others depending on your health, age, lifestyle or work.</p>',
+              fr: 'Les vaccins du Programme québécois d’immunisation auxquels vous êtes admissible.',
+              en: 'The Québec Immunization Program vaccines you are eligible for.',
             },
-            href: { fr: 'https://www.quebec.ca/sante/conseils-et-prevention/vaccination/programme-quebecois-d-immunisation', en: 'https://www.quebec.ca/en/health/advice-and-prevention/vaccination/quebec-immunisation-program' },
-            linkLabel: { fr: 'Le programme sur Québec.ca', en: 'The program on Québec.ca' },
           },
           {
-            title: { fr: 'Vaccins non couverts', en: 'Vaccines not covered' },
+            label: { fr: 'Non couverts', en: 'Not covered' },
             text: {
-              fr: '<p>D’autres vaccins peuvent être recommandés sans être gratuits. Dans nos cliniques, vous payez alors seulement le prix du vaccin : aucuns frais d’injection ne s’ajoutent.</p>',
-              en: '<p>Other vaccines may be recommended without being free. At our clinics, you then pay only the price of the vaccine: no injection fee is added.</p>',
+              fr: 'Tous les autres vaccins recommandés pour vous. Plusieurs assureurs privés les remboursent.',
+              en: 'All the other vaccines recommended for you. Many private insurers reimburse them.',
             },
-            href: tarifs,
-            linkLabel: { fr: 'Voir nos tarifs', en: 'See our prices' },
-          },
-          {
-            title: { fr: 'Un vaccin gratuit, chez nous', en: 'A free vaccine, with us' },
-            text: {
-              fr: '<p>Vous êtes admissible à un vaccin gratuit ? Recevez-le dans nos cliniques, avec des frais d’injection de 20 $. Votre professionnel de la santé ou votre CLSC peut vous dire lesquels vous sont offerts.</p>',
-              en: '<p>Eligible for a free vaccine? Get it at our clinics, with a $20 injection fee. Your health professional or CLSC can tell you which ones you are eligible for.</p>',
-            },
-            href: booking,
-            linkLabel: { fr: 'Prendre rendez-vous', en: 'Book an appointment' },
           },
         ],
-        source: {
-          label: { fr: 'Québec.ca, « Programme québécois d’immunisation » (mis à jour le 12 novembre 2026)', en: 'Québec.ca, “Québec Immunization Program” (French page updated November 12, 2026)' },
-          href: { fr: 'https://www.quebec.ca/sante/conseils-et-prevention/vaccination/programme-quebecois-d-immunisation', en: 'https://www.quebec.ca/en/health/advice-and-prevention/vaccination/quebec-immunisation-program' },
-        },
+        cta: { label: { fr: 'Contactez-nous pour en savoir plus', en: 'Contact us to learn more' }, href: contact },
       },
       {
         type: 'callout',
@@ -728,6 +757,282 @@ export const servicePages: ServicePage[] = [
       { type: 'booking' },
     ],
   },
+  // ---- Voyage en altitude ------------------------------------------------------------------------------------
+  // Medical facts from the INSPQ « Guide d'intervention santé-voyage », chapters « Altitude »
+  // (inspq.qc.ca/sante-voyage/guide/risques/altitude, no update date shown) and « Prévention et traitement
+  // des syndromes de haute altitude » (…/risques/prevention-traitement-haute-altitude, updated 2026-03-13),
+  // read 2026-11-30. Doses are left out on purpose: they are decided in consultation.
+  {
+    route: { fr: '/voyage-en-altitude/', en: '/en/high-altitude-travel/' },
+    hero: {
+      tagline: { fr: 'Santé-voyage', en: 'Travel health' },
+      title: { fr: 'Voyage en altitude', en: 'High-altitude travel' },
+      description: {
+        fr: 'Randonnée, trek ou séjour en montagne : à partir de 2 500 m, les syndromes de haute altitude peuvent mettre la vie en danger. Préparez votre ascension lors d’une consultation santé-voyage.',
+        en: 'Hiking, trekking or a stay in the mountains: from 2,500 m, high-altitude illnesses can be life-threatening. Prepare your ascent during a travel health consultation.',
+      },
+      image: { src: '/wp-content/uploads/2023/08/montain-rainbow-1536x1229.jpg', width: 1536, height: 1229, alt: { fr: 'Montagnes enneigées', en: 'Snowy mountains' } },
+    },
+    blocks: [
+      {
+        type: 'cards',
+        tagline: { fr: 'Les risques', en: 'The risks' },
+        title: { fr: 'Les syndromes de haute altitude', en: 'High-altitude illnesses' },
+        lede: {
+          fr: 'On parle de haute altitude à partir de 2 500 m. Les syndromes touchent surtout les personnes qui ne sont pas bien acclimatées, et une bonne forme physique ne protège pas.',
+          en: 'High altitude starts at 2,500 m. These illnesses mostly affect people who are not well acclimatized, and being fit does not protect you.',
+        },
+        columns: 3,
+        cards: [
+          {
+            title: { fr: 'Mal aigu des montagnes', en: 'Acute mountain sickness' },
+            text: {
+              fr: '<p>Le plus fréquent. Il commence de 6 à 12 heures après l’arrivée en altitude : mal de tête, accompagné de perte d’appétit, de nausées ou de vomissements, de fatigue ou d’étourdissements.</p>',
+              en: '<p>The most common. It starts 6 to 12 hours after reaching altitude: a headache, with loss of appetite, nausea or vomiting, fatigue or dizziness.</p>',
+            },
+          },
+          {
+            title: { fr: 'Œdème cérébral de haute altitude', en: 'High-altitude cerebral edema' },
+            text: {
+              fr: '<p>Il apparaît de 1 à 3 jours après la montée, surtout au-dessus de 4 300 m : perte de coordination, confusion, somnolence ou comportement inhabituel. Il peut mener rapidement au coma et au décès.</p>',
+              en: '<p>It appears 1 to 3 days after the ascent, mostly above 4,300 m: loss of coordination, confusion, drowsiness or unusual behaviour. It can quickly lead to coma and death.</p>',
+            },
+          },
+          {
+            title: { fr: 'Œdème pulmonaire de haute altitude', en: 'High-altitude pulmonary edema' },
+            text: {
+              fr: '<p>Il apparaît plus de 2 jours après la montée, souvent le soir ou après un effort intense : toux sèche, essoufflement inhabituel à l’effort, puis même au repos, et grande fatigue.</p>',
+              en: '<p>It appears more than 2 days after the ascent, often in the evening or after intense exercise: a dry cough, unusual shortness of breath on exertion, then even at rest, and extreme fatigue.</p>',
+            },
+          },
+        ],
+        source: {
+          label: { fr: 'INSPQ, Guide d’intervention santé-voyage, « Altitude »', en: 'INSPQ, Guide d’intervention santé-voyage, “Altitude” (in French)' },
+          href: { fr: 'https://www.inspq.qc.ca/sante-voyage/guide/risques/altitude', en: 'https://www.inspq.qc.ca/sante-voyage/guide/risques/altitude' },
+        },
+      },
+      {
+        type: 'cards',
+        tagline: { fr: 'Prévention', en: 'Prevention' },
+        title: { fr: 'Monter graduellement', en: 'Climb gradually' },
+        lede: {
+          fr: 'C’est l’altitude à laquelle vous dormez qui compte le plus, davantage que l’altitude atteinte pendant la journée.',
+          en: 'The altitude at which you sleep matters most, more than the altitude you reach during the day.',
+        },
+        columns: 3,
+        tone: 'soft',
+        cards: [
+          {
+            title: { fr: 'Une première étape', en: 'A first stop' },
+            text: {
+              fr: '<p>Si vous partez de moins de 1 500 m, dormez au moins une nuit, idéalement de 2 à 4, entre 1 500 et 2 500 m avant de monter plus haut.</p>',
+              en: '<p>If you start below 1,500 m, sleep at least one night, ideally 2 to 4, between 1,500 and 2,500 m before going higher.</p>',
+            },
+          },
+          {
+            title: { fr: '500 m par jour', en: '500 m a day' },
+            text: {
+              fr: '<p>Au-dessus de 3 000 m, n’élevez pas votre altitude de sommeil de plus de 500 m par jour, et prévoyez une journée sans monter à chaque tranche de 1 000 m.</p>',
+              en: '<p>Above 3,000 m, do not raise your sleeping altitude by more than 500 m a day, and plan a day without climbing for every 1,000 m.</p>',
+            },
+          },
+          {
+            title: { fr: 'Pas d’effort intense au début', en: 'No intense exercise at first' },
+            text: {
+              fr: '<p>Un effort intense pendant les deux premiers jours en haute altitude augmente le risque. Protégez-vous aussi du soleil et du froid, plus forts en altitude.</p>',
+              en: '<p>Intense exercise during the first two days at high altitude increases the risk. Also protect yourself from the sun and the cold, both stronger at altitude.</p>',
+            },
+          },
+        ],
+        source: {
+          label: { fr: 'INSPQ, « Prévention et traitement des syndromes de haute altitude » (mis à jour le 13 mars 2026)', en: 'INSPQ, “Prévention et traitement des syndromes de haute altitude” (in French, updated March 13, 2026)' },
+          href: { fr: 'https://www.inspq.qc.ca/sante-voyage/guide/risques/prevention-traitement-haute-altitude', en: 'https://www.inspq.qc.ca/sante-voyage/guide/risques/prevention-traitement-haute-altitude' },
+        },
+      },
+      {
+        type: 'callout',
+        tight: true,
+        badge: { fr: 'Avant le départ', en: 'Before you leave' },
+        title: { fr: 'Une prescription pour votre séjour', en: 'A prescription for your trip' },
+        text: {
+          fr: 'Pour tout séjour avec des nuits à 2 500 m ou plus, l’INSPQ recommande d’offrir une prescription contre le mal aigu des montagnes, et à partir de 3 500 m, contre les œdèmes de haute altitude. En consultation, nos professionnels évaluent votre itinéraire et votre santé, puis peuvent vous prescrire une médication préventive.',
+          en: 'For any stay with nights at 2,500 m or higher, the INSPQ recommends offering a prescription for acute mountain sickness, and from 3,500 m, for high-altitude edema. During the consultation, our professionals assess your itinerary and your health, then can prescribe preventive medication.',
+        },
+        cta: { label: { fr: 'Prendre rendez-vous', en: 'Book an appointment' }, href: booking },
+        asideTitle: { fr: 'À apporter :', en: 'What to bring:' },
+        items: [
+          { fr: 'Votre itinéraire et les altitudes où vous dormirez', en: 'Your itinerary and the altitudes where you will sleep' },
+          { fr: 'La liste de vos problèmes de santé', en: 'The list of your health conditions' },
+          { fr: 'La liste des médicaments que vous prenez', en: 'The list of medications you take' },
+        ],
+      },
+      {
+        type: 'cards',
+        tagline: { fr: 'Sur place', en: 'On site' },
+        title: { fr: 'Si des symptômes apparaissent', en: 'If symptoms appear' },
+        columns: 3,
+        cards: [
+          {
+            title: { fr: 'Y penser', en: 'Think of it' },
+            text: {
+              fr: '<p>En altitude, considérez tout symptôme comme un possible syndrome de haute altitude. Prévenez votre groupe et ne restez jamais seul.</p>',
+              en: '<p>At altitude, treat any symptom as a possible high-altitude illness. Tell your group and never stay alone.</p>',
+            },
+          },
+          {
+            title: { fr: 'Ne pas monter', en: 'Don’t go higher' },
+            text: {
+              fr: '<p>Tant que vous avez des symptômes, ne continuez pas l’ascension et ne dormez pas plus haut.</p>',
+              en: '<p>As long as you have symptoms, do not keep climbing and do not sleep higher.</p>',
+            },
+          },
+          {
+            title: { fr: 'Redescendre', en: 'Go down' },
+            text: {
+              fr: '<p>Descendez si les symptômes persistent ou s’aggravent malgré le traitement. Devant un œdème cérébral ou pulmonaire, la descente d’au moins 1 000 m est impérative.</p>',
+              en: '<p>Go down if symptoms persist or worsen despite treatment. With cerebral or pulmonary edema, descending at least 1,000 m is essential.</p>',
+            },
+          },
+        ],
+      },
+      {
+        type: 'cards',
+        tagline: { fr: 'Situations particulières', en: 'Special situations' },
+        title: { fr: 'Enfants, grossesse et problèmes de santé', en: 'Children, pregnancy and health conditions' },
+        columns: 3,
+        tone: 'soft',
+        cards: [
+          {
+            title: { fr: 'Enfants', en: 'Children' },
+            text: {
+              fr: '<p>Les très jeunes enfants peuvent avoir du mal à exprimer leurs symptômes : surveillez-les de près. La haute altitude est contre-indiquée chez les bébés de moins de 6 semaines.</p>',
+              en: '<p>Very young children may have trouble expressing their symptoms: watch them closely. High altitude is not recommended for babies under 6 weeks.</p>',
+            },
+          },
+          {
+            title: { fr: 'Grossesse', en: 'Pregnancy' },
+            text: {
+              fr: '<p>Évitez les séjours à 2 500 m ou plus au troisième trimestre ou si la grossesse est à risque.</p>',
+              en: '<p>Avoid stays at 2,500 m or higher in the third trimester or if the pregnancy is high-risk.</p>',
+            },
+          },
+          {
+            title: { fr: 'Problèmes de santé', en: 'Health conditions' },
+            text: {
+              fr: '<p>Certaines maladies du cœur, des poumons ou du sang, l’apnée du sommeil ou le diabète demandent une évaluation avant le départ ; certaines contre-indiquent la haute altitude.</p>',
+              en: '<p>Some heart, lung or blood conditions, sleep apnea or diabetes call for an assessment before you leave; some rule out high altitude.</p>',
+            },
+          },
+        ],
+      },
+      { type: 'clinics' },
+      { type: 'booking' },
+    ],
+  },
+
+  // ---- À propos (replaces the imported page) -----------------------------------------------------------------
+  // The client's choices (2026-12-01): their timeline image, the two founders only, why choose us, the link with
+  // Priveo; no stats. Founders' bios from the old « À propos » page; Priveo's description from priveosante.com
+  // « À propos » (read 2026-12-01). Client's edits (2026-12-01): no Vaudreuil, no 2012 North Shore or 2023 Laval; Blainville opened in 2026. `future` greys a planned milestone (none now).
+  {
+    route: { fr: '/a-propos/', en: '/en/about-us/' },
+    hero: {
+      tagline: { fr: 'À propos', en: 'About us' },
+      title: { fr: 'À propos du Groupe Santé Voyage', en: 'About Groupe Santé Voyage' },
+      description: {
+        fr: 'Depuis 1997, nos médecins et infirmières spécialisées en santé-voyage et en vaccination vous accompagnent dans nos quatre cliniques de Montréal, Laval, Longueuil et Blainville.',
+        en: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics in Montreal, Laval, Longueuil and Blainville.',
+      },
+      image: { src: '/images/home/travel-main.jpg', width: 1200, height: 800, alt: { fr: 'Voyageur qui consulte une carte avant une randonnée', en: 'Traveller looking at a map before a hike' } },
+    },
+    blocks: [
+      {
+        type: 'timeline',
+        tagline: { fr: 'Notre histoire', en: 'Our story' },
+        title: { fr: 'Au service des voyageurs depuis 1997', en: 'Serving travellers since 1997' },
+        eras: [
+          {
+            tone: 'gsv',
+            logo: { src: '/wp-content/uploads/2023/08/Logo_GSV_FR.png', alt: { fr: 'Groupe Santé Voyage', en: 'Groupe Santé Voyage' }, width: 350, height: 175 },
+            items: [
+              { year: '1997', text: { fr: 'Fondation du Groupe Santé Voyage', en: 'Groupe Santé Voyage is founded' } },
+              { year: '2010', text: { fr: 'Ouverture du 1er point de service à Montréal', en: 'First point of service opens in Montreal' } },
+              { year: '2011', text: { fr: '1re conférence du Colloque Bleu', en: 'First Colloque Bleu conference' } },
+            ],
+          },
+          {
+            tone: 'priveo',
+            label: { fr: 'propulsé par', en: 'powered by' },
+            logo: { src: '/wp-content/uploads/2023/08/PriveoSanteLogo.svg', alt: { fr: 'Priveo Santé', en: 'Priveo Santé' }, width: 125, height: 42 },
+            items: [
+              { year: '2024', text: { fr: 'Nouvelle clinique à Longueuil', en: 'New clinic in Longueuil' } },
+              { year: '2025', text: { fr: 'Nouvelle clinique à Montréal', en: 'New clinic in Montreal' } },
+              { year: '2026', text: { fr: 'Nouvelle clinique à Blainville', en: 'New clinic in Blainville' } },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'people',
+        tagline: { fr: 'Nos fondateurs', en: 'Our founders' },
+        title: { fr: 'Des médecins engagés en santé des voyageurs', en: 'Doctors committed to travellers’ health' },
+        people: [
+          {
+            name: { fr: 'Dr Martin Brizard', en: 'Dr. Martin Brizard' },
+            role: { fr: 'Fondateur du Groupe Santé Voyage', en: 'Founder of Groupe Santé Voyage' },
+            text: {
+              fr: 'Il a fondé le Groupe Santé Voyage en 1997. Médecin de famille depuis 1987, il est aussi codirecteur scientifique du Colloque Bleu.',
+              en: 'He founded Groupe Santé Voyage in 1997. A family doctor since 1987, he is also scientific co-director of the Colloque Bleu.',
+            },
+            image: '/wp-content/uploads/2023/12/martin-brizard-img.jpg',
+          },
+          {
+            name: { fr: 'Dre Dominique Tessier', en: 'Dr. Dominique Tessier' },
+            role: { fr: 'Directrice médicale', en: 'Medical director' },
+            text: {
+              fr: 'Médecin de famille, elle a mis sur pied le Colloque Bleu, un congrès annuel sur la santé des voyageurs et les immunisations pour les médecins, infirmières et pharmaciens.',
+              en: 'A family doctor, she set up the Colloque Bleu, an annual conference on travellers’ health and immunization for doctors, nurses and pharmacists.',
+            },
+            image: '/wp-content/uploads/2023/12/dominique-tessier-img.jpg',
+          },
+        ],
+      },
+      {
+        type: 'highlights',
+        tagline: { fr: 'Pourquoi nous choisir', en: 'Why choose us' },
+        title: { fr: 'Une seule clinique pour préparer votre voyage', en: 'One clinic to prepare your trip' },
+        items: [
+          { icon: 'users', label: { fr: 'Médecins et infirmières spécialisées en santé-voyage', en: 'Doctors and nurses specializing in travel health' } },
+          { icon: 'syringe', label: { fr: 'Tous les vaccins, couverts ou non par la RAMQ', en: 'All vaccines, covered by the RAMQ or not' } },
+          { icon: 'plane', label: { fr: 'Départs de dernière minute', en: 'Last-minute departures' } },
+          { icon: 'map-pin', label: { fr: 'Quatre cliniques et la télémédecine', en: 'Four clinics and telemedicine' } },
+          { icon: 'check-circle', label: { fr: 'Une médecin en santé-voyage, sans frais au besoin', en: 'A travel health doctor, at no charge if needed' } },
+        ],
+      },
+      {
+        type: 'callout',
+        image: '/images/clinics/reception.jpg',
+        badge: { fr: 'Propulsé par Priveo', en: 'Powered by Priveo' },
+        title: { fr: 'Le Groupe Santé Voyage et Priveo Santé', en: 'Groupe Santé Voyage and Priveo Santé' },
+        text: {
+          fr: 'Priveo Santé est une clinique médicale privée fondée sur l’héritage et l’expertise du Groupe Santé Voyage, une référence en santé pour les voyageurs et en vaccination depuis 1997. En plus de la santé-voyage et de la vaccination, Priveo Santé offre des soins de première ligne et des soins spécialisés.',
+          en: 'Priveo Santé is a private medical clinic founded on the heritage and expertise of Groupe Santé Voyage, a reference in travel health and vaccination since 1997. Besides travel health and vaccination, Priveo Santé offers primary care and specialized care.',
+        },
+        cta: { label: { fr: 'Découvrir Priveo Santé', en: 'Discover Priveo Santé' }, href: { fr: 'https://priveosante.com/', en: 'https://priveosante.com/en/' } },
+        asideTitle: { fr: 'Aussi chez Priveo Santé :', en: 'Also at Priveo Santé:' },
+        items: [
+          { fr: 'Urgences mineures', en: 'Minor emergencies' },
+          { fr: 'Renouvellement de médicaments', en: 'Prescription refills' },
+          { fr: 'Bilan de santé', en: 'Health assessment' },
+          { fr: 'Pédiatrie', en: 'Pediatrics' },
+        ],
+      },
+      { type: 'testimonials' },
+      { type: 'clinics' },
+      { type: 'booking' },
+    ],
+  },
+
 ];
 
 export const serviceCopy: Record<Lang, { more: string; price: (p: string) => string; book: string }> = {
