@@ -772,11 +772,14 @@
   .pv .timeline__head {
     position: relative;
     display: flex;
-    grid-row: 1;
-    grid-column: span var(--span);
     justify-content: center;
     align-items: center;
+    gap: 8px;
     height: 72px;
+  }
+  .pv .timeline__head + .timeline__track .timeline__item,
+  .pv .timeline__item {
+    grid-row: 3;
   }
   /* A bracket over the era's cards, with the logo set into its top edge like a legend. */
   .pv .timeline__head::before {
@@ -790,16 +793,38 @@
     border-bottom: 0;
     border-radius: 16px 16px 0 0;
   }
+  .pv .timeline__label,
   .pv .timeline__logo {
     position: relative;
+    background: var(--primary-l-6);
+  }
+  .pv .timeline__label {
+    margin-right: -8px;
+    padding: 6px 0 0 18px;
+    color: #1d2b52;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .pv .timeline__logo {
     width: auto;
     height: 40px;
     padding-inline: 18px;
-    background: var(--primary-l-6);
     box-sizing: content-box;
+  }
+  .pv .timeline__label + .timeline__logo {
+    padding-left: 8px;
   }
   .pv .timeline__era--gsv .timeline__logo {
     height: 64px;
+  }
+  .pv .timeline__era--priveo .timeline__head {
+    height: 56px;
+  }
+  .pv .timeline__era--priveo .timeline__head::before {
+    top: 28px;
+  }
+  .pv .timeline__era--priveo .timeline__logo {
+    height: 32px;
   }
   .pv .timeline__track {
     display: contents;
@@ -807,7 +832,6 @@
   .pv .timeline__item {
     position: relative;
     display: flex;
-    grid-row: 2;
     flex-direction: column;
     padding-top: 34px;
     list-style: none;
@@ -823,6 +847,18 @@
   }
   .pv .timeline__era:last-child .timeline__item:last-child::before {
     right: 0;
+  }
+  /* An arrow at the end of the line: the story carries on today. */
+  .pv .timeline__era:last-child .timeline__item:last-child::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--primary-l-4);
+    border-right: 2px solid var(--primary-l-4);
+    transform: rotate(45deg);
   }
   .pv .timeline__dot {
     position: absolute;
@@ -882,7 +918,7 @@
     .pv .timeline {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 0;
       max-width: 560px;
       margin-inline: auto;
     }
@@ -897,6 +933,28 @@
       padding-inline: 0;
     }
     .pv .timeline__head::before {
+      display: none;
+    }
+    /* One continuous line: the later era's heading sits on it, as a step in the same story. */
+    .pv .timeline__era--priveo .timeline__head {
+      height: auto;
+      padding: 28px 0 4px 28px;
+    }
+    .pv .timeline__era--priveo .timeline__head::before {
+      display: block;
+      top: 0;
+      right: auto;
+      bottom: 0;
+      left: 8px;
+      width: 2px;
+      border: 0;
+      border-radius: 0;
+      background: var(--primary-l-4);
+    }
+    .pv .timeline__label {
+      padding: 4px 0 0;
+    }
+    .pv .timeline__era:last-child .timeline__item:last-child::after {
       display: none;
     }
     .pv .timeline__track {

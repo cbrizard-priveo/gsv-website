@@ -1,6 +1,7 @@
 ---
-// The company's story on one line: milestone cards along a dotted line, each era's logo (Groupe Santé Voyage,
-// then Priveo Santé) above its own cards, in the site's card style. A planned milestone gets a dashed card
+// The company's story on one line: milestone cards along a dotted line, in the site's card style. The first
+// era's logo (Groupe Santé Voyage) spans the whole line, since it continues to this day; later eras (« propulsé
+// par Priveo ») bracket only their own cards, under it. A planned milestone gets a dashed card
 // and a « À venir » tag. From the client's timeline image (2026-12-01). Stacks vertically on smaller screens.
 import '../../styles/priveo/sections.css';
 import '../../styles/sections.css';
@@ -10,11 +11,14 @@ interface Props {
   title: string;
   lede?: string;
   planned: string;
-  eras: { tone: 'gsv' | 'priveo'; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
+  eras: { tone: 'gsv' | 'priveo'; label?: string; logo: { src: string; alt: string; width: number; height: number }; items: { year: string; text: string; future?: boolean }[] }[];
 }
 
 const { tagline, title, lede, planned, eras } = Astro.props;
 const count = eras.reduce((n, e) => n + e.items.length, 0);
+// The first era spans every column on row 1; each later era sits on row 2 over its own columns.
+const starts = eras.map((_, e) => eras.slice(0, e).reduce((n, x) => n + x.items.length, 0) + 1);
+const headPlace = (e: number) => (e === 0 ? 'grid-row: 1; grid-column: 1 / -1' : `grid-row: 2; grid-column: ${starts[e]} / span ${eras[e].items.length}`);
 ---
 
 <div class="pv">
@@ -27,9 +31,10 @@ const count = eras.reduce((n, e) => n + e.items.length, 0);
       </div>
       <div class="timeline" style={`--n: ${count}`}>
         {
-          eras.map((era) => (
-            <div class={`timeline__era timeline__era--${era.tone}`} style={`--span: ${era.items.length}`}>
-              <div class="timeline__head">
+          eras.map((era, e) => (
+            <div class={`timeline__era timeline__era--${era.tone}`}>
+              <div class="timeline__head" style={headPlace(e)}>
+                {era.label && <span class="timeline__label">{era.label}</span>}
                 <img class="timeline__logo" src={era.logo.src} alt={era.logo.alt} width={era.logo.width} height={era.logo.height} loading="lazy" />
               </div>
               <ol class="timeline__track">
