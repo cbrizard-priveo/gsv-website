@@ -81,15 +81,15 @@ export const servicePages: ServicePage[] = [
           {
             title: { fr: 'Nous recueillons vos renseignements', en: 'We gather your information' },
             text: {
-              fr: 'Les pays et les régions visités, la durée et le type de voyage (circuit, sac à dos, trek…), votre santé et les vaccins que vous avez reçus.',
-              en: 'The countries and regions you will visit, the length and type of trip (tour, backpacking, trek…), your health and the vaccines you have received.',
+              fr: 'Les pays et les régions visités, la durée et le type de voyage, votre état de santé et les vaccins que vous avez reçus.',
+              en: 'The countries and regions you will visit, the length and type of trip, your health status and the vaccines you have received.',
             },
           },
           {
             title: { fr: 'Nous évaluons vos besoins', en: 'We assess your needs' },
             text: {
-              fr: 'Une infirmière spécialisée en santé-voyage évalue votre itinéraire et les risques pour votre santé.',
-              en: 'A nurse who specializes in travel health assesses your itinerary and the risks to your health.',
+              fr: 'Une infirmière spécialisée en santé-voyage évalue les risques pour votre santé précisément en lien avec votre voyage.',
+              en: 'A nurse who specializes in travel health assesses the health risks specific to your trip.',
             },
           },
           {
@@ -100,10 +100,10 @@ export const servicePages: ServicePage[] = [
             },
           },
           {
-            title: { fr: 'Au besoin, vous rencontrez notre médecin', en: 'If needed, you see our doctor' },
+            title: { fr: 'Nous vous supportons médicalement', en: 'We support you medically' },
             text: {
-              fr: 'Si l’infirmière le juge nécessaire, une consultation avec Dre Dominique Tessier, médecin en santé-voyage, vous est offerte sans frais, même après une consultation en télémédecine.',
-              en: 'If the nurse finds it necessary, a consultation with Dr. Dominique Tessier, a travel health physician, is offered at no charge, even after a telemedicine consultation.',
+              fr: 'Une consultation avec un médecin en santé-voyage est possible pour les cas plus complexes, sans frais supplémentaires.',
+              en: 'A consultation with a travel health physician is available for more complex cases, at no additional cost.',
             },
           },
         ],
