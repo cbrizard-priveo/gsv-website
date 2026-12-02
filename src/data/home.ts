@@ -49,7 +49,7 @@ export const home: Record<Lang, HomeContent> = {
       ],
       cta: { label: 'Découvrir le groupe', href: '/a-propos/' },
       image: `${IMG}/2021/11/groupe-sante-voyage-tout-en-un.jpg`,
-      imageAlt: 'Rencontre au Groupe Santé Voyage avec une spécialiste en santé-voyage',
+      imageAlt: 'Une professionnelle de la santé pose un pansement sur le bras d’un patient après un vaccin',
     },
     points: {
       eyebrow: 'Notre expertise',
@@ -122,7 +122,7 @@ export const home: Record<Lang, HomeContent> = {
       ],
       cta: { label: 'Discover the group', href: '/en/about-us/' },
       image: `${IMG}/2021/11/groupe-sante-voyage-tout-en-un.jpg`,
-      imageAlt: 'Meeting with a travel health specialist at the travel clinic',
+      imageAlt: 'A health professional puts a bandage on a patient’s arm after a vaccine',
     },
     points: {
       eyebrow: 'Our expertise',

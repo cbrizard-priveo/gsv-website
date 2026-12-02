@@ -78,20 +78,19 @@ const items = [
 </script>
 
 <style>
+  /* A full-width band: the blue runs from one edge of the window to the other. */
   .stats {
-    padding: 8px 0 72px;
+    margin: 8px 0 72px;
+    background:
+      radial-gradient(80% 160% at 100% 0%, rgba(111, 177, 255, 0.22), transparent 55%),
+      var(--gsv-primary);
+    color: var(--gsv-white);
   }
   .stats__band {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0;
-    padding: 44px 16px;
-    border-radius: 28px;
-    background:
-      radial-gradient(120% 140% at 100% 0%, rgba(111, 177, 255, 0.22), transparent 55%),
-      var(--gsv-primary);
-    box-shadow: 0 18px 40px rgba(1, 74, 151, 0.18);
-    color: var(--gsv-white);
+    padding: 48px 0;
     list-style: none;
   }
   .stats__item {
@@ -135,10 +134,7 @@ const items = [
   }
   @media (max-width: 479px) {
     .stats__band {
-      padding: 28px 8px;
-      border-radius: 22px;
-    }
-    .stats__band {
+      padding: 32px 0;
       row-gap: 12px;
     }
     .stats__item {
