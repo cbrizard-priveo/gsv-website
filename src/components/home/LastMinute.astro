@@ -13,8 +13,7 @@ const t = lastMinute[Astro.props.lang];
 ---
 
 <section class="last-minute">
-  <div class="gsv-container">
-    <div class="last-minute__box">
+  <div class="last-minute__box">
       <div class="last-minute__photo">
         <img src="/images/home/derniere-minute.jpg" alt="" width="960" height="640" loading="lazy" decoding="async" />
       </div>
@@ -23,22 +22,20 @@ const t = lastMinute[Astro.props.lang];
         <p class="last-minute__text">{t.text}</p>
         <a class="gsv-button gsv-button--light last-minute__cta" href={BOOKING} target="_blank" rel="noopener">{t.cta}<Icon name="arrow-right" /></a>
       </div>
-    </div>
   </div>
 </section>
 
 <style>
-  /* Photo on the left half, message and button stacked on the right; the photo goes on top on phones. */
+  /* A full-width band: the photo runs to the window's left edge, the blue to its right edge; the text
+     lines up with the page content. The photo goes on top on phones. */
   .last-minute {
-    padding-block: 0 80px;
+    margin-bottom: 80px;
+    background: var(--gsv-primary);
+    color: var(--gsv-white);
   }
   .last-minute__box {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    overflow: hidden;
-    border-radius: 24px;
-    background: var(--gsv-primary);
-    color: var(--gsv-white);
   }
   .last-minute__photo {
     position: relative;
@@ -57,7 +54,8 @@ const t = lastMinute[Astro.props.lang];
     align-items: flex-start;
     justify-content: center;
     gap: 14px;
-    padding: 40px 48px;
+    /* Right padding: the page gutter, plus the space beside the content on wide windows. */
+    padding: 56px max(var(--gutter), calc((100vw - var(--content-width)) / 2)) 56px 48px;
   }
   .last-minute__title {
     color: var(--gsv-white);
@@ -74,19 +72,19 @@ const t = lastMinute[Astro.props.lang];
   }
   @media (max-width: 899px) {
     .last-minute__body {
-      padding: 32px;
+      padding-block: 40px;
+      padding-left: 32px;
     }
   }
   @media (max-width: 767px) {
     .last-minute__box {
       grid-template-columns: minmax(0, 1fr);
-      border-radius: 20px;
     }
     .last-minute__photo {
       min-height: 180px;
     }
     .last-minute__body {
-      padding: 24px 22px 28px;
+      padding: 28px var(--gutter) 32px;
     }
   }
 </style>

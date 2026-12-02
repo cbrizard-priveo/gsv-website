@@ -43,7 +43,8 @@ const REPLACED: Record<string, { src: string; unsplash: string }> = {
   '/wp-content/uploads/2019/12/VPH2.png': { src: '/images/photos/vph.jpg', unsplash: 'K0DMl4NmOPo' },
   '/wp-content/uploads/2021/12/groupe-sante-voyage-vaccins-obligatoire-vaccination.jpg': { src: '/images/photos/vaccination.jpg', unsplash: '5gUNHmQ0xE8' },
   '/wp-content/uploads/elementor/thumbs/pexels-karolina-grabowska-7195306-scaled-qawxr71gezhq8230tpb29symkujsxx3mupc4tvgxnc.jpg': { src: '/images/photos/telemedecine.jpg', unsplash: 'c1ZGaJTOnJs' },
-  '/wp-content/uploads/2021/11/groupe-sante-voyage-tout-en-un.jpg': { src: '/images/photos/consultation.jpg', unsplash: 'tl447mekwuQ' },
+  // « Tout-en-un » photo: Unsplash uN8TV9Pw2ik, downloaded 2026-12-01 (chosen by the client).
+  '/wp-content/uploads/2021/11/groupe-sante-voyage-tout-en-un.jpg': { src: '/images/photos/vaccination-voyage.jpg', unsplash: 'uN8TV9Pw2ik' },
 };
 /** The old file a WordPress size belongs to (« photo-300x200.jpg » → « photo.jpg »). */
 const original = (src: string) => src.replace(/-\d+x\d+(\.\w+)$/, '$1');
