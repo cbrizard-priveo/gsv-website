@@ -649,6 +649,15 @@
     color: var(--primary);
     font-weight: 600;
   }
+  /* A card clickable as a whole (Priveo's « expand-click » stretches its link over the card): links in the
+     card's text stay above that, and the arrow moves when the card is hovered, not only its link. */
+  .pv .expand-click .card__text a {
+    position: relative;
+    z-index: 2;
+  }
+  .pv .expand-click:hover .btn--card svg {
+    transform: translateX(4px);
+  }
 
   /* Priveo's service cards are tall to hold a photo; this site's have none yet. */
   .pv .card--service:not(:has(.card__media)) {
@@ -1041,6 +1050,19 @@
   }
   .pv a.contact__value:hover {
     text-decoration: underline;
+  }
+  .pv .contact__item:has(a.contact__value) {
+    position: relative;
+    transition: background-color 0.15s;
+  }
+  .pv .contact__item:has(a.contact__value):hover {
+    background: var(--primary-l-5);
+  }
+  .pv a.contact__value::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
   }
   /* Privacy officer: a quiet note at the very end of the page. */
   .pv .contact-privacy {

@@ -29,6 +29,11 @@ pageOf.rage = lang === 'fr' ? '/vaccination/rage/' : '/en/vaccination/rabies-vac
 if (!vaccineTexts['/vaccination/rage/']) throw new Error('tarifs: rabies page missing');
 const steps = clinicCopy[lang].steps;
 
+// Where the rows without a page of their own lead: the consultation page, and « Couverts ou non par la RAMQ »
+// on the general vaccination page for the injection fees.
+const consultationPage = lang === 'fr' ? '/consultation/' : '/en/consultation/';
+const coveragePage = lang === 'fr' ? '/vaccination-generale/#cout-des-vaccins' : '/en/general-vaccination/#cout-des-vaccins';
+
 type Row = { name: string; note?: string; href?: string; price: number; plusVisit?: boolean };
 const groups: { id: string; title: string; icon: string; text?: string; rows: Row[] }[] = [
   {
@@ -36,13 +41,13 @@ const groups: { id: string; title: string; icon: string; text?: string; rows: Ro
     title: t.consultation.title,
     icon: 'plane',
     text: t.consultation.text,
-    rows: consultationPrices.map((c) => ({ name: c.label[lang], price: c.price })),
+    rows: consultationPrices.map((c) => ({ name: c.label[lang], href: consultationPage, price: c.price })),
   },
   {
     id: 'injection',
     title: t.injection.title,
     icon: 'syringe',
-    rows: injectionFees.map((c) => ({ name: c.label[lang], price: c.price })),
+    rows: injectionFees.map((c) => ({ name: c.label[lang], href: coveragePage, price: c.price })),
   },
   {
     id: 'vaccins',
@@ -252,6 +257,20 @@ const head = seoHead({
   .prices__name a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  /* A row with a link is clickable as a whole. */
+  .prices__row:has(.prices__name a) {
+    position: relative;
+    transition: box-shadow 0.15s;
+  }
+  .prices__row:has(.prices__name a):hover {
+    box-shadow: inset 0 0 0 1px var(--primary-l-4);
+  }
+  .prices__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
   }
   .prices__note {
     color: var(--gsv-text-muted);
