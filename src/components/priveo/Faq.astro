@@ -1,8 +1,9 @@
 ---
 // Priveo's FAQ section (dev.priveosante.com, « Questions fréquentes »): heading on the left, an accordion
-// of questions on the right; the first one starts open. Opening and closing is Priveo's own accordion
-// script, already on every page with the header (public/assets/priveo/header.js): one answer open at a
-// time, arrow keys between questions. Its FAQPage structured data goes in the page head
+// of questions on the right; the first one starts open. Opening is Priveo's own accordion script, already
+// on every page with the header (public/assets/priveo/header.js): one answer open at a time, arrow keys
+// between questions. That script only opens; the script below closes an open answer when its question is
+// clicked (or Enter/Space pressed) again. Its FAQPage structured data goes in the page head
 // (src/lib/faq.ts, faqJsonLd), so the questions here must be the same.
 import Icon from '../Icon.astro';
 import '../../styles/priveo/sections.css';
@@ -59,3 +60,27 @@ const { title, lede, items, more, id = 'faq', open = 0 } = Astro.props;
   )
 }
 
+<script>
+  // A second click on an open question closes it. Priveo's script (header.js, synced: not edited here)
+  // listens on each question and always opens it; this listener runs first, in the capture phase on the
+  // accordion, and stops the event before it gets there when the answer is already open.
+  for (const accordion of document.querySelectorAll<HTMLElement>('.accordion--faq')) {
+    const close = (event: Event) => {
+      const trigger = (event.target as Element).closest<HTMLElement>('.disclosure__trigger');
+      if (!trigger || !accordion.contains(trigger) || trigger.getAttribute('aria-expanded') !== 'true') return;
+      if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      event.stopPropagation();
+      const item = trigger.closest('.accordion__item');
+      const panel = item?.querySelector<HTMLElement>('.disclosure__panel');
+      item?.classList.remove('is-widget-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (panel) {
+        panel.hidden = true;
+        panel.style.display = 'none';
+      }
+    };
+    accordion.addEventListener('click', close, true);
+    accordion.addEventListener('keydown', close, true);
+  }
+</script>
