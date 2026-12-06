@@ -255,6 +255,14 @@
 :where(.pv) .accordion__text a:hover{color: var(--primary)}
 @media (max-width: 767px){
 :where(.pv) .clinic-map__city { flex: 0 0 auto; white-space: nowrap; }}
+:where(.pv) .error-page{display: flex; align-items: center; justify-content: center; min-block-size: clamp(30rem, calc(100svh - var(--header-height) - var(--space-l)), var(--error-page-max-height)); padding-block: var(--section-space-xl)}
+:where(.pv) .error-page__content{align-items: center; text-align: center; margin-inline: auto; max-width: 47.5rem; gap: var(--space-m)}
+:where(.pv) .error-page__code{font-family: inherit; font-size: var(--heading-2xl); font-weight: 500; line-height: var(--lh-tight); color: var(--secondary); margin: 0}
+:where(.pv) .error-page__title{font-size: var(--heading-xl); font-style: normal; line-height: var(--lh-tight); max-width: 28ch; margin: 0; text-wrap: balance}
+:where(.pv) .error-page__description{font-family: inherit; font-size: var(--text-m); line-height: var(--lh-relaxed); max-width: 60ch; margin: 0}
+:where(.pv) .error-page__actions{display: flex; justify-content: center; flex-wrap: wrap; margin-top: var(--space-l)}
+@media (max-width: 767px){
+  :where(.pv) .error-page{min-block-size: clamp(25rem, calc(100svh - var(--header-height-mobile) - var(--space-m)), var(--error-page-max-height)); padding-block: var(--section-space-l)}}
 :where(.pv) a:focus-visible, :where(.pv) button:focus-visible, :where(.pv) [role="button"]:focus-visible, :where(.pv) [tabindex]:focus-visible {
   outline: 3px solid var(--secondary, #3c70c3); outline-offset: 2px;
 }
