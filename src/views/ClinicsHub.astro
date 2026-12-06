@@ -8,7 +8,7 @@ import CalloutBand from '../components/priveo/CalloutBand.astro';
 import BookingSteps from '../components/priveo/BookingSteps.astro';
 import { BOOKING, CLINICS, type Lang } from '../data/site';
 import { CLINIC_CONTACT, clinicCopy, clinicPages, clinicPath, clinicsHubPath } from '../data/clinics';
-import { absolute, seoHead } from '../lib/seo';
+import { absolute, pageJsonLd, seoHead } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -26,22 +26,31 @@ const head = seoHead({
   lang,
   alternates: { fr: clinicsHubPath('fr'), en: clinicsHubPath('en') },
   image: absolute('/images/clinics/reception.jpg'),
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: t.hub.title,
-    itemListElement: clinicPages.map((c, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'MedicalClinic',
-        name: `Groupe Santé Voyage – ${c.name}`,
-        url: absolute(clinicPath(c, lang)),
-        telephone: `+1-${CLINIC_CONTACT.phone}`,
-        address: { '@type': 'PostalAddress', streetAddress: CLINICS[c.index].address, addressRegion: 'QC', addressCountry: 'CA' },
+  jsonLd: pageJsonLd({
+    type: 'CollectionPage',
+    title: t.hub.seoTitle,
+    description: t.hub.description,
+    path,
+    lang,
+    props: {
+      mainEntity: {
+        '@type': 'ItemList',
+        name: t.hub.title,
+        itemListElement: clinicPages.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'MedicalClinic',
+            '@id': `${absolute(clinicPath(c, lang))}#clinic`,
+            name: `Groupe Santé Voyage – ${c.name}`,
+            url: absolute(clinicPath(c, lang)),
+            telephone: `+1-${CLINIC_CONTACT.phone}`,
+            address: { '@type': 'PostalAddress', streetAddress: CLINICS[c.index].address, addressRegion: 'QC', addressCountry: 'CA' },
+          },
+        })),
       },
-    })),
-  },
+    },
+  }),
 });
 ---
 

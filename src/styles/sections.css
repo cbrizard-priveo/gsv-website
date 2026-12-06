@@ -40,6 +40,49 @@
     width: 1.1em;
     height: 1.1em;
   }
+  /* The FAQ's questions are <details> (src/components/priveo/Faq.astro), outside Priveo's accordion script:
+     its trigger and panel rules (« disclosure__… ») are restated here for the summary and the answer. */
+  .pv .accordion--faq {
+    display: block;
+  }
+  .pv .accordion--faq .accordion__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-heading);
+    font-size: var(--text-xl);
+    line-height: var(--lh-snug);
+    list-style: none;
+    cursor: pointer;
+  }
+  .pv .accordion--faq .accordion__title::-webkit-details-marker {
+    display: none;
+  }
+  .pv .accordion--faq .accordion__title:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+  .pv .accordion--faq .accordion__question {
+    margin: 0;
+    color: var(--text-heading);
+    font-size: var(--text-xl);
+    line-height: var(--lh-snug);
+    text-wrap: wrap;
+  }
+  .pv .accordion--faq .accordion__content {
+    padding-bottom: 1.5rem;
+    color: var(--text-body);
+    font-size: var(--text-m);
+    line-height: var(--lh-normal);
+  }
+  .pv .accordion--faq .accordion__icon {
+    transform: none;
+  }
+  .pv .accordion--faq details[open] > .accordion__title .accordion__icon {
+    transform: rotate(180deg);
+  }
   .pv .accordion__text .faq-source {
     margin-top: 0.75rem;
     color: var(--text-muted);
@@ -649,6 +692,15 @@
     color: var(--primary);
     font-weight: 600;
   }
+  /* A card clickable as a whole (Priveo's « expand-click » stretches its link over the card): links in the
+     card's text stay above that, and the arrow moves when the card is hovered, not only its link. */
+  .pv .expand-click .card__text a {
+    position: relative;
+    z-index: 2;
+  }
+  .pv .expand-click:hover .btn--card svg {
+    transform: translateX(4px);
+  }
 
   /* Priveo's service cards are tall to hold a photo; this site's have none yet. */
   .pv .card--service:not(:has(.card__media)) {
@@ -1042,6 +1094,19 @@
   .pv a.contact__value:hover {
     text-decoration: underline;
   }
+  .pv .contact__item:has(a.contact__value) {
+    position: relative;
+    transition: background-color 0.15s;
+  }
+  .pv .contact__item:has(a.contact__value):hover {
+    background: var(--primary-l-5);
+  }
+  .pv a.contact__value::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+  }
   /* Privacy officer: a quiet note at the very end of the page. */
   .pv .contact-privacy {
     display: block;
@@ -1123,5 +1188,45 @@
     .pv .contact__fields {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  /* Careers page (src/views/CareerPage.astro): the text beside the application form. */
+  .pv .career__body {
+    padding-top: 33px;
+    color: var(--text-body);
+    line-height: var(--lh-relaxed);
+  }
+  .pv .career__body p {
+    margin: 0 0 16px;
+  }
+  .pv .career__body h2 {
+    margin: 32px 0 12px;
+    color: var(--text-heading);
+    font-size: var(--heading-xs, 1.5rem);
+    font-weight: 500;
+  }
+  .pv .career__body h3 {
+    margin: 24px 0 8px;
+    color: var(--text-heading);
+    font-size: var(--text-l, 1.125rem);
+    font-weight: 600;
+  }
+  .pv .career__body ul {
+    margin: 0 0 16px;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .pv .career__body li {
+    margin-bottom: 6px;
+  }
+  @media (max-width: 1023px) {
+    .pv .career__body {
+      padding-top: 0;
+    }
+  }
+
+  /* 404 page (src/pages/404.astro): without scripts both languages show, one under the other. */
+  .pv .error-page__content + .error-page__content {
+    margin-top: var(--space-3xl);
   }
 }

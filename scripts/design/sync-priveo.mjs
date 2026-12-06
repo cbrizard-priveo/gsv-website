@@ -8,6 +8,7 @@
 //   node scripts/design/sync-priveo.mjs            (expects ../web-priveo-sante)
 //   PRIVEO_REPO=/path/to/web-priveo-sante node scripts/design/sync-priveo.mjs
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,7 +106,8 @@ const SECTIONS = {
     amenities-tile__icon amenities-tile__label amenities-card__cta pv
     faq faq__layout faq__header faq__content disclosure-group accordion accordion--faq accordion__item
     is-widget-open accordion__title disclosure__trigger accordion__question media-icon accordion__icon
-    accordion__content disclosure__panel accordion__text`.split(/\s+/),
+    accordion__content disclosure__panel accordion__text
+    error-page error-page__content error-page__code error-page__title error-page__description error-page__actions`.split(/\s+/),
   ),
   ids: new Set(),
   hook: null,
@@ -252,6 +254,9 @@ function buildTokens() {
   return `${tokens}\n`;
 }
 
+// Priveo declares some weights of one family and style with byte-identical files (one variable font under
+// several names), so a page downloaded the same font two or three times. Faces whose files are the same
+// become one face covering the weight range, served from the first file; the copies aren't copied.
 function buildFonts() {
   const faces = [];
   const dir = path.join(ROOT, 'public/assets/fonts');
@@ -261,11 +266,25 @@ function buildFonts() {
       const family = face.nodes.find((d) => d.prop === 'font-family')?.value.replace(/["']/g, '');
       if (!FONT_FAMILIES.includes(family)) return;
       const [, url] = /url\(([^)]+)\)/.exec(face.toString());
+      const style = face.nodes.find((d) => d.prop === 'font-style')?.value ?? 'normal';
+      const weight = Number(face.nodes.find((d) => d.prop === 'font-weight')?.value ?? 400);
+      const hash = createHash('sha256').update(fs.readFileSync(path.join(SITE, 'public', url))).digest('hex');
+      const same = faces.find((f) => f.family === family && f.style === style && f.hash === hash);
+      if (same) {
+        same.weights.push(weight);
+        return;
+      }
       fs.copyFileSync(path.join(SITE, 'public', url), path.join(dir, path.basename(url)));
-      faces.push(face.toString().replace(/;?\s*}$/, '}'));
+      faces.push({ family, style, hash, weights: [weight], face });
     });
   }
-  return `${faces.join('\n')}\n`;
+  return `${faces
+    .map(({ weights, face }) => {
+      const range = weights.length > 1 ? `${Math.min(...weights)} ${Math.max(...weights)}` : null;
+      if (range) face.walkDecls('font-weight', (decl) => { decl.value = range; });
+      return face.toString().replace(/;?\s*}$/, '}');
+    })
+    .join('\n')}\n`;
 }
 
 // ---- Write -------------------------------------------------------------------------------------------------

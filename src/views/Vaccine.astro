@@ -13,6 +13,7 @@ import { BOOKING } from '../data/site';
 import { vaccineCopy } from '../data/vaccine';
 import { vaccine, vaccineList } from '../lib/vaccines';
 import { vaccineSeo, vaccineSeoCopy } from '../data/seo';
+import { withoutWordPressModified } from '../lib/seo-overrides';
 
 interface Props {
   page: WpPageData;
@@ -26,7 +27,8 @@ const t = vaccineSeoCopy[page.lang];
 const noVaccine = seo?.noVaccine ?? false;
 const where = noVaccine ? t.whereConsult : seo?.where ? t.where(seo.where) : undefined;
 const faq = faqForVaccine(page.route).map((i) => ({ q: i.q[page.lang], a: answerHtml(i, page.lang) }));
-const head = faq.length ? [...page.head, `<script type="application/ld+json">${JSON.stringify(faqJsonLd(faq)).replace(/</g, '\\u003c')}</script>`] : page.head;
+const pageHead = withoutWordPressModified(page.head);
+const head = faq.length ? [...pageHead, `<script type="application/ld+json">${JSON.stringify(faqJsonLd(faq)).replace(/</g, '\\u003c')}</script>`] : pageHead;
 const crumbs = [{ label: copy.home, href: page.lang === 'fr' ? '/' : '/en/' }, copy.section, { label: v.name }];
 ---
 

@@ -1,0 +1,136 @@
+---
+// The Careers page (/carriere/, /en/career/), rebuilt in the site's design from the old WordPress page:
+// its text and job posting, word for word, beside the application form (src/components/SiteForm.astro).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSub from '../components/priveo/HeroSub.astro';
+import SiteForm from '../components/SiteForm.astro';
+import type { Lang } from '../data/site';
+import { pageJsonLd, seoHead } from '../lib/seo';
+import '../styles/priveo/sections.css';
+import '../styles/sections.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const routes = { fr: '/carriere/', en: '/en/career/' };
+const route = routes[lang];
+// The posted job, as the clinic's email subject names it (in French on both pages).
+const JOB = 'Infirmier(ère) technicien(ne)';
+
+const copy = {
+  fr: {
+    title: 'Carrière | Groupe Santé Voyage',
+    tagline: 'Groupe Santé Voyage',
+    h1: 'Carrière',
+    intro: 'Groupe Santé Voyage est un groupe de cliniques privées renommées pour leur expertise en consultation santé-voyage, vaccination et immunisation générale, et ce, depuis 1997.',
+    image: 'Réception d’une clinique du Groupe Santé Voyage',
+    paragraphs: [
+      'Notre équipe dynamique est composée de médecins, d’infirmières et d’adjointes administratives, ayant tous à cœur d’offrir un service à la clientèle hors pair.',
+      'Vous désirez vous joindre à une équipe leader en son domaine? Vous êtes infirmier ou infirmière, médecin non participant RAMQ intéressé par la Santé-Voyage et la vaccination?',
+    ],
+    job: 'Nous recherchons présentement un(e) infirmier(ère) technicien(nne)',
+    dutiesTitle: 'Vos principales responsabilités seront :',
+    duties: [
+      'Évaluer les risques pour la santé du voyageur ou de la voyageuse en fonction du type de voyage et de la destination.',
+      'Informer, conseiller et vacciner les patients, en fonction de l’âge, conditions et /ou habitudes, état de santé et risques de santé basé sur la destination et le type de voyage.',
+      'Élaborer le calendrier de vaccination.',
+      'Évaluer la nécessité d’une médication et conseiller à cet égard.',
+      'Approximativement 20 heures par semaine. L’horaire peut être établi en fonction des disponibilités.',
+      'Lieux de travail principaux Montréal & l’Ouest de l’Ile',
+    ],
+    skillsTitle: 'Aptitudes requises',
+    skills: [
+      'Expérience en vaccination',
+      'Expérience en santé-voyage un atout',
+      'Aisance avec la clientèle',
+      'Membre en règle de l’OIIQ',
+      'Capacité à se déplacer (Services en Entreprise)',
+      'Bilingue (Français & anglais)',
+    ],
+    jobs: [
+      ['', 'Sélectionner un poste'],
+      [JOB, 'Infirmier(ère) technicien(ne)'],
+      ['Candidature spontanée', 'Candidature spontanée'],
+    ],
+    formTitle: 'Envoyez-nous votre CV',
+    formLede: 'Envoyez-nous votre candidature! Elle sera examinée avec attention par un membre de notre équipe, qui vous contactera dès qu’un poste susceptible de vous intéresser sera disponible.',
+  },
+  en: {
+    title: 'Career | Groupe Santé Voyage',
+    tagline: 'Groupe Santé Voyage',
+    h1: 'Career',
+    intro: 'Groupe Santé Voyage is a group of private clinics renowned for their expertise in travel health consultation, vaccination and general immunization, and has been doing so since 1997.',
+    image: 'Reception at a Groupe Santé Voyage clinic',
+    paragraphs: [
+      'Our dynamic team is made up of doctors, nurses and administrative assistants, all committed to providing outstanding customer service.',
+      'Would you like to join a team that is a leader in its field? Are you a nurse or RAMQ non-participating physician interested in Travel Health and vaccination?',
+    ],
+    job: 'We are currently looking for a Nurse Technician',
+    dutiesTitle: 'Your main responsibilities will be:',
+    duties: [
+      'Assess the health risks for the traveler, depending on the type of trip and the destination.',
+      'Inform, advise and vaccinate patients, according to age, conditions and/or habits, state of health and health risks based on destination and type of travel.',
+      'Draw up a vaccination schedule.',
+      'Assess and advise on the need for medication.',
+      'Approximately 20 hours a week. Schedules are subject to availability.',
+      'Main work locations Montreal & West Island',
+    ],
+    skillsTitle: 'Skills required',
+    skills: [
+      'Experience in vaccination',
+      'Experience in travel health is an asset',
+      'Good customer relations',
+      'Member in good standing of the OIIQ',
+      'Ability to travel (Corporate Services)',
+      'Bilingual (French & English)',
+    ],
+    jobs: [
+      ['', 'Select a position'],
+      [JOB, 'Nurse Technician'],
+      ['Candidature spontanée', 'Unsolicited application'],
+    ],
+    formTitle: 'Send us your CV',
+    formLede: 'Send us your application! It will be carefully examined by a member of our team, who will contact you as soon as a position that might interest you becomes available.',
+  },
+}[lang];
+
+const head = seoHead({
+  title: copy.title,
+  description: copy.intro,
+  path: route,
+  lang,
+  alternates: routes,
+  jsonLd: pageJsonLd({ title: copy.title, description: copy.intro, path: route, lang }),
+});
+---
+
+<BaseLayout lang={lang} htmlLang={lang === 'fr' ? 'fr-CA' : 'en-CA'} title={copy.title} head={head} route={route} alt={routes[lang === 'fr' ? 'en' : 'fr']}>
+  <HeroSub
+    tagline={copy.tagline}
+    title={copy.h1}
+    description={copy.intro}
+    cta={{ label: copy.formTitle, href: '#form-candidature' }}
+    image={{ src: '/images/clinics/reception.jpg', alt: copy.image, width: 1000, height: 1000 }}
+  />
+  <div class="pv">
+    <section class="layout-element layout-section section card-section contact-section">
+      <div class="layout-element layout-container container contact">
+        <div class="career__body">
+          {copy.paragraphs.map((text) => <p>{text}</p>)}
+          <h2 class="font-secondary">{copy.job}</h2>
+          <p>{copy.dutiesTitle}</p>
+          <ul>
+            {copy.duties.map((item) => <li>{item}</li>)}
+          </ul>
+          <h3>{copy.skillsTitle}</h3>
+          <ul>
+            {copy.skills.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <SiteForm lang={lang} formKey="candidature" title={copy.formTitle} lede={copy.formLede} jobs={copy.jobs} />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

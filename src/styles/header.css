@@ -33,3 +33,24 @@
     }
   }
 }
+
+/* « Aller au contenu »: the first stop for keyboard users, shown only while it has focus. Outside #site-header,
+   so neither Priveo's layers nor the reset above touch it; the prefixed selector beats the Elementor theme. */
+a.gsv-skip-link {
+  position: fixed;
+  z-index: 10001;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--gsv-primary, #1c3563);
+  color: #fff;
+  font: 600 15px/1.2 var(--gsv-font-sans, sans-serif);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+a.gsv-skip-link:focus {
+  transform: none;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

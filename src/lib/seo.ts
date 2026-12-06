@@ -34,22 +34,28 @@ export function seoHead({ description, path, alternates, lang, title, image, jso
 
 export const absolute = (path: string) => `${SITE}${path}`;
 
+/** The organization's node in every page's graph (see pageJsonLd). */
+export const ORGANIZATION_ID = `${SITE}/#organization`;
+
 /**
  * JSON-LD for a page built from our own data: the page (WebPage, AboutPage, ContactPage…), its breadcrumb
  * from the homepage, and the organization (Groupe Santé Voyage, with its main phone and email).
  */
-export function pageJsonLd({ type = 'WebPage', title, description, path, lang, extra = [] }: {
+export function pageJsonLd({ type = 'WebPage', title, description, path, lang, props = {}, extra = [] }: {
   type?: string;
   title: string;
   description: string;
   path: string;
   lang: 'fr' | 'en';
+  /** More properties of the page itself (about, dateModified, citation…). */
+  props?: object;
+  /** More nodes for the graph (FAQPage, MedicalClinic…); their own @context, if any, is dropped. */
   extra?: object[];
 }): object {
   const home = lang === 'fr' ? '/' : '/en/';
   const org = {
     '@type': 'MedicalOrganization',
-    '@id': `${SITE}/#organization`,
+    '@id': ORGANIZATION_ID,
     name: 'Groupe Santé Voyage',
     alternateName: 'Clinique Santé Voyage',
     url: `${SITE}/`,
@@ -71,6 +77,7 @@ export function pageJsonLd({ type = 'WebPage', title, description, path, lang, e
         inLanguage: lang === 'fr' ? 'fr-CA' : 'en-CA',
         publisher: { '@id': org['@id'] },
         breadcrumb: { '@id': `${SITE}${path}#breadcrumb` },
+        ...props,
       },
       {
         '@type': 'BreadcrumbList',
@@ -81,7 +88,10 @@ export function pageJsonLd({ type = 'WebPage', title, description, path, lang, e
         ],
       },
       org,
-      ...extra,
+      ...extra.map((node) => {
+        const { '@context': _context, ...rest } = node as Record<string, unknown>;
+        return rest;
+      }),
     ],
   };
 }

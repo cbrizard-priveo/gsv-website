@@ -76,6 +76,16 @@ body.elementor-kit-9 .elementor-posts--skin-classic .elementor-post:hover {
   box-shadow: 0 12px 32px -12px rgba(1, 42, 86, 0.2);
   transform: translateY(-2px);
 }
+/* The whole card is clickable through its title link. */
+body.elementor-kit-9 .elementor-posts--skin-classic .elementor-post {
+  position: relative;
+}
+body.elementor-kit-9 .elementor-posts--skin-classic .elementor-post__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
 body.elementor-kit-9 .elementor-posts--skin-classic .elementor-post__thumbnail__link {
   width: 100% !important;
   margin: 0 !important;
@@ -190,6 +200,14 @@ body.elementor-kit-9 .gsv-hero--light > .elementor-background-overlay {
 body.elementor-kit-9 .gsv-hero.gsv-hero--light .elementor-heading-title {
   color: var(--gsv-primary) !important;
 }
+/* Post details (author, date, category): Elementor centres them in a narrower box of their own, off the
+   title's axis. They span the title's width instead and start at its left edge. */
+body.elementor-kit-9 .gsv-hero--light .elementor-inner-section > .elementor-container {
+  max-width: none !important;
+}
+body.elementor-kit-9 .gsv-hero--light .elementor-inner-column > .elementor-widget-wrap {
+  padding-inline: 0 !important;
+}
 body.elementor-kit-9 .gsv-hero--light .elementor-icon-list-items {
   justify-content: flex-start !important;
 }
@@ -231,6 +249,20 @@ body.elementor-kit-9.archive main.site-main article.post {
   border-radius: 20px;
   background: var(--gsv-white);
   box-shadow: 0 1px 2px rgba(27, 30, 44, 0.04);
+}
+body.elementor-kit-9.archive main.site-main article.post {
+  position: relative;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+body.elementor-kit-9.archive main.site-main article.post:hover {
+  box-shadow: 0 12px 32px -12px rgba(1, 42, 86, 0.2);
+  transform: translateY(-2px);
+}
+body.elementor-kit-9.archive main.site-main article.post .entry-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 body.elementor-kit-9.archive main.site-main article.post > a:has(img) {
   order: -1;

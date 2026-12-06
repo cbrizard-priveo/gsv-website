@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # WordPress import cache
 .wp-cache/
+
+# Python bytecode (api/form.py, tests/forms)
+__pycache__/
+*.pyc
+.pytest_cache/

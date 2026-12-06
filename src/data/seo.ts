@@ -17,8 +17,8 @@ export interface VaccineSeo extends SeoOverride {
   noVaccine?: boolean;
 }
 
-const FR = ' | Clinique Santé Voyage';
-const EN = ' | Travel Health Clinic';
+const FR = ' | Groupe Santé Voyage';
+const EN = ' | Groupe Santé Voyage';
 const fr4 = ' Vaccination offerte dans nos cliniques à Montréal, Laval, Longueuil et Blainville.';
 const frGm = ' Vaccination offerte dans nos cliniques du Grand Montréal.';
 const frConsult = ' Consultation santé-voyage dans nos cliniques du Grand Montréal.';
@@ -54,7 +54,7 @@ export const vaccineSeo: Record<string, VaccineSeo> = {
     noVaccine: true,
   },
   '/vaccination/diarrhee-du-voyageur-dukoral/': {
-    title: 'Dukoral® : vaccin contre la diarrhée du voyageur | Santé Voyage',
+    title: 'Dukoral® : vaccin contre la diarrhée du voyageur | Groupe Santé Voyage',
     description: `La turista touche de 30 à 70 % des voyageurs en région à risque élevé.${fr4}`,
     h1: 'Dukoral® : vaccin contre la diarrhée du voyageur',
     where: 'la diarrhée du voyageur (Dukoral®)',
@@ -267,7 +267,7 @@ export const vaccineSeo: Record<string, VaccineSeo> = {
     where: 'tetanus',
   },
   '/en/vaccination/travelers-diarrhea-vaccination-dukoral/': {
-    title: 'Dukoral® Vaccine for Traveler’s Diarrhea | Travel Health',
+    title: 'Dukoral® Vaccine for Traveler’s Diarrhea | Groupe Santé Voyage',
     description: `Turista affects 30% to 70% of travellers in high-risk areas.${en4}`,
     h1: 'Dukoral® Vaccine for Traveler’s Diarrhea',
     where: 'Dukoral®',
@@ -318,21 +318,21 @@ export const vaccineSeo: Record<string, VaccineSeo> = {
 /** Other pages: titles from the sheet; descriptions only where the sheet gives one or the current one is wrong. */
 export const pageSeo: Record<string, SeoOverride> = {
   '/': {
-    title: 'Clinique Santé Voyage | Vaccination du voyageur depuis 1997',
+    title: 'Groupe Santé Voyage | Vaccination du voyageur depuis 1997',
     description: 'Votre clinique santé voyage depuis 1997 avec services de vaccination, consultation pré-voyage et prescriptions à Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/': {
-    title: 'Travel Health Clinic | Travel Vaccination Since 1997',
+    title: 'Groupe Santé Voyage | Travel Vaccination Since 1997',
     description: 'All-in-one travel health clinic since 1997 with vaccination, pre-travel consultation and prescriptions in Montreal, Laval, Longueuil and Blainville.',
   },
   // The current description is the general vaccination page's.
   '/consultation-en-telemedecine/': {
-    title: 'Clinique Virtuelle & Télémédecine | Santé Voyage',
+    title: 'Clinique Virtuelle & Télémédecine | Groupe Santé Voyage',
     description: 'Consultez un professionnel de la santé voyage en télémédecine, puis recevez vos vaccins dans l’une de nos cliniques du Grand Montréal.',
     h1: 'Télémédecine santé voyage',
   },
   '/en/telemedicine-consultation/': {
-    title: 'Virtual Clinic & Telehealth Services | Travel Health',
+    title: 'Virtual Clinic & Telehealth Services | Groupe Santé Voyage',
     description: 'Consult a travel health professional by telemedicine, then get your vaccines at one of our clinics across Greater Montreal.',
     h1: 'Travel Health Telemedicine',
   },
@@ -343,49 +343,49 @@ export const pageSeo: Record<string, SeoOverride> = {
     description: 'Clinique santé-voyage : consultation pré-voyage et vaccination avec notre équipe d’infirmières et de médecins à Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/travellers-clinic/': {
-    title: 'Travel Clinic, Vaccines & Prescriptions | Travel Health',
+    title: 'Travel Clinic, Vaccines & Prescriptions | Groupe Santé Voyage',
     description: 'Travel clinic: pre-travel consultation and vaccination with our team of nurses and doctors in Montreal, Laval, Longueuil and Blainville.',
   },
   '/vaccination/': {
-    title: 'Clinique de Vaccination Voyage | Santé Voyage',
+    title: 'Clinique de Vaccination Voyage | Groupe Santé Voyage',
     description: 'Selon votre voyage, certains vaccins sont fortement recommandés, d’autres obligatoires. Vaccination à Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/pre-travel-vaccination-clinic/': {
-    title: 'Pre-travel Vaccination Clinic | Travel Health',
+    title: 'Pre-travel Vaccination Clinic | Groupe Santé Voyage',
     description: 'Depending on your trip, some vaccines are strongly recommended, others mandatory. Vaccination in Montreal, Laval, Longueuil and Blainville.',
   },
   '/consultation/': {
-    title: 'Consultation Médicale Pré-Voyage | Clinique Santé Voyage',
+    title: 'Consultation Médicale Pré-Voyage | Groupe Santé Voyage',
     description: 'Consultation pré-voyage avec des experts en santé-voyage, incluant la vaccination requise avant le départ, à Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/consultation/': {
-    title: 'Pre-Travel Health Consultation | Travel Health Clinic',
+    title: 'Pre-Travel Health Consultation | Groupe Santé Voyage',
     description: 'Pre-travel medical consultation with travel health experts, including the vaccinations required before departure. Montreal, Laval, Longueuil, Blainville.',
   },
   '/prescription/': {
-    title: 'Médicaments de Voyage & Prescriptions | Santé Voyage',
+    title: 'Médicaments de Voyage & Prescriptions | Groupe Santé Voyage',
     description: 'Nos professionnels de la santé peuvent prescrire les médicaments nécessaires à votre voyage, si votre situation s’y prête. Cliniques du Grand Montréal.',
   },
   '/en/prescription-travel/': {
-    title: 'Travel Medication & Prescriptions | Travel Health',
+    title: 'Travel Medication & Prescriptions | Groupe Santé Voyage',
     description: 'Our healthcare professionals can prescribe the medication you need for your trip, if your situation so warrants. Montreal, Laval, Longueuil, Blainville.',
     // The English hero heading reads "À propos du Groupe Santé Voyage et ses cliniques" (French); use the page's English title.
     h1: 'Prescription drugs',
   },
   '/vaccination-en-entreprise/': {
-    title: 'Vaccination en Entreprise et Groupes | Clinique Santé Voyage',
+    title: 'Vaccination en Entreprise et Groupes | Groupe Santé Voyage',
     description: 'Vaccination en entreprise, vaccin contre la grippe, employés qui voyagent, voyages scolaires et forfaits de groupe. Nos professionnels se déplacent.',
   },
   '/en/vaccination-in-the-workplace/': {
-    title: 'Workplace and Group Vaccination | Travel Health Clinic',
+    title: 'Workplace and Group Vaccination | Groupe Santé Voyage',
     description: 'Workplace vaccination, flu shots, employees travelling abroad, school trips and group packages. Our health professionals come to you.',
   },
   '/pelerinage-hadj-omra/': {
-    title: 'Vaccins pour le Hadj et la Omra | Clinique Santé Voyage',
+    title: 'Vaccins pour le Hadj et la Omra | Groupe Santé Voyage',
     description: 'Vaccin contre le méningocoque exigé pour le Hadj et la Omra : exigences et recommandations de l’INSPQ pour l’Arabie saoudite. Montréal, Laval, Longueuil, Blainville.',
   },
   '/en/hajj-umrah-pilgrimage/': {
-    title: 'Vaccines for Hajj and Umrah | Travel Health Clinic',
+    title: 'Vaccines for Hajj and Umrah | Groupe Santé Voyage',
     description: 'Meningococcal vaccine required for Hajj and Umrah: INSPQ requirements and recommendations for Saudi Arabia. Montreal, Laval, Longueuil, Blainville.',
   },
   '/a-propos/': {
@@ -397,27 +397,27 @@ export const pageSeo: Record<string, SeoOverride> = {
     description: 'Since 1997, our doctors and nurses specializing in travel health and vaccination have been helping you at our four clinics across Greater Montreal.',
   },
   '/voyage-en-altitude/': {
-    title: 'Voyage en altitude : mal aigu des montagnes | Clinique Santé Voyage',
+    title: 'Voyage en altitude : mal aigu des montagnes | Groupe Santé Voyage',
     description: 'Mal aigu des montagnes, œdèmes de haute altitude, montée graduelle et prescription préventive : préparez votre voyage en altitude dans nos cliniques.',
   },
   '/en/high-altitude-travel/': {
-    title: 'High-Altitude Travel: Acute Mountain Sickness | Travel Health Clinic',
+    title: 'High-Altitude Travel: Acute Mountain Sickness | Groupe Santé Voyage',
     description: 'Acute mountain sickness, high-altitude edema, gradual ascent and preventive prescriptions: prepare your high-altitude trip at our clinics.',
   },
   '/vaccination-generale/': {
-    title: 'Vaccination Générale : Grippe, Zona, VPH | Clinique Santé Voyage',
+    title: 'Vaccination Générale : Grippe, Zona, VPH | Groupe Santé Voyage',
     description: 'Mise à jour de la vaccination de base, vaccin contre la grippe saisonnière, zona, VPH et plus, dans nos cliniques de Montréal, Laval, Longueuil et Blainville.',
   },
   '/en/general-vaccination/': {
-    title: 'General Vaccination: Flu, Shingles, HPV | Travel Health Clinic',
+    title: 'General Vaccination: Flu, Shingles, HPV | Groupe Santé Voyage',
     description: 'Basic vaccination updates, seasonal flu vaccine, shingles, HPV and more, at our clinics in Montreal, Laval, Longueuil and Blainville.',
   },
   '/vaccination-infantile/': {
-    title: 'Vaccination Pédiatrique | Clinique Santé Voyage',
+    title: 'Vaccination Pédiatrique | Groupe Santé Voyage',
     description: 'Vaccination des enfants de tout âge, y compris les bébés, dans nos quatre cliniques du Grand Montréal. Efficacité, empathie et rigueur pour l’enfant et ses parents.',
   },
   '/en/infant-vaccination/': {
-    title: 'Pediatric Vaccination | Travel Health Clinic',
+    title: 'Pediatric Vaccination | Groupe Santé Voyage',
     description: 'Vaccination for children of all ages, babies included, at our four clinics across Greater Montreal. Efficiency, empathy and rigour for the child and the parents.',
   },
 };

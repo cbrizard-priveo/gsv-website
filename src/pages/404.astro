@@ -1,0 +1,62 @@
+---
+// The page for any address that doesn't exist (dist/404.html, which Vercel and Cloudflare Pages serve with a
+// 404 status). A static host has one such file for the whole site, so it holds both languages and the
+// script below keeps the one that matches the address (/en/… is English); without scripts both show.
+// Markup and wording: Priveo's 404 (web-priveo-sante: site/src/components/layout/NotFound.astro), without
+// its arrow icon: this site's primary buttons already draw their own.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/priveo/sections.css';
+import '../styles/sections.css';
+
+const copy = [
+  {
+    lang: 'fr',
+    htmlLang: 'fr-CA',
+    home: '/',
+    pageTitle: 'Page introuvable | Groupe Santé Voyage',
+    title: 'Page introuvable',
+    text: 'La page que vous cherchez n’existe pas ou a été déplacée.',
+    cta: 'Retour à l’accueil',
+  },
+  {
+    lang: 'en',
+    htmlLang: 'en-CA',
+    home: '/en/',
+    pageTitle: 'Page not found | Groupe Santé Voyage',
+    title: 'Page not found',
+    text: 'The page you are looking for does not exist or has moved.',
+    cta: 'Back to the home page',
+  },
+];
+---
+
+<BaseLayout lang="fr" htmlLang="fr-CA" title={copy[0].pageTitle} head={['<meta name="robots" content="noindex">']} route="/404/" alt={null}>
+  <div class="pv">
+    <section class="layout-element layout-section section error-page">
+      <div class="layout-element layout-container container">
+        {
+          copy.map((c) => (
+            <div class="layout-element layout-stack section-header section-header--center error-page__content" lang={c.htmlLang} data-notfound={c.lang} data-title={c.pageTitle}>
+              <p class="layout-element text-inline error-page__code">404</p>
+              <h1 class="layout-element typography-heading section-header__title font-secondary error-page__title">{c.title}</h1>
+              <p class="layout-element text-inline section-header__description error-page__description">{c.text}</p>
+              <div class="layout-element layout-box error-page__actions">
+                <a class="layout-element action-button btn btn--primary button-base" href={c.home}>{c.cta}</a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var lang = location.pathname.indexOf('/en/') === 0 ? 'en' : 'fr';
+      document.querySelectorAll('[data-notfound]').forEach(function (block) {
+        if (block.dataset.notfound !== lang) return block.remove();
+        document.documentElement.lang = block.lang;
+        document.title = block.dataset.title;
+      });
+    })();
+  </script>
+</BaseLayout>

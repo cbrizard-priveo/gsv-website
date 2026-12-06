@@ -34,7 +34,7 @@ export const clinicPages: ClinicPage[] = [
     slug: { fr: 'laval', en: 'laval' },
     index: 0,
     name: 'Laval',
-    title: { fr: 'Clinique Santé Voyage | Laval - Rive-Nord', en: 'Travel Health Clinic | Laval - North Shore' },
+    title: { fr: 'Clinique santé-voyage Laval – Rive-Nord | Groupe Santé Voyage', en: 'Travel Health Clinic Laval – North Shore | Groupe Santé Voyage' },
     h1: { fr: 'Clinique de voyage à Laval – Rive-Nord de Montréal', en: 'Travel Clinic in Laval – North Shore of Montreal' },
     description: {
       fr: 'Clinique voyage à Laval : consultation pré-voyage, vaccination et prescriptions au 1435 boul. Saint-Martin Ouest, près des autoroutes 15 et 440.',
@@ -54,7 +54,7 @@ export const clinicPages: ClinicPage[] = [
     slug: { fr: 'montreal', en: 'montreal' },
     index: 1,
     name: 'Montréal (Outremont)',
-    title: { fr: 'Clinique Santé Voyage | Outremont - Montréal', en: 'Travel Health Clinic | Outremont - Montreal' },
+    title: { fr: 'Clinique santé-voyage Outremont – Montréal | Groupe Santé Voyage', en: 'Travel Health Clinic Outremont – Montreal | Groupe Santé Voyage' },
     h1: { fr: 'Clinique de voyage à Outremont – Montréal', en: 'Travel Clinic in Outremont – Montreal' },
     description: {
       fr: 'Clinique voyage à Montréal (Outremont) : consultation pré-voyage, vaccination et prescriptions au 2645 avenue Van Horne, près du métro et du REM.',
@@ -74,7 +74,7 @@ export const clinicPages: ClinicPage[] = [
     slug: { fr: 'longueuil', en: 'longueuil' },
     index: 2,
     name: 'Longueuil',
-    title: { fr: 'Clinique Santé Voyage | Longueuil - Rive-Sud', en: 'Travel Health Clinic | Longueuil - South Shore' },
+    title: { fr: 'Clinique santé-voyage Longueuil – Rive-Sud | Groupe Santé Voyage', en: 'Travel Health Clinic Longueuil – South Shore | Groupe Santé Voyage' },
     h1: { fr: 'Clinique de voyage à Longueuil – Rive-Sud de Montréal', en: 'Travel Clinic in Longueuil – South Shore of Montreal' },
     description: {
       fr: 'Clinique voyage sur la Rive-Sud : consultation pré-voyage, vaccination et prescriptions au 5125 boul. Cousineau, à Longueuil, près de l’autoroute 116.',
@@ -94,7 +94,7 @@ export const clinicPages: ClinicPage[] = [
     slug: { fr: 'blainville', en: 'blainville' },
     index: 3,
     name: 'Blainville',
-    title: { fr: 'Clinique Santé Voyage | Blainville - Rive-Nord', en: 'Travel Health Clinic | Blainville - North Shore' },
+    title: { fr: 'Clinique santé-voyage Blainville – Rive-Nord | Groupe Santé Voyage', en: 'Travel Health Clinic Blainville – North Shore | Groupe Santé Voyage' },
     // The sheet's H1 says "Rive Sud"; Blainville is on the North Shore, as its title says.
     h1: { fr: 'Clinique de voyage à Blainville – Rive-Nord de Montréal', en: 'Travel Clinic in Blainville – North Shore of Montreal' },
     description: {
@@ -159,7 +159,7 @@ export const clinicCopy: Record<Lang, {
     book: 'Prendre rendez-vous',
     more: 'En savoir plus',
     hub: {
-      seoTitle: 'Nos cliniques santé-voyage | Laval, Montréal, Longueuil, Blainville',
+      seoTitle: 'Nos cliniques santé-voyage : Laval, Montréal, Longueuil, Blainville | Groupe Santé Voyage',
       description: 'Nos cliniques santé-voyage sont situées à Laval, Montréal, Blainville et Longueuil, de la Rive-Nord à la Rive-Sud de Montréal.',
       tagline: 'Nos cliniques',
       title: 'Groupe Santé Voyage dessert tout le Grand Montréal',
@@ -230,7 +230,7 @@ export const clinicCopy: Record<Lang, {
     book: 'Book an appointment',
     more: 'Learn more',
     hub: {
-      seoTitle: 'Our travel health clinics | Laval, Montreal, Longueuil, Blainville',
+      seoTitle: 'Our travel health clinics: Laval, Montreal, Longueuil, Blainville | Groupe Santé Voyage',
       description: 'Our travel health clinics are located in Laval, Montreal, Blainville and Longueuil, from the North Shore to the South Shore of Montreal.',
       tagline: 'Our clinics',
       title: 'Groupe Santé Voyage serves all of Greater Montreal',

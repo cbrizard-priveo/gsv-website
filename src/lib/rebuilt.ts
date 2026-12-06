@@ -17,4 +17,7 @@ export const REBUILT_SERVICES = servicePages.flatMap((p) => [p.route.fr, p.route
 // The Contact page (src/views/ContactPage.astro).
 export const REBUILT_CONTACT = ['/contact/', '/en/contact/'];
 
-export const REBUILT = new Set([...REBUILT_HOME, ...REBUILT_CONTACT, ...REBUILT_VACCINES, ...REBUILT_FAQ, ...REBUILT_SERVICES, ...Object.keys(redirects)]);
+// The Careers page (src/views/CareerPage.astro).
+export const REBUILT_CAREER = ['/carriere/', '/en/career/'];
+
+export const REBUILT = new Set([...REBUILT_HOME, ...REBUILT_CONTACT, ...REBUILT_CAREER, ...REBUILT_VACCINES, ...REBUILT_FAQ, ...REBUILT_SERVICES, ...Object.keys(redirects)]);

@@ -65,6 +65,7 @@ const cta = Astro.props.cta ?? content.cta;
     gap: 20px;
   }
   .clinics__card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -73,6 +74,11 @@ const cta = Astro.props.cta ?? content.cta;
     border-radius: 20px;
     background: var(--gsv-white);
     box-shadow: 0 1px 2px rgba(27, 30, 44, 0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .clinics__card:hover {
+    box-shadow: 0 16px 40px -20px rgba(1, 42, 86, 0.3);
+    transform: translateY(-3px);
   }
   .clinics__pin {
     display: inline-flex;
@@ -127,12 +133,19 @@ const cta = Astro.props.cta ?? content.cta;
     font-weight: 500;
     text-decoration: none;
   }
+  /* The whole card is clickable through its link. */
+  .clinics__card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+  }
   .clinics__card a :global(svg) {
     width: 14px;
     height: 14px;
     transition: transform 0.15s;
   }
-  .clinics__card a:hover :global(svg) {
+  .clinics__card:hover a :global(svg) {
     transform: translateX(3px);
   }
   .clinics__cta {

@@ -1,0 +1,308 @@
+/*
+ * What src/components/SiteForm.astro adds to this site's form design (sections.css, « contact__ »): required
+ * marks, the consent checkbox, the file picker, the error under a field and the floating notification.
+ * The feedback rules (pv-*) are Priveo's (web-priveo-sante: site/src/styles/theme.css, « Website forms »),
+ * with its sizes converted to this site's 16px root. Behaviour: src/scripts/forms.js.
+ */
+@layer priveo-foundations, priveo, gsv;
+
+@layer gsv {
+  /* A link to the form (« Envoyez-nous votre CV ») stops below the fixed header, not under it. */
+  .pv .site-form {
+    scroll-margin-top: 6rem;
+  }
+  .pv .site-form__lede {
+    margin: -8px 0 20px;
+    color: var(--text-body);
+    line-height: var(--lh-relaxed);
+  }
+  .pv .site-form label.required::after {
+    content: ' *';
+    color: var(--danger);
+  }
+  .pv .site-form__noscript {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--primary-l-6);
+    color: var(--text-heading);
+  }
+  .pv .site-form__hint {
+    color: var(--text-body);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+
+  /* Consent: the checkbox beside its sentence. */
+  .pv .site-form__consent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 10px;
+    align-items: start;
+    font-weight: 400;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+  .pv .contact__field input[type='checkbox'] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    accent-color: var(--primary);
+  }
+  .pv .site-form__consent a {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .pv .site-form__consent .pv-field-error {
+    grid-column: 1 / -1;
+  }
+
+  /* Files: the input itself is hidden; its second label is the button, and each picked file gets a row. */
+  .pv .contact__field input.site-form__file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .pv .site-form__files {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pv .site-form__files:empty {
+    display: none;
+  }
+  .pv .site-form__file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--primary-l-5);
+    border-radius: 12px;
+    background: var(--primary-l-6);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .pv .site-form__file--refused {
+    border-color: var(--danger-l-3);
+    background: var(--white, #fff);
+    color: var(--danger-d-1);
+  }
+  .pv .site-form__file-remove {
+    flex: none;
+    padding: 2px 6px;
+    border: 0;
+    background: none;
+    color: var(--primary);
+    font: inherit;
+    font-size: var(--text-xs);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .pv .site-form__file--refused .site-form__file-remove {
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .pv .site-form__choose {
+    align-self: flex-start;
+    padding: 10px 16px;
+    border: 1px dashed var(--primary-l-4);
+    border-radius: 12px;
+    color: var(--primary);
+    cursor: pointer;
+  }
+  .pv .site-form__choose:hover {
+    border-color: var(--primary);
+    background: var(--primary-l-6);
+  }
+  .pv .site-form__file-input:focus-visible ~ .site-form__choose {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* The trap field no person sees. */
+  .pv .pv-hp {
+    position: absolute !important;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* Turnstile runs invisibly: its row stays out of the form's flow until Cloudflare asks for a click. */
+  .pv .pv-captcha:not(.is-interactive) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pv .pv-captcha.is-interactive {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  /* The error under a field. */
+  .pv .pv-field-error {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+    margin: 0;
+    color: var(--danger);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+  .pv .pv-field-error svg {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .pv .form-group.pv-invalid input:not([type='checkbox'], [type='file']),
+  .pv .form-group.pv-invalid textarea,
+  .pv .form-group.pv-invalid select {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px var(--danger-t-1);
+  }
+  .pv .form-group.pv-invalid .site-form__choose {
+    border-color: var(--danger);
+  }
+
+  /* While the form is being sent. */
+  .pv .site-form button[type='submit'].pv-busy {
+    opacity: 0.85;
+    cursor: progress;
+  }
+  .pv .site-form button[type='submit'] .text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .pv .pv-spin {
+    animation: pv-spin 1s linear infinite;
+  }
+}
+
+@keyframes pv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The floating notification: a white card at the top right, just under the header (forms.js sets
+   --pv-toast-top from it), sliding in from the right and back out. It is added to <body>, outside `.pv`. */
+.pv-toast {
+  position: fixed;
+  z-index: 10000;
+  top: var(--pv-toast-top, 5.75rem);
+  right: 1.5rem;
+  width: min(23.75rem, calc(100vw - 2rem));
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.875rem 0.75rem 0.875rem 0.875rem;
+  border: 1px solid var(--neutral-l-5);
+  border-radius: var(--radius-m);
+  background: var(--white, #fff);
+  color: var(--text-body);
+  box-shadow:
+    0 12px 32px -8px rgba(28, 53, 99, 0.18),
+    0 2px 6px -2px rgba(28, 53, 99, 0.06);
+  font-size: var(--text-s);
+  line-height: 1.45;
+  transform: translateX(calc(100% + 2rem));
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+.pv-toast.is-in {
+  transform: none;
+  opacity: 1;
+}
+.pv-toast.is-out {
+  transform: translateX(calc(100% + 2rem));
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.55, 0, 0.75, 0.2),
+    opacity 0.35s ease 0.1s;
+}
+.pv-toast__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+.pv-toast--ok .pv-toast__icon {
+  background: var(--success-l-3);
+  color: var(--success-d-1);
+}
+.pv-toast--err .pv-toast__icon {
+  background: var(--danger-l-3);
+  color: var(--danger-d-1);
+}
+.pv-toast__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.pv-toast__body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+.pv-toast__body strong {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+.pv-toast__close {
+  flex: none;
+  margin: -0.125rem -0.125rem 0 0;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--radius-s, 0.375rem);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.pv-toast__close:hover,
+.pv-toast__close:focus-visible {
+  background: var(--primary-l-6);
+  color: var(--text-heading);
+  outline: none;
+}
+@media (max-width: 767px) {
+  .pv-toast {
+    right: 1rem;
+    width: calc(100vw - 2rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-toast,
+  .pv-toast.is-out {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+  .pv-spin {
+    animation: none;
+  }
+}

@@ -4,10 +4,46 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "functions": {
+    "api/form.py": { "maxDuration": 15 }
+  },
+  "rewrites": [{ "source": "/api/form/", "destination": "/api/form" }],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/wp-content/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/wp-includes/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
+  ],
+  "redirects": [
+    { "source": "/en/new-home/", "destination": "/en/", "statusCode": 301 },
+    { "source": "/clinique-du-voyageur/prescription/", "destination": "/prescription/", "statusCode": 301 },
+    { "source": "/clinique-du-voyage/", "destination": "/clinique-du-voyageur/", "statusCode": 301 },
+    { "source": "/en/vaccination-generale/", "destination": "/en/general-vaccination/", "statusCode": 301 },
+    { "source": "/colloque-bleu/", "destination": "/", "statusCode": 301 },
+    { "source": "/vaccination/whooping-cough/", "destination": "/vaccination/coqueluche/", "statusCode": 301 },
+    { "source": "/vaccination/diarrhee-a-etec/", "destination": "/vaccination/cholera-et-etec/", "statusCode": 301 },
+    { "source": "/vaccination/rage-2/", "destination": "/vaccination/rage/", "statusCode": 301 },
+    { "source": "/regions-du-monde/", "destination": "/pays/", "statusCode": 301 },
+    { "source": "/en/recommended-vaccination-by-world-region/", "destination": "/en/countries/", "statusCode": 301 }
   ]
 }

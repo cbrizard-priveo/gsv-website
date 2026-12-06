@@ -46,7 +46,7 @@ export const countryCopy: Record<Lang, {
     // Title, H1 and description from the SEO expert's recommendations.
     hubTitle: 'Vaccination recommandée par pays et régions',
     hubLede: 'Les vaccins recommandés varient selon le pays. Consultez les recommandations de l’INSPQ pour votre destination, puis préparez votre voyage lors d’une consultation pré-voyage.',
-    hubSeoTitle: 'Vaccination recommandée par pays & régions | Santé Voyage',
+    hubSeoTitle: 'Vaccination recommandée par pays & régions | Groupe Santé Voyage',
     hubDescription: 'Découvrez les recommandations de vaccination par pays et préparez votre voyage avec l’aide de nos spécialistes en santé des voyageurs.',
   },
   en: {
@@ -70,7 +70,7 @@ export const countryCopy: Record<Lang, {
       `${name}: recommended vaccines and health risks for travellers (${diseases.join(', ')}…), based on the INSPQ. Travel health clinic in Laval, Montréal, Longueuil and Blainville.`,
     hubTitle: 'Travel Vaccination by Country and Region',
     hubLede: 'Recommended vaccines vary by country. See the INSPQ recommendations for your destination, then prepare for your trip at a pre-travel consultation.',
-    hubSeoTitle: 'Travel Vaccination by Country & Region | Travel Health',
+    hubSeoTitle: 'Travel Vaccination by Country & Region | Groupe Santé Voyage',
     hubDescription: 'Discover travel vaccine recommendations by country and prepare for your trip with the support of our travel health specialists.',
   },
 };
