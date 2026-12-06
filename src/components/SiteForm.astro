@@ -1,0 +1,154 @@
+---
+// A form that posts to the site's form endpoint (/api/form/, api/form.py; docs/FORMS.md), the way Priveo's
+// forms do (web-priveo-sante: site/src/components/islands/SiteForm.vue): field names the endpoint knows,
+// a required consent, a hidden trap field, the Cloudflare Turnstile widget, and src/scripts/forms.js for
+// validation, sending and the notification. It needs JavaScript (Turnstile does): without it, a notice
+// gives the clinic's phone number and email instead.
+// It sits inside a `.pv` section and keeps this site's form design (src/styles/sections.css, « contact__ »).
+import { formCopy, privacyHref, type FormKey } from '../data/forms';
+import type { Lang } from '../data/site';
+import '../styles/forms.css';
+
+interface Props {
+  lang: Lang;
+  formKey: FormKey;
+  title: string;
+  lede?: string;
+  /** Choices of the clinic field ([value, label], the first one empty): contact form only. */
+  clinics?: string[][];
+  /** Choices of the position field ([value, label], the first one empty): applications only. The value goes
+      into the email's subject, so it stays in French whatever the page's language. */
+  jobs?: string[][];
+}
+
+const { lang, formKey, title, lede, clinics, jobs } = Astro.props;
+const t = formCopy[lang];
+const m = t.messages[formKey];
+const id = `form-${formKey}`;
+const application = formKey === 'candidature';
+const [consentBefore, consentLink, consentAfter] = t.consent[formKey];
+// Public key of the Turnstile widget for this site, set where the site is built. Without it no widget
+// is shown and the endpoint refuses submissions (outside its dry mode).
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+// The address check of api/form.py (EMAIL_RE): a dot in the domain; no spaces, brackets, quotes, commas
+// or semicolons. Stricter than type="email" alone, so the browser refuses what the endpoint would.
+const EMAIL_PATTERN = String.raw`[^@\s<>\(\)\[\],;:"]+@[^@\s<>\(\)\[\],;:"]+\.[^@\s<>\(\)\[\],;:".]+`;
+---
+
+<form
+  class="contact__form site-form"
+  id={id}
+  method="post"
+  action="/api/form/"
+  enctype="multipart/form-data"
+  novalidate
+  aria-label={title}
+  data-pv-form={formKey}
+  data-msg-sent-title={m.sentTitle}
+  data-msg-sent-text={m.sentText}
+  data-msg-error-title={m.errorTitle}
+  data-msg-error-text={t.messages.errorText}
+  data-msg-sending={t.messages.sending}
+  data-msg-close={t.messages.close}
+  data-msg-captcha={t.messages.captcha}
+  data-msg-file-size={t.messages.fileSize}
+>
+  <h2 class="contact__title font-secondary">{title}</h2>
+  {lede && <p class="site-form__lede">{lede}</p>}
+  <div class="contact__fields">
+    <div class="contact__field form-group">
+      <label class="required" for={`${id}-given-name`}>{t.labels.firstName}</label>
+      <input id={`${id}-given-name`} type="text" name="given-name" autocomplete="given-name" spellcheck="false" maxlength="100" required data-error-message={t.errors.firstName} />
+    </div>
+    <div class="contact__field form-group">
+      <label class="required" for={`${id}-family-name`}>{t.labels.lastName}</label>
+      <input id={`${id}-family-name`} type="text" name="family-name" autocomplete="family-name" spellcheck="false" maxlength="100" required data-error-message={t.errors.lastName} />
+    </div>
+    <div class="contact__field form-group">
+      <label class="required" for={`${id}-email`}>{t.labels.email}</label>
+      <input id={`${id}-email`} type="email" name="email" autocomplete="email" spellcheck="false" maxlength="320" pattern={EMAIL_PATTERN} required data-error-message={t.errors.email} />
+    </div>
+    <div class="contact__field form-group">
+      <label class="required" for={`${id}-tel`}>{t.labels.phone}</label>
+      <input id={`${id}-tel`} type="tel" name="tel" autocomplete="tel" maxlength="40" pattern="[0-9\(\)#&+*\-=. ]+" required data-error-message={t.errors.phone} />
+    </div>
+    {
+      clinics && (
+        <div class="contact__field contact__field--wide form-group">
+          <label class="required" for={`${id}-clinic`}>{t.labels.clinic}</label>
+          <select id={`${id}-clinic`} name="clinic" required data-error-message={t.errors.select}>
+            {clinics.map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+        </div>
+      )
+    }
+    {
+      jobs && (
+        <div class="contact__field contact__field--wide form-group">
+          <label class="required" for={`${id}-job`}>{t.labels.job}</label>
+          <select id={`${id}-job`} name="job" required data-error-message={t.errors.select}>
+            {jobs.map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+        </div>
+      )
+    }
+    <div class="contact__field contact__field--wide form-group">
+      <label class={application ? undefined : 'required'} for={`${id}-message`}>{t.labels.message}</label>
+      <textarea id={`${id}-message`} name="message" rows="5" maxlength="5000" required={!application} data-error-message={t.errors.message}></textarea>
+    </div>
+    {
+      application && (
+        <div class="contact__field contact__field--wide form-group">
+          <label for={`${id}-attachments`}>{t.labels.cv}</label>
+          <span class="site-form__hint">{t.labels.fileHint}</span>
+          <input
+            id={`${id}-attachments`}
+            class="site-form__file-input"
+            type="file"
+            name="attachments"
+            multiple
+            accept=".pdf,.doc,.docx"
+            data-error-message={t.errors.fileType}
+            data-msg-refused-size={t.errors.fileRefusedSize}
+            data-msg-refused-limit={t.errors.fileRefusedLimit}
+            data-label-remove={t.labels.remove}
+          />
+          <div class="site-form__files" />
+          <label class="site-form__choose" for={`${id}-attachments`}>{t.labels.chooseFile}</label>
+        </div>
+      )
+    }
+    <div class="contact__field contact__field--wide site-form__consent form-group">
+      <input id={`${id}-consent`} type="checkbox" name="consent[]" value={`${consentBefore}${consentLink}${consentAfter}`} required data-error-message={t.errors.consent} />
+      <label for={`${id}-consent`}>{consentBefore}<a href={privacyHref(lang)}>{consentLink}</a>{consentAfter}</label>
+    </div>
+  </div>
+  {
+    sitekey && (
+      <div class="pv-captcha">
+        <div
+          class="cf-turnstile"
+          data-sitekey={sitekey}
+          data-action={formKey}
+          data-appearance="interaction-only"
+          data-before-interactive-callback="pvTurnstileInteractive"
+          data-error-callback="pvTurnstileError"
+          data-theme="light"
+          data-size="flexible"
+          data-language={lang}
+        />
+      </div>
+    )
+  }
+  <noscript><p class="site-form__noscript">{t.messages.noscript}</p></noscript>
+  <button class="action-button btn btn--primary button-base" type="submit"><span class="text">{t.labels.submit[formKey]}</span></button>
+  <input type="hidden" name="form" value={formKey} />
+  <input type="hidden" name="lang" value={lang} />
+  <div class="pv-hp" aria-hidden="true">
+    <label>Website <input type="text" name="website" value="" tabindex="-1" autocomplete="off" /></label>
+  </div>
+</form>
+
+<script>
+  import '../scripts/forms.js';
+</script>

@@ -56,7 +56,13 @@ node scripts/wp-import/import.mjs --refresh
 
 Downloaded pages are cached in `.wp-cache/` (git-ignored); without `--refresh` only new pages are fetched.
 
+Redirects live in `src/wp/redirects.json` (written by the importer) and `src/data/redirects.json` (ours). After either changes, run `node scripts/vercel-redirects.mjs`: it copies them into `vercel.json` so Vercel answers with a real 301. The build stops if the two are out of step.
+
+## Forms
+
+The contact and careers forms post to `/api/form/`, a Vercel function (`api/form.py`) that checks the submission and emails it to the clinic through Resend; nothing is stored. It needs a few environment variables in Vercel (Resend key, sender, recipients, Cloudflare Turnstile keys): see [docs/FORMS.md](docs/FORMS.md). Tests: `python3 -m unittest discover -s tests/forms -v`.
+
 ## Known differences from the live site
 
-- Elementor forms (contact, careers, newsletter) render but don't submit: they posted to WordPress, which this static site doesn't have.
+- The contact and careers forms are this site's own (see below); the old newsletter form is gone.
 - Six blog posts that reprinted La Presse / TVA Nouvelles articles link to the original article instead of including its text (see `REPRINTED_ARTICLES` in the importer).

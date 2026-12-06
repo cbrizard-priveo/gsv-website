@@ -1,11 +1,12 @@
 ---
 // The Contact page (/contact/, /en/contact/), rebuilt in the site's design from the old page's content:
 // phone, fax, email and hours as cards beside the contact form, the clinic map, then the privacy officer.
-// The form keeps the old page's fields and names; it doesn't submit yet (forms are on hold).
+// The form keeps the old page's fields and posts to the site's form endpoint (src/components/SiteForm.astro).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSub from '../components/priveo/HeroSub.astro';
 import ClinicMap from '../components/priveo/ClinicMap.astro';
 import Icon from '../components/Icon.astro';
+import SiteForm from '../components/SiteForm.astro';
 import { BOOKING, CONTACT, type Lang } from '../data/site';
 import { serviceCopy } from '../data/services';
 import { pageJsonLd, seoHead } from '../lib/seo';
@@ -32,19 +33,17 @@ const copy = {
     infoTitle: 'Nous joindre',
     phone: 'Téléphone',
     fax: 'Fax',
-    email: 'Adresse email',
+    email: 'Courriel',
     hours: 'Heures de service',
     formTitle: 'Contactez-nous',
-    fields: { firstname: 'Prénom', name: 'Nom', email: 'Courriel', phone: 'Téléphone', clinic: 'Clinique', message: 'Message' },
-    phonePattern: 'Seuls les caractères de numéros de téléphone (#, -, *, etc.) sont acceptés.',
     clinics: [
       ['', 'Sélectionner une clinique'],
       ['Laval', 'Laval'],
       ['Longueuil (St-Hubert)', 'Longueuil (St-Hubert)'],
       ['Montréal (Outremont)', 'Montréal (Outremont)'],
       ['Blainville', 'Blainville'],
+      ['Général', 'Question générale'],
     ],
-    send: 'Envoyer',
     privacy: 'Responsable désigné pour la protection des renseignements personnels au sein de notre entreprise est :',
     officer: 'Eric Latendresse, Directeur Général',
     officerEmail: 'Courriel',
@@ -61,16 +60,14 @@ const copy = {
     email: 'Email address',
     hours: 'Hours of operation',
     formTitle: 'Contact us',
-    fields: { firstname: 'First name', name: 'Name', email: 'E-mail', phone: 'Phone', clinic: 'Clinic', message: 'Message' },
-    phonePattern: 'Only phone number characters (#, -, *, etc.) are accepted.',
     clinics: [
       ['', 'Select a clinic'],
       ['Laval', 'Laval'],
       ['Longueuil (St-Hubert)', 'Longueuil (St-Hubert)'],
       ['Montréal (Outremont)', 'Montréal (Outremont)'],
       ['Blainville', 'Blainville'],
+      ['Général', 'General question'],
     ],
-    send: 'Send',
     privacy: 'The person responsible for the protection of personal information within our company is:',
     officer: 'Eric Latendresse, General Manager',
     officerEmail: 'E-mail',
@@ -123,40 +120,7 @@ const head = seoHead({
             }
           </ul>
         </div>
-        <form class="contact__form" method="post" id="contact_form" name="Formulaire contact" aria-label={copy.formTitle}>
-          <h2 class="contact__title font-secondary">{copy.formTitle}</h2>
-          <div class="contact__fields">
-            <label class="contact__field">
-              <span>{copy.fields.firstname}</span>
-              <input type="text" name="form_fields[firstname]" autocomplete="given-name" required />
-            </label>
-            <label class="contact__field">
-              <span>{copy.fields.name}</span>
-              <input type="text" name="form_fields[name]" autocomplete="family-name" required />
-            </label>
-            <label class="contact__field">
-              <span>{copy.fields.email}</span>
-              <input type="email" name="form_fields[email]" autocomplete="email" required />
-            </label>
-            <label class="contact__field">
-              <span>{copy.fields.phone}</span>
-              <input type="tel" name="form_fields[phone]" autocomplete="tel" pattern="[0-9()#&+*\-=. ]+" title={copy.phonePattern} required />
-            </label>
-            <label class="contact__field contact__field--wide">
-              <span>{copy.fields.clinic}</span>
-              <select name="form_fields[clinic]" required>
-                {copy.clinics.map(([value, label]) => <option value={value}>{label}</option>)}
-              </select>
-            </label>
-            <label class="contact__field contact__field--wide">
-              <span>{copy.fields.message}</span>
-              <textarea name="form_fields[message]" rows="5"></textarea>
-            </label>
-          </div>
-          <button class="action-button btn btn--primary button-base" type="submit">
-            {copy.send}
-          </button>
-        </form>
+        <SiteForm lang={lang} formKey="contact" title={copy.formTitle} clinics={copy.clinics} />
       </div>
     </section>
   </div>
