@@ -1,7 +1,7 @@
 ---
 // Site footer, after dev.priveosante.com's: brand and contact column, one column per menu, legal bar.
 import '../styles/tokens.css';
-import { CLINICS, CONTACT, SOCIAL, footers, menus, type Dropdown, type Lang } from '../data/site';
+import { CLINICS, CONTACT, SOCIAL, footers, menus, type Dropdown, type Lang, type Link } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -9,10 +9,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = footers[lang];
-const columns = menus[lang].items.filter((item): item is Dropdown => 'links' in item);
+const dropdowns = menus[lang].items.filter((item): item is Dropdown => 'links' in item);
+// Menu items without a submenu (Tarifs) have no column of their own: they join the first one.
+const singles = menus[lang].items.filter((item): item is Link => !('links' in item));
+const columns = dropdowns.map((column, i) => (i === 0 ? { ...column, links: [...column.links, ...singles] } : column));
 const home = lang === 'fr' ? '/' : '/en/';
-// The clinics column lists each address (SEO recommendation: the locations on every page).
-const clinicsLabel = menus[lang].items[2].label;
+// The clinics column lists each address (SEO recommendation: the locations on every page). It is the column
+// whose links are the clinic pages, wherever it sits in the menu.
+const isClinics = (column: Dropdown) => column.links.some((link) => CLINICS.some((clinic) => clinic.href[lang] === link.href));
 const year = new Date().getFullYear();
 ---
 
@@ -49,7 +53,7 @@ const year = new Date().getFullYear();
       columns.map((column) => (
         <nav class="gsv-footer__column" aria-label={column.label}>
           <p class="gsv-footer__title">{column.label}</p>
-          {column.label === clinicsLabel ? (
+          {isClinics(column) ? (
             <ul class="gsv-footer__clinics">
               {CLINICS.map((clinic) => (
                 <li>

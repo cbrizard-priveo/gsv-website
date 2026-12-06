@@ -2,6 +2,7 @@
 import { sharpest } from './images';
 import * as cheerio from 'cheerio';
 import { seoFor } from '../data/seo';
+import { CLINICS } from '../data/site';
 import siteRedirects from '../data/redirects.json';
 import wpRedirects from '../wp/redirects.json';
 
@@ -24,9 +25,72 @@ const redirectUrls = (tag: string) =>
 const BRAND = /Clinique du [Vv]oyageur/g;
 const OUR_NAME = 'Clinique santé-voyage';
 
+// The site's one name (client's decision, 2026-12-05). Every title ends with it, or starts with it on the
+// homepage; the imported Yoast data called the site and the organization « Clinique Santé Voyage ».
+export const SITE_NAME = 'Groupe Santé Voyage';
+const branded = (title: string) =>
+  title.includes(SITE_NAME) || title.startsWith('Redirecting to:') ? title : `${title} | ${SITE_NAME}`;
+
+/** The imported Yoast graph: the site's name, and no site search (WordPress's search is gone). */
+function fixYoast(tag: string): string {
+  if (!tag.includes('yoast-schema-graph')) return tag;
+  try {
+    const data = JSON.parse(tag.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, ''));
+    for (const node of data['@graph'] ?? []) {
+      if (node['@type'] === 'WebSite' || node['@type'] === 'Organization') node.name = SITE_NAME;
+      if (node['@type'] === 'WebSite') delete node.potentialAction;
+    }
+    return `<script type="application/ld+json" class="yoast-schema-graph">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  } catch {
+    return tag;
+  }
+}
+
+// What every page's head needs when its own tags don't say it: the site icon, and a picture for links shared
+// on social networks (the map photo from the homepage, cropped to 1200 × 630).
+const ICONS = [
+  '<link rel="icon" href="/images/brand/icon-100.png" sizes="100x100">',
+  '<link rel="icon" href="/images/brand/icon.png">',
+  '<link rel="apple-touch-icon" href="/images/brand/icon.png">',
+];
+const SHARE_IMAGE = [
+  '<meta property="og:image" content="https://cliniquesantevoyage.com/images/share/default.jpg">',
+  '<meta property="og:image:width" content="1200">',
+  '<meta property="og:image:height" content="630">',
+  '<meta property="og:image:type" content="image/jpeg">',
+];
+
+/**
+ * For imported pages whose text was rewritten here (the vaccine pages): WordPress's « last modified » date
+ * describes the old text, so it goes. The first publication date stays true and is kept.
+ */
+export function withoutWordPressModified(head: string[]): string[] {
+  return head
+    .filter((tag) => !tag.startsWith('<meta property="article:modified_time"'))
+    .map((tag) => {
+      if (!tag.includes('yoast-schema-graph')) return tag;
+      try {
+        const data = JSON.parse(tag.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, ''));
+        for (const node of data['@graph'] ?? []) delete node.dateModified;
+        return `<script type="application/ld+json" class="yoast-schema-graph">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+      } catch {
+        return tag;
+      }
+    });
+}
+
 export function withSeo(route: string, title: string, imported: string[]): { title: string; head: string[] } {
+  const result = withSeoTags(route, title, imported);
+  const head = [...result.head];
+  if (!head.some((tag) => /^<link rel="(shortcut )?icon"/.test(tag))) head.push(...ICONS);
+  if (!head.some((tag) => tag.startsWith('<meta property="og:image"'))) head.push(...SHARE_IMAGE);
+  if (!head.some((tag) => tag.startsWith('<meta name="twitter:card"'))) head.push('<meta name="twitter:card" content="summary_large_image">');
+  return { title: branded(result.title), head };
+}
+
+function withSeoTags(route: string, title: string, imported: string[]): { title: string; head: string[] } {
   title = title.replace(BRAND, OUR_NAME);
-  const head = imported.map(redirectUrls).map((tag) => tag.replace(BRAND, OUR_NAME));
+  const head = imported.map(redirectUrls).map((tag) => fixYoast(tag.replace(BRAND, OUR_NAME)));
   const seo = seoFor(route);
   if (!seo) return { title, head };
   const description = seo.description;
@@ -61,13 +125,19 @@ export function withSeo(route: string, title: string, imported: string[]): { tit
   return { title: seo.title, head: out };
 }
 
+// The 2024 posts announcing the Outremont clinic give the address it opened at. The clinic has moved
+// since: they show the current one, the same as on the clinic's page and at Priveo (client's request,
+// 2026-12-05). The rest of those posts is left as written.
+const OLD_OUTREMONT_ADDRESS = '6100, Avenue du Boisé suite 201';
+const OUTREMONT_ADDRESS = CLINICS.find((c) => c.href.fr === '/cliniques/montreal/')!.address;
+
 /**
  * Body changes for imported pages: the first visible heading becomes the page's only h1 (with the
  * recommended text, if any), and links to redirected pages point straight at their target.
  */
 export function withSeoBody(html: string, route: string, redirects: Record<string, string>): string {
   // Internal links need a trailing slash (trailingSlash: 'always'); files (with a dot) are left alone.
-  let out = html.replace(BRAND, OUR_NAME).replace(/(<img[^>]*\ssrc=")(\/wp-content\/uploads\/[^"]+)/g, (_, pre, src) => pre + sharpest(src)).replace(/href="(\/[^"?#.]*[^"?#./])([?#][^"]*)?"/g, (_, path, rest = '') => `href="${path}/${rest}"`);
+  let out = html.replace(BRAND, OUR_NAME).replaceAll(OLD_OUTREMONT_ADDRESS, OUTREMONT_ADDRESS).replace(/(<img[^>]*\ssrc=")(\/wp-content\/uploads\/[^"]+)/g, (_, pre, src) => pre + sharpest(src)).replace(/href="(\/[^"?#.]*[^"?#./])([?#][^"]*)?"/g, (_, path, rest = '') => `href="${path}/${rest}"`);
   for (const [from, to] of Object.entries(redirects)) out = out.split(`href="${from}"`).join(`href="${to}"`);
 
   // There are four clinics; the client confirmed there is no Pointe-Claire (West Island) clinic any more.

@@ -33,13 +33,14 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         group: 'Santé-voyage',
         links: [
           { label: 'Consultation', href: '/consultation/' },
+          { label: 'Télémédecine', href: '/consultation-en-telemedecine/' },
           { label: 'Destinations', href: '/pays/' },
           { label: 'Vaccination', href: '/vaccination/' },
           { label: 'Prescription', href: '/prescription/' },
         ],
         intro: {
           title: 'Santé-voyage',
-          cta: { label: 'Clinique santé-voyage', href: '/clinique-du-voyageur/' },
+          cta: { label: 'Clinique santé-voyage', href: '/consultation/' },
         },
       },
       {
@@ -78,6 +79,7 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
           { label: 'À propos', href: '/a-propos/' },
           { label: 'Carrières', href: '/carriere/' },
           { label: 'Blogue', href: '/info-sante/' },
+          { label: 'FAQ', href: '/foire-aux-questions-sur-la-clinique-voyage/' },
           { label: 'Nous joindre', href: '/contact/' },
         ],
         intro: {
@@ -99,13 +101,14 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
         group: 'Travel health',
         links: [
           { label: 'Consultation', href: '/en/consultation/' },
+          { label: 'Telemedicine', href: '/en/telemedicine-consultation/' },
           { label: 'Destinations', href: '/en/countries/' },
           { label: 'Vaccination', href: '/en/pre-travel-vaccination-clinic/' },
           { label: 'Prescription', href: '/en/prescription-travel/' },
         ],
         intro: {
           title: 'Travel health',
-          cta: { label: "Traveller's clinic", href: '/en/travellers-clinic/' },
+          cta: { label: "Traveller's clinic", href: '/en/consultation/' },
         },
       },
       {
@@ -144,6 +147,7 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
           { label: 'About us', href: '/en/about-us/' },
           { label: 'Careers', href: '/en/career/' },
           { label: 'Blog', href: '/en/info-sante/' },
+          { label: 'FAQ', href: '/en/frequently-asked-questions-about-the-travel-clinic/' },
           { label: 'Contact us', href: '/en/contact/' },
         ],
         intro: {
@@ -158,7 +162,7 @@ export const menus: Record<Lang, { items: Item[]; book: string; menu: string; op
 export const CONTACT = {
   phone: '855-582-2246',
   email: 'info@cliniquesantevoyage.com',
-  hours: { fr: 'Lundi au Vendredi : 8:30AM – 4:30PM', en: '8:30 to 16:30, Monday to Friday' },
+  hours: { fr: 'Du lundi au vendredi, de 8 h 30 à 16 h 30', en: 'Monday to Friday, 8:30 a.m. to 4:30 p.m.' },
 };
 
 export const SOCIAL = {

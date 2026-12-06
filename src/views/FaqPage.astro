@@ -7,7 +7,7 @@ import BookingSteps from '../components/priveo/BookingSteps.astro';
 import { BOOKING, type Lang } from '../data/site';
 import { clinicCopy } from '../data/clinics';
 import { FAQ_THEMES, answerHtml, faqByTheme, faqCopy, faqJsonLd } from '../lib/faq';
-import { seoHead } from '../lib/seo';
+import { pageJsonLd, seoHead } from '../lib/seo';
 import '../styles/priveo/sections.css';
 import '../styles/sections.css';
 
@@ -25,13 +25,17 @@ const themes = FAQ_THEMES.map((theme) => ({
 })).filter((theme) => theme.items.length);
 const steps = clinicCopy[lang].steps;
 
+const title = `${t.page.title} | Groupe Santé Voyage`;
+const description = t.page.lede.slice(0, 155);
+// The page is itself the FAQPage: its questions, with its breadcrumb and the organization.
+const { mainEntity } = faqJsonLd(themes.flatMap((theme) => theme.items));
 const head = seoHead({
-  title: `${t.page.title} | ${lang === 'fr' ? 'Clinique Santé Voyage' : 'Travel Health Clinic'}`,
-  description: t.page.lede.slice(0, 155),
+  title,
+  description,
   path,
   lang,
   alternates: lang === 'fr' ? { fr: path, en: other } : { fr: other, en: path },
-  jsonLd: faqJsonLd(themes.flatMap((theme) => theme.items)),
+  jsonLd: pageJsonLd({ type: 'FAQPage', title, description, path, lang, props: { mainEntity } }),
 });
 ---
 

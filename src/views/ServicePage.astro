@@ -80,9 +80,14 @@ const head = seoHead({
   lang,
   alternates: { fr: page.route.fr, en: page.route.en },
   // Pages with a FAQ describe it; the others (About, High-altitude travel…) describe the page itself.
-  jsonLd: allFaq.length
-    ? faqJsonLd(allFaq)
-    : pageJsonLd({ type: page.route.fr === '/a-propos/' ? 'AboutPage' : 'MedicalWebPage', title: pageTitle, description: pageDescription, path: route, lang }),
+  jsonLd: pageJsonLd({
+    type: page.route.fr === '/a-propos/' ? 'AboutPage' : 'MedicalWebPage',
+    title: pageTitle,
+    description: pageDescription,
+    path: route,
+    lang,
+    extra: allFaq.length ? [faqJsonLd(allFaq)] : [],
+  }),
 });
 ---
 

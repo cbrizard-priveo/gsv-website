@@ -8,6 +8,26 @@ const enabled = import.meta.env.PROD;
 {
   enabled && (
     <>
+      <script is:inline>
+        // Google consent mode, before any Google tag: everything stays refused until the visitor answers the
+        // Concord banner, which then updates it (Quebec's Law 25: opt-in). These are the same defaults as the
+        // Concord template inside Tag Manager, which only applies once Tag Manager has loaded; set here, they
+        // also cover the Analytics tag below, which doesn't wait for Tag Manager.
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          functionality_storage: 'denied',
+          personalization_storage: 'denied',
+          security_storage: 'denied',
+          wait_for_update: 500,
+        });
+      </script>
       <script is:inline async src="https://api.concord.tech/site-v1/43df2f3c-dd3e-4df1-860f-65829cd06283/site-client" />
       <script is:inline>
         (function (w, d, s, l, i) {
@@ -23,12 +43,9 @@ const enabled = import.meta.env.PROD;
       </script>
       <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VVCFPP5YN0" />
       <script is:inline>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-        gtag('config', 'G-VVCFPP5YN0');
+        // A second Analytics property: Tag Manager sends to another one (G-0P0GH6Z2CK).
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-VVCFPP5YN0');
       </script>
       <script is:inline>
         window.$crisp = [];

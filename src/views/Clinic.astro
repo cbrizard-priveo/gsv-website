@@ -12,7 +12,7 @@ import Faq from '../components/priveo/Faq.astro';
 import { clinicFaq, faqCopy, faqJsonLd } from '../lib/faq';
 import { BOOKING, CLINICS, type Lang } from '../data/site';
 import { CLINIC_CONTACT, clinicCopy, clinicPath, type ClinicPage } from '../data/clinics';
-import { absolute, seoHead } from '../lib/seo';
+import { ORGANIZATION_ID, absolute, pageJsonLd, seoHead } from '../lib/seo';
 
 interface Props {
   clinic: ClinicPage;
@@ -26,6 +26,37 @@ const path = clinicPath(clinic, lang);
 const book = { label: t.book, href: BOOKING };
 const faq = clinicFaq(clinic, lang);
 
+// The clinic itself, linked to the organization; the page is about it.
+const clinicId = `${absolute(path)}#clinic`;
+const clinicNode = {
+  '@type': 'MedicalClinic',
+  '@id': clinicId,
+  name: `Groupe Santé Voyage – ${clinic.name}`,
+  url: absolute(path),
+  image: absolute(clinic.photo),
+  telephone: `+1-${CLINIC_CONTACT.phone}`,
+  faxNumber: `+1-${CLINIC_CONTACT.fax}`,
+  email: CLINIC_CONTACT.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: place.address,
+    addressLocality: place.locality.replace(/,?\s*[A-Z]\d[A-Z] ?\d[A-Z]\d$/, ''),
+    postalCode: place.locality.match(/[A-Z]\d[A-Z] ?\d[A-Z]\d$/)?.[0],
+    addressRegion: 'QC',
+    addressCountry: 'CA',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: clinic.position[0], longitude: clinic.position[1] },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:30',
+    closes: '16:30',
+  },
+  areaServed: { '@type': 'City', name: place.city },
+  makesOffer: t.services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, url: absolute(s.href) } })),
+  parentOrganization: { '@id': ORGANIZATION_ID },
+};
+
 const head = seoHead({
   title: clinic.title[lang],
   description: clinic.description[lang],
@@ -33,32 +64,14 @@ const head = seoHead({
   lang,
   alternates: { fr: clinicPath(clinic, 'fr'), en: clinicPath(clinic, 'en') },
   image: absolute(clinic.photo),
-  jsonLd: [{
-    '@context': 'https://schema.org',
-    '@type': 'MedicalClinic',
-    name: `Groupe Santé Voyage – ${clinic.name}`,
-    url: absolute(path),
-    image: absolute(clinic.photo),
-    telephone: `+1-${CLINIC_CONTACT.phone}`,
-    faxNumber: `+1-${CLINIC_CONTACT.fax}`,
-    email: CLINIC_CONTACT.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: place.address,
-      addressLocality: place.locality.replace(/,?\s*[A-Z]\d[A-Z] ?\d[A-Z]\d$/, ''),
-      postalCode: place.locality.match(/[A-Z]\d[A-Z] ?\d[A-Z]\d$/)?.[0],
-      addressRegion: 'QC',
-      addressCountry: 'CA',
-    },
-    geo: { '@type': 'GeoCoordinates', latitude: clinic.position[0], longitude: clinic.position[1] },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '08:30',
-      closes: '16:30',
-    },
-    parentOrganization: { '@type': 'Organization', name: 'Groupe Santé Voyage', url: absolute(lang === 'fr' ? '/' : '/en/') },
-  }, faqJsonLd(faq)],
+  jsonLd: pageJsonLd({
+    title: clinic.title[lang],
+    description: clinic.description[lang],
+    path,
+    lang,
+    props: { about: { '@id': clinicId } },
+    extra: [clinicNode, ...(faq.length ? [faqJsonLd(faq)] : [])],
+  }),
 });
 ---
 

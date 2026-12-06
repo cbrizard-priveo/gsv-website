@@ -9,7 +9,7 @@ import { BOOKING, type Lang } from '../data/site';
 import { clinicCopy } from '../data/clinics';
 import { PRICES_CHECKED, consultationPrices, injectionFees, tarifsCopy, vaccinePrices } from '../data/tarifs';
 import { vaccineTexts } from '../data/vaccine-texts';
-import { seoHead } from '../lib/seo';
+import { pageJsonLd, seoHead } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -66,20 +66,22 @@ const head = seoHead({
   path: t.path,
   lang,
   alternates: lang === 'fr' ? { fr: t.path, en: other } : { fr: other, en: t.path },
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalClinic',
-    name: 'Groupe Santé Voyage',
-    url: `https://cliniquesantevoyage.com${t.path}`,
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: t.title,
-      itemListElement: [
-        ...consultationPrices.map((c) => ({ '@type': 'Offer', name: `${t.consultation.title} – ${c.label[lang]}`, price: c.price, priceCurrency: 'CAD' })),
-        ...vaccinePrices.map((v) => ({ '@type': 'Offer', name: `${v.product} (${v.disease[lang]})`, price: v.price, priceCurrency: 'CAD' })),
-      ],
+  jsonLd: pageJsonLd({
+    title: t.seoTitle,
+    description: t.description,
+    path: t.path,
+    lang,
+    props: {
+      mainEntity: {
+        '@type': 'OfferCatalog',
+        name: t.title,
+        itemListElement: [
+          ...consultationPrices.map((c) => ({ '@type': 'Offer', name: `${t.consultation.title} – ${c.label[lang]}`, price: c.price, priceCurrency: 'CAD' })),
+          ...vaccinePrices.map((v) => ({ '@type': 'Offer', name: `${v.product} (${v.disease[lang]})`, price: v.price, priceCurrency: 'CAD' })),
+        ],
+      },
     },
-  },
+  }),
 });
 ---
 

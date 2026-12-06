@@ -68,7 +68,7 @@ export const tarifsCopy: Record<
 > = {
   fr: {
     path: '/tarifs/',
-    seoTitle: 'Tarifs : consultation santé-voyage et vaccins | Clinique Santé Voyage',
+    seoTitle: 'Tarifs : consultation santé-voyage et vaccins | Groupe Santé Voyage',
     description: 'Prix de la consultation santé-voyage et de chaque vaccin dans nos cliniques de Montréal, Laval, Longueuil et Blainville.',
     tagline: 'Tarifs',
     title: 'Nos tarifs',
@@ -95,7 +95,7 @@ export const tarifsCopy: Record<
   },
   en: {
     path: '/en/pricing/',
-    seoTitle: 'Pricing: travel health consultation and vaccines | Travel Health Clinic',
+    seoTitle: 'Pricing: travel health consultation and vaccines | Groupe Santé Voyage',
     description: 'Prices of the travel health consultation and of each vaccine at our clinics in Montreal, Laval, Longueuil and Blainville.',
     tagline: 'Pricing',
     title: 'Our prices',
